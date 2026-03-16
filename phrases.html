@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phrases — ENG HUB</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080c14;--bg2:#0d1320;--bg3:#131a2a;--surface:#1a2235;
+  --border:#1f2d45;--border2:rgba(255,255,255,0.14);
+  --pink:#e91e8c;--pink-dim:rgba(233,30,140,0.12);
+  --blue:#4fc3f7;--blue-dim:rgba(79,195,247,0.12);
+  --gold:#f4c842;--gold-dim:rgba(244,200,66,0.12);
+  --green:#29d89e;--green-dim:rgba(41,216,158,0.12);
+  --purple:#a78bfa;--purple-dim:rgba(167,139,250,0.12);
+  --red:#ff6b6b;
+  --text:#d8e2f0;--text-dim:#6b7f99;--text-bright:#f0f4ff;--faint:#3a4158;
+  --mono:'JetBrains Mono',monospace;--sans:'Noto Sans JP',sans-serif;--display:'Syne',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;min-height:100vh}
+button{font-family:var(--sans);cursor:pointer}
+a{text-decoration:none;color:inherit}
+nav{position:sticky;top:0;z-index:100;background:rgba(8,12,20,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 1.5rem;display:flex;align-items:center;gap:1rem;height:52px;flex-wrap:wrap}
+.nav-logo{font-family:var(--mono);font-size:12px;color:var(--pink);font-weight:600;letter-spacing:0.1em}
+.nav-back{padding:4px 10px;border:1px solid var(--border2);border-radius:4px;font-size:11px;color:var(--text-dim);transition:all 0.2s}
+.nav-back:hover{color:var(--blue);border-color:var(--blue)}
+.nav-title{font-family:var(--display);font-size:14px;font-weight:700;color:var(--text-bright);flex:1}
+.nav-fc-btn{padding:5px 14px;border:1px solid var(--border2);border-radius:4px;background:none;color:var(--text-dim);font-size:12px;transition:all 0.2s}
+.nav-fc-btn:hover{border-color:var(--green);color:var(--green)}
+.nav-fc-btn.active{background:var(--green-dim);border-color:var(--green);color:var(--green)}
+.tabbar{padding:0 1.5rem;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;gap:0;overflow-x:auto}
+.tab{padding:12px 18px;font-size:12px;font-weight:500;color:var(--text-dim);border:none;border-bottom:2px solid transparent;background:none;white-space:nowrap;transition:all 0.15s;display:flex;align-items:center;gap:6px}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--tab-c,var(--green));border-bottom-color:var(--tab-c,var(--green))}
+.content{padding:20px 1.5rem;max-width:900px}
+.section{display:none}.section.on{display:block}
+.search-bar{display:flex;gap:8px;margin-bottom:16px;align-items:center;flex-wrap:wrap}
+.search-input{padding:7px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-size:13px;width:220px;outline:none;font-family:var(--mono);transition:border 0.2s}
+.search-input:focus{border-color:var(--green)}
+.search-input::placeholder{color:var(--text-dim)}
+.phrase-count{font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-left:auto}
+.phrase-list{display:flex;flex-direction:column;gap:8px}
+.pc{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;cursor:pointer;transition:all 0.15s}
+.pc:hover{border-color:var(--border2)}
+.pc.open{border-color:var(--pc-c,var(--green))}
+.pc-top{display:flex;align-items:flex-start;gap:10px}
+.pc-num{font-family:var(--mono);font-size:10px;color:var(--text-dim);min-width:24px;padding-top:2px}
+.pc-main{flex:1}
+.pc-en{font-size:14px;color:var(--text-bright);line-height:1.6;margin-bottom:4px;font-weight:500}
+.pc-ja{font-size:12px;color:var(--text-dim);line-height:1.6;display:none}
+.pc.open .pc-ja{display:block}
+.pc-detail{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.pc.open .pc-detail{display:block}
+.pc-ipa{font-family:var(--mono);font-size:11px;color:var(--green);margin-bottom:8px}
+.pc-use{font-size:12px;color:var(--text-dim);line-height:1.8;padding:8px 10px;background:var(--bg3);border-radius:4px;margin-bottom:8px}
+.pc-var{font-size:12px;color:var(--purple);margin-bottom:4px}
+.pc-tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pc-tag{font-size:9px;padding:2px 7px;border-radius:2px;font-family:var(--mono);border:1px solid}
+.pc-toggle{font-size:10px;color:var(--text-dim);margin-left:auto;padding-top:3px;flex-shrink:0;transition:transform 0.2s}
+.pc.open .pc-toggle{transform:rotate(180deg)}
+.fc-overlay{display:none;position:fixed;inset:0;background:var(--bg);z-index:300;flex-direction:column;align-items:center;justify-content:center;padding:2rem}
+.fc-overlay.show{display:flex}
+.fc-card{width:100%;max-width:640px;min-height:260px;background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:2.5rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:all 0.2s;position:relative;user-select:none}
+.fc-card:hover{border-color:var(--green);transform:translateY(-2px)}
+.fc-card.flipped{border-color:var(--green)}
+.fc-scenario{position:absolute;top:14px;right:14px;font-size:9px;padding:2px 7px;border-radius:2px;font-family:var(--mono)}
+.fc-num{position:absolute;top:14px;left:14px;font-family:var(--mono);font-size:10px;color:var(--text-dim)}
+.fc-en{font-size:18px;font-weight:500;color:var(--text-bright);line-height:1.6;margin-bottom:6px}
+.fc-hint{font-size:11px;color:var(--text-dim);margin-top:8px}
+.fc-back-content{display:none;width:100%;padding-top:16px;border-top:1px solid var(--border);margin-top:14px}
+.fc-card.flipped .fc-back-content{display:block}
+.fc-ja-lg{font-size:16px;color:var(--green);text-align:center;margin-bottom:8px;line-height:1.7}
+.fc-ipa-fc{font-family:var(--mono);font-size:12px;color:var(--text-dim);text-align:center;margin-bottom:8px}
+.fc-use-fc{font-size:12px;color:var(--text-dim);text-align:center;line-height:1.7;padding:6px 10px;background:var(--bg3);border-radius:4px}
+.fc-btns{display:flex;gap:10px;margin-top:12px;justify-content:center}
+.fc-btn-ok{padding:6px 20px;border-radius:5px;font-size:12px;border:1px solid var(--green);color:var(--green);background:var(--green-dim)}
+.fc-btn-ng{padding:6px 20px;border-radius:5px;font-size:12px;border:1px solid var(--red);color:var(--red);background:rgba(255,107,107,0.1)}
+.fc-nav{display:flex;align-items:center;gap:14px;margin-top:14px}
+.fc-nb{padding:7px 18px;border:1px solid var(--border2);border-radius:6px;background:none;color:var(--text);font-size:13px;transition:all 0.15s}
+.fc-nb:hover{background:var(--bg3);border-color:var(--green)}
+.fc-nb:disabled{opacity:0.3;cursor:not-allowed}
+.fc-ct{font-family:var(--mono);font-size:12px;color:var(--text-dim);min-width:70px;text-align:center}
+.fc-prog{width:100%;max-width:640px;height:3px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:10px}
+.fc-prog-f{height:100%;background:var(--green);border-radius:2px;transition:width 0.3s}
+.fc-score{font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-top:8px;display:flex;gap:14px}
+.fc-close{position:absolute;top:16px;right:16px;padding:5px 12px;border:1px solid var(--border2);border-radius:4px;background:none;color:var(--text-dim);font-size:12px;transition:all 0.2s}
+.fc-close:hover{color:var(--red);border-color:var(--red)}
+.fc-deck-info{font-family:var(--mono);font-size:10px;color:var(--text-dim);margin-bottom:10px;letter-spacing:0.08em}
+.fc-shuffle{padding:5px 14px;border:1px solid var(--border2);border-radius:4px;background:none;color:var(--text-dim);font-size:11px;margin-top:12px;transition:all 0.2s}
+.fc-shuffle:hover{border-color:var(--purple);color:var(--purple)}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-back" href="index.html">← HUB</a>
+  <span class="nav-logo">// ENG-HUB</span>
+  <span class="nav-title">Phrases</span>
+  <button class="nav-fc-btn" id="fcToggle" onclick="openFC()">⊞ フラッシュカード</button>
+</nav>
+<div class="tabbar">
+  <button class="tab on" style="--tab-c:var(--blue)" data-sec="meeting" onclick="switchTab(this,'meeting')"><span>🏢</span>Meeting</button>
+  <button class="tab" style="--tab-c:var(--green)" data-sec="email" onclick="switchTab(this,'email')"><span>✉️</span>Email</button>
+  <button class="tab" style="--tab-c:var(--gold)" data-sec="iso" onclick="switchTab(this,'iso')"><span>🔍</span>ISO Audit</button>
+  <button class="tab" style="--tab-c:var(--purple)" data-sec="it" onclick="switchTab(this,'it')"><span>💻</span>IT / Engineering</button>
+  <button class="tab" style="--tab-c:var(--pink)" data-sec="nego" onclick="switchTab(this,'nego')"><span>🤝</span>Negotiation</button>
+</div>
+<div class="content">
+  <div class="section on" id="sec-meeting">
+    <div class="search-bar"><input class="search-input" placeholder="フレーズ検索..." oninput="filterPhrases(this,'meeting')"><span class="phrase-count" id="cnt-meeting"></span></div>
+    <div class="phrase-list" id="list-meeting"></div>
+  </div>
+  <div class="section" id="sec-email">
+    <div class="search-bar"><input class="search-input" placeholder="フレーズ検索..." oninput="filterPhrases(this,'email')"><span class="phrase-count" id="cnt-email"></span></div>
+    <div class="phrase-list" id="list-email"></div>
+  </div>
+  <div class="section" id="sec-iso">
+    <div class="search-bar"><input class="search-input" placeholder="フレーズ検索..." oninput="filterPhrases(this,'iso')"><span class="phrase-count" id="cnt-iso"></span></div>
+    <div class="phrase-list" id="list-iso"></div>
+  </div>
+  <div class="section" id="sec-it">
+    <div class="search-bar"><input class="search-input" placeholder="フレーズ検索..." oninput="filterPhrases(this,'it')"><span class="phrase-count" id="cnt-it"></span></div>
+    <div class="phrase-list" id="list-it"></div>
+  </div>
+  <div class="section" id="sec-nego">
+    <div class="search-bar"><input class="search-input" placeholder="フレーズ検索..." oninput="filterPhrases(this,'nego')"><span class="phrase-count" id="cnt-nego"></span></div>
+    <div class="phrase-list" id="list-nego"></div>
+  </div>
+</div>
+
+<!-- FLASHCARD OVERLAY -->
+<div class="fc-overlay" id="fcOverlay">
+  <button class="fc-close" onclick="closeFC()">✕ 閉じる</button>
+  <div class="fc-deck-info" id="fcDeckInfo"></div>
+  <div class="fc-prog"><div class="fc-prog-f" id="fcProgF"></div></div>
+  <div style="height:12px"></div>
+  <div class="fc-card" id="fcCard" onclick="flipCard()">
+    <div class="fc-num" id="fcNum">1 / 0</div>
+    <div class="fc-scenario" id="fcScenario"></div>
+    <div class="fc-en" id="fcEn">—</div>
+    <div class="fc-hint">タップして訳・使い方を確認</div>
+    <div class="fc-back-content" id="fcBack">
+      <div class="fc-ja-lg" id="fcJa"></div>
+      <div class="fc-ipa-fc" id="fcIpa"></div>
+      <div class="fc-use-fc" id="fcUse"></div>
+      <div class="fc-btns">
+        <button class="fc-btn-ok" onclick="event.stopPropagation();markOK()">✓ 正解</button>
+        <button class="fc-btn-ng" onclick="event.stopPropagation();markNG()">✗ 再学習</button>
+      </div>
+    </div>
+  </div>
+  <div class="fc-nav">
+    <button class="fc-nb" id="fcPrev" onclick="fcMove(-1)">◀ 前</button>
+    <span class="fc-ct" id="fcCt">— / —</span>
+    <button class="fc-nb" id="fcNext" onclick="fcMove(1)">次 ▶</button>
+  </div>
+  <div class="fc-score"><span id="fcOkCnt" style="color:var(--green)">✓ 0</span><span id="fcNgCnt" style="color:var(--red)">✗ 0</span></div>
+  <button class="fc-shuffle" onclick="shuffleFC()">⇄ シャッフル</button>
+</div>
+
+<script>
+const PHRASES = {
+  meeting:[
+    {en:"Let's get started.",ja:"始めましょう。",ipa:"/lets ɡet ˈstɑːrtɪd/",use:"会議の開始時に使う定番表現。",variant:"Shall we get started? / Let's begin.",tag:["開始"]},
+    {en:"Could you please introduce yourself?",ja:"自己紹介をお願いできますか？",ipa:"/kʊd juː pliːz ɪntrəˈduːs jɔːrˈself/",use:"初対面の参加者に。",variant:"Would you like to introduce yourself?",tag:["開始"]},
+    {en:"The purpose of today's meeting is to...",ja:"本日の会議の目的は〜です。",ipa:"/ðə ˈpɜːrpəs əv təˈdeɪz ˈmiːtɪŋ ɪz tuː/",use:"冒頭でアジェンダを共有するときに。",variant:"Today's agenda covers...",tag:["開始"]},
+    {en:"Could you elaborate on that?",ja:"もう少し詳しく説明していただけますか？",ipa:"/kʊd juː ɪˈlæbəreɪt ɒn ðæt/",use:"相手の発言について詳細を求めるときに。",variant:"Could you expand on that?",tag:["確認"]},
+    {en:"I'd like to add to that point.",ja:"その点について追加したいことがあります。",ipa:"/aɪd laɪk tə æd tə ðæt pɔɪnt/",use:"他者の発言に補足情報を加えるときに。",variant:"Building on that, I would like to mention...",tag:["発言"]},
+    {en:"Let me make sure I understand correctly.",ja:"正しく理解できているか確認させてください。",ipa:"/let miː meɪk ʃʊər aɪ ˌʌndərˈstænd kəˈrektli/",use:"誤解を防ぐための確認表現。",variant:"Just to clarify...",tag:["確認"]},
+    {en:"Let's table this for now and move on.",ja:"これは一旦保留にして先に進みましょう。",ipa:"/lets ˈteɪbl ðɪs fɔːr naʊ ænd muːv ɒn/",use:"⚠️ table は米語では「保留」英語では「議題に上げる」なので注意。",variant:"Let's park this for now.",tag:["進行"]},
+    {en:"We're running low on time.",ja:"時間が少なくなってきました。",ipa:"/wɪər ˈrʌnɪŋ loʊ ɒn taɪm/",use:"会議の終盤で時間を意識させるときに。",variant:"We're running out of time.",tag:["進行"]},
+    {en:"To summarize what we've discussed...",ja:"ここまで議論してきた内容をまとめると...",ipa:"/tə ˈsʌməraɪz wɒt wɪv dɪˈskʌst/",use:"会議の締めや議題の区切りで使う。",variant:"In summary... / To recap...",tag:["まとめ"]},
+    {en:"Does everyone agree with this approach?",ja:"このアプローチにみなさん同意しますか？",ipa:"/dʌz ˈevriwʌn əˈɡriː wɪð ðɪs əˈproʊtʃ/",use:"合意形成を確認するときに。",variant:"Is everyone on board with this?",tag:["合意"]},
+    {en:"I'll follow up with an email after the meeting.",ja:"会議後にメールでフォローアップします。",ipa:"/aɪl ˈfɒloʊ ʌp wɪð ən ˈiːmeɪl ˈɑːftər ðə ˈmiːtɪŋ/",use:"会議の終わりに行動を約束する表現。",variant:"I'll send a summary email.",tag:["クロージング"]},
+    {en:"Who will be responsible for this action item?",ja:"このアクションアイテムは誰が担当しますか？",ipa:"/huː wɪl biː rɪˈspɒnsɪbl fɔːr ðɪs ˈækʃən ˈaɪtəm/",use:"担当者を明確にするときに。",variant:"Who owns this action?",tag:["アクション"]},
+    {en:"The deadline for this is end of next week.",ja:"これの期限は来週末です。",ipa:"/ðə ˈdedlaɪn fɔːr ðɪs ɪz end əv nekst wiːk/",use:"締め切りを明確にするときに。",variant:"This needs to be completed by...",tag:["アクション"]},
+    {en:"Any questions before we wrap up?",ja:"締める前に質問はありますか？",ipa:"/ˈeni ˈkwestʃənz bɪˈfɔːr wiː ræp ʌp/",use:"会議の終わりに質問を促すときに。",variant:"Are there any remaining questions?",tag:["クロージング"]},
+    {en:"Could you share your screen?",ja:"画面を共有していただけますか？",ipa:"/kʊd juː ʃer jɔːr skriːn/",use:"オンライン会議でスクリーン共有を依頼するときに。",variant:"Can you pull up the document?",tag:["オンライン"]},
+    {en:"I'm sorry, you broke up. Could you repeat that?",ja:"すみません、音声が途切れました。繰り返していただけますか？",ipa:"/aɪm ˈsɒri juː broʊk ʌp kʊd juː rɪˈpiːt ðæt/",use:"オンライン会議での通信不良時の定番フレーズ。",variant:"You're cutting out. Could you say that again?",tag:["オンライン"]},
+  ],
+  email:[
+    {en:"I hope this email finds you well.",ja:"お世話になっております。",ipa:"/aɪ hoʊp ðɪs ˈiːmeɪl faɪndz juː wel/",use:"メールの書き出しとして最も一般的な表現。",variant:"I hope you are doing well.",tag:["書き出し"]},
+    {en:"I am writing to inform you of...",ja:"〜についてお知らせするためにご連絡しています。",ipa:"/aɪ æm ˈraɪtɪŋ tə ɪnˈfɔːrm juː əv/",use:"報告・通知メールの書き出し。",variant:"I am writing to update you on...",tag:["書き出し"]},
+    {en:"I am writing to inquire about...",ja:"〜についてお伺いしたく、ご連絡しています。",ipa:"/aɪ æm ˈraɪtɪŋ tə ɪnˈkwaɪər əˈbaʊt/",use:"質問・問い合わせのメールの書き出し。",variant:"I have a question regarding...",tag:["書き出し"]},
+    {en:"Please find attached the document you requested.",ja:"ご依頼いただいた文書を添付いたします。",ipa:"/pliːz faɪnd əˈtætʃt ðə ˈdɒkjʊmənt juː rɪˈkwestɪd/",use:"添付ファイルを送るときの定番表現。",variant:"Attached is the report for your review.",tag:["添付"]},
+    {en:"Could you please confirm receipt of this email?",ja:"このメールの受信をご確認いただけますか？",ipa:"/kʊd juː pliːz kənˈfɜːrm rɪˈsiːt əv ðɪs ˈiːmeɪl/",use:"重要なメールを送ったとき、受信確認を求める表現。",variant:"Please acknowledge receipt.",tag:["確認"]},
+    {en:"I would appreciate your prompt response.",ja:"迅速なご回答をよろしくお願いします。",ipa:"/aɪ wʊd əˈpriːʃɪeɪt jɔːr prɒmpt rɪˈspɒns/",use:"急ぎの案件で早めの返信を求めるときに。",variant:"A timely response would be greatly appreciated.",tag:["依頼"]},
+    {en:"Please let me know if you have any questions.",ja:"ご質問があればお知らせください。",ipa:"/pliːz let miː noʊ ɪf juː hæv ˈeni ˈkwestʃənz/",use:"メールの締めとして最も一般的な表現。",variant:"Feel free to reach out if you need any clarification.",tag:["結び"]},
+    {en:"I look forward to hearing from you.",ja:"ご連絡をお待ちしております。",ipa:"/aɪ lʊk ˈfɔːrwərd tə ˈhɪərɪŋ frəm juː/",use:"返信を期待するメールの結びに。",variant:"I look forward to your response.",tag:["結び"]},
+    {en:"As per our conversation earlier today...",ja:"本日先ほどの会話でお伝えしたように...",ipa:"/æz pɜːr ˈaʊər ˌkɒnvərˈseɪʃən ˈɜːrlɪər təˈdeɪ/",use:"会議・電話の内容をメールで確認するときに。",variant:"As discussed, / Following up on our conversation...",tag:["フォローアップ"]},
+    {en:"I apologize for any inconvenience caused.",ja:"ご迷惑をおかけして申し訳ございません。",ipa:"/aɪ əˈpɒlədʒaɪz fɔːr ˈeni ˌɪnkənˈviːnɪəns kɔːzd/",use:"問題やミスについて謝罪するときの丁寧な表現。",variant:"We sincerely apologize for the inconvenience.",tag:["謝罪"]},
+    {en:"I will keep you updated on the progress.",ja:"進捗をお知らせし続けます。",ipa:"/aɪ wɪl kiːp juː ˈʌpdeɪtɪd ɒn ðə ˈprɒɡres/",use:"長期プロジェクトの定期報告を約束するときに。",variant:"I will provide regular updates.",tag:["報告"]},
+    {en:"Please note that the deadline has been extended to...",ja:"締め切りが〜まで延長されたことをご留意ください。",ipa:"/pliːz noʊt ðæt ðə ˈdedlaɪn hæz biːn ɪkˈstendɪd tuː/",use:"変更事項を通知するときに。",variant:"Please be advised that...",tag:["変更通知"]},
+    {en:"We regret to inform you that...",ja:"残念ながら〜をお知らせしなければなりません。",ipa:"/wiː rɪˈɡret tə ɪnˈfɔːrm juː ðæt/",use:"悪いニュースを伝えるときのフォーマルな表現。",variant:"Unfortunately, I need to let you know that...",tag:["通知"]},
+    {en:"Further to my previous email...",ja:"先のメールに追記いたします。",ipa:"/ˈfɜːrðər tə maɪ ˈpriːvɪəs ˈiːmeɪl/",use:"前のメールへの補足・追加情報を送るときに。",variant:"Following my last email...",tag:["フォローアップ"]},
+    {en:"Thank you for your continued support.",ja:"引き続きのご支援ありがとうございます。",ipa:"/θæŋk juː fɔːr jɔːr kənˈtɪnjuːd səˈpɔːrt/",use:"長期的な取引先・関係者への感謝表現。",variant:"Thank you for your ongoing collaboration.",tag:["感謝"]},
+  ],
+  iso:[
+    {en:"Could you please show me the procedure for this process?",ja:"このプロセスの手順書を見せていただけますか？",ipa:"/kʊd juː pliːz ʃoʊ miː ðə prəˈsiːdʒər fɔːr ðɪs ˈprɒses/",use:"監査員が手順書を要求するときの標準表現。",variant:"May I see the documented procedure?",tag:["監査員"]},
+    {en:"What is your control method for this operation?",ja:"この作業の管理方法は何ですか？",ipa:"/wɒt ɪz jɔːr kənˈtroʊl ˈmeθəd fɔːr ðɪs ˌɒpəˈreɪʃən/",use:"プロセスの管理手法を確認するときに。",variant:"How do you control this process?",tag:["監査員"]},
+    {en:"Can you provide objective evidence of this?",ja:"これについて客観的証拠を提供できますか？",ipa:"/kæn juː prəˈvaɪd əbˈdʒektɪv ˈevɪdəns əv ðɪs/",use:"ISO定義の「客観的証拠」を要求する核心的な表現。",variant:"Is there documented evidence available?",tag:["監査員","証拠"]},
+    {en:"Could I see the calibration records for this equipment?",ja:"この機器の校正記録を見せていただけますか？",ipa:"/kʊd aɪ siː ðə ˌkælɪˈbreɪʃən ˈrekərdz fɔːr ðɪs ɪˈkwɪpmənt/",use:"測定機器の校正状態を確認する。",variant:"When was this instrument last calibrated?",tag:["監査員","校正"]},
+    {en:"This appears to be a nonconformance.",ja:"これは不適合と思われます。",ipa:"/ðɪs əˈpɪərz tə biː ə ˌnɒnkənˈfɔːrməns/",use:"appears to be = 断言を避けた丁寧な表現。",variant:"I would like to raise this as a finding.",tag:["監査員","NC"]},
+    {en:"I'd like to note this as an OFI.",ja:"これをOFI（改善の機会）として記録したいと思います。",ipa:"/aɪd laɪk tə noʊt ðɪs æz ən ˌoʊefˈaɪ/",use:"NC未満の軽微な指摘にOFIを使う。是正義務なし。",variant:"I'll record this as an observation.",tag:["監査員","OFI"]},
+    {en:"What corrective actions have been taken?",ja:"どのような是正処置が講じられましたか？",ipa:"/wɒt kəˈrektɪv ˈækʃənz hæv biːn ˈteɪkən/",use:"前回の指摘事項へのフォローアップで使う。",variant:"Can you describe the corrective actions implemented?",tag:["監査員","是正"]},
+    {en:"Can you trace this product to the original material?",ja:"この製品を原材料まで追跡できますか？",ipa:"/kæn juː treɪs ðɪs ˈprɒdʌkt tə ðə əˈrɪdʒɪnəl məˈtɪərɪəl/",use:"トレーサビリティの確認。",variant:"Is full traceability maintained for this part?",tag:["監査員","トレース"]},
+    {en:"What is the root cause of this nonconformance?",ja:"この不適合の根本原因は何ですか？",ipa:"/wɒt ɪz ðə ruːt kɔːz əv ðɪs ˌnɒnkənˈfɔːrməns/",use:"RCA（根本原因分析）の結果を確認する。",variant:"Walk me through your root cause analysis.",tag:["監査員","RCA"]},
+    {en:"Please describe how you prevent recurrence.",ja:"再発防止をどのように行っているか説明してください。",ipa:"/pliːz dɪˈskraɪb haʊ juː prɪˈvent rɪˈkɜːrəns/",use:"是正処置の核心。水平展開も含めて説明できるとよい。",variant:"What measures are in place to prevent reoccurrence?",tag:["監査員","再発防止"]},
+    {en:"We have prepared the required documents.",ja:"必要な文書を準備しました。",ipa:"/wiː hæv prɪˈpeərd ðə rɪˈkwaɪərd ˈdɒkjʊmənts/",use:"被監査者が文書準備できていることを示す。",variant:"All records are available for your review.",tag:["被監査者"]},
+    {en:"The corrective action was implemented on [date].",ja:"是正処置は[日付]に実施されました。",ipa:"/ðə kəˈrektɪv ˈækʃən wɒz ˈɪmplɪmentɪd ɒn/",use:"受動態で客観性を持たせる是正処置報告の定番。",variant:"We completed the corrective action on...",tag:["被監査者","是正"]},
+    {en:"We verify effectiveness at the 30/60/90 day mark.",ja:"30日・60日・90日後に有効性を検証します。",ipa:"/wiː ˈverɪfaɪ ɪˈfektɪvnəs æt ðə mɑːrk/",use:"IATF 16949では有効性確認が必須。",variant:"Effectiveness verification is scheduled for...",tag:["被監査者","有効性"]},
+    {en:"This is our control plan for the process.",ja:"これがそのプロセスのコントロールプランです。",ipa:"/ðɪs ɪz ˈaʊər kənˈtroʊl plæn fɔːr ðə ˈprɒses/",use:"コントロールプランを提示するときに。",variant:"Our control plan details the inspection methods and frequencies.",tag:["被監査者","文書"]},
+    {en:"I'd like to close the audit with a few observations.",ja:"いくつかの所見で監査を締めたいと思います。",ipa:"/aɪd laɪk tə kloʊz ðə ˈɔːdɪt wɪð ə fjuː ˌɒbzərˈveɪʃənz/",use:"クロージングミーティングで監査員が所見をまとめるときに。",variant:"In summary, here are the key findings from today's audit.",tag:["クロージング","監査員"]},
+    {en:"The scope of this audit includes all production processes.",ja:"この監査の範囲にはすべての生産プロセスが含まれます。",ipa:"/ðə skoʊp əv ðɪs ˈɔːdɪt ɪnˈkluːdz ɔːl prəˈdʌkʃən ˈprɒsesɪz/",use:"オープニングミーティングで監査範囲を説明するときに。",variant:"Today we will be auditing the following processes...",tag:["オープニング"]},
+  ],
+  it:[
+    {en:"The system is down. We're investigating.",ja:"システムがダウンしています。調査中です。",ipa:"/ðə ˈsɪstəm ɪz daʊn wiːr ɪnˈvestɪɡeɪtɪŋ/",use:"インシデント発生時の第一報に使う表現。",variant:"We are experiencing a system outage.",tag:["インシデント"]},
+    {en:"Let me check the error logs.",ja:"エラーログを確認させてください。",ipa:"/let miː tʃek ðə ˈerər lɒɡz/",use:"問題の原因を調査するときに。",variant:"I'll pull up the logs right away.",tag:["デバッグ"]},
+    {en:"Can you reproduce the issue?",ja:"この問題を再現できますか？",ipa:"/kæn juː ˌriːprəˈduːs ðə ˈɪʃuː/",use:"バグ報告を受けたときに再現手順を確認する。",variant:"Is this issue reproducible?",tag:["デバッグ"]},
+    {en:"We need to roll back the deployment.",ja:"デプロイをロールバックする必要があります。",ipa:"/wiː niːd tə roʊl bæk ðə dɪˈplɔɪmənt/",use:"デプロイ後に問題が発生したときの緊急対応。",variant:"Let's revert to the previous version.",tag:["デプロイ"]},
+    {en:"The API endpoint is returning a 500 error.",ja:"APIエンドポイントが500エラーを返しています。",ipa:"/ðə ˌeɪpiːˈaɪ ˈendpɔɪnt ɪz rɪˈtɜːrnɪŋ ə faɪv hʌndrəd ˈerər/",use:"技術的な問題を正確に報告するときに。",variant:"We're getting an internal server error from the API.",tag:["エラー"]},
+    {en:"The pull request is ready for review.",ja:"プルリクエストがレビュー準備完了です。",ipa:"/ðə pʊl rɪˈkwest ɪz ˈredi fɔːr rɪˈvjuː/",use:"コードレビューを依頼するときに。",variant:"I've submitted a PR for your review.",tag:["開発"]},
+    {en:"We're blocked on this dependency.",ja:"この依存関係でブロックされています。",ipa:"/wɪər blɒkt ɒn ðɪs dɪˈpendənsi/",use:"外部要因で作業が止まっているときに。",variant:"We can't proceed until X is resolved.",tag:["ブロッカー"]},
+    {en:"Let's set up a test environment first.",ja:"まずテスト環境をセットアップしましょう。",ipa:"/lets set ʌp ə test ɪnˈvaɪrənmənt fɜːrst/",use:"本番環境で試す前にテスト環境での確認を提案する。",variant:"We should test this in staging before production.",tag:["テスト"]},
+    {en:"The bug has been fixed in the latest release.",ja:"最新リリースでバグが修正されました。",ipa:"/ðə bʌɡ hæz biːn fɪkst ɪn ðə ˈleɪtəst rɪˈliːs/",use:"現在完了を使って「今は直っている」ことを示す。",variant:"This issue has been resolved in v2.1.0.",tag:["リリース"]},
+    {en:"The deployment is scheduled for tonight at 2 AM.",ja:"デプロイは今夜の午前2時に予定されています。",ipa:"/ðə dɪˈplɔɪmənt ɪz ˈskedʒuːld fɔːr təˈnaɪt æt tuː eɪem/",use:"メンテナンス時間を告知するときに。",variant:"We have a planned maintenance window at...",tag:["デプロイ"]},
+    {en:"Let's sync up before the end of day.",ja:"今日中に状況を確認し合いましょう。",ipa:"/lets sɪŋk ʌp bɪˈfɔːr ðə end əv deɪ/",use:"状況共有の短いミーティングを提案するときに。",variant:"Can we do a quick sync this afternoon?",tag:["コミュニケーション"]},
+    {en:"The system performance has improved significantly.",ja:"システムパフォーマンスが大幅に改善されました。",ipa:"/ðə ˈsɪstəm pəˈfɔːrməns hæz ɪmˈpruːvd sɪɡˈnɪfɪkəntli/",use:"最適化後の改善報告。",variant:"Response times are down by 40% after the optimization.",tag:["パフォーマンス"]},
+    {en:"We need to automate this process to reduce errors.",ja:"エラーを減らすためにこのプロセスを自動化する必要があります。",ipa:"/wiː niːd tə ˈɔːtəmeɪt ðɪs ˈprɒses tə rɪˈduːs ˈerərz/",use:"自動化の提案。製造エンジニアリングでも使う。",variant:"Manual steps increase the risk of human error.",tag:["自動化"]},
+    {en:"The sprint review is scheduled for Friday afternoon.",ja:"スプリントレビューは金曜日の午後に予定されています。",ipa:"/ðə sprɪnt rɪˈvjuː ɪz ˈskedʒuːld fɔːr ˈfraɪdeɪ ˌɑːftərˈnuːn/",use:"アジャイル開発のスプリントサイクルに関する表現。",variant:"We have our sprint demo this Friday.",tag:["アジャイル"]},
+    {en:"Could you document this as a known issue?",ja:"これを既知の問題として文書化していただけますか？",ipa:"/kʊd juː ˈdɒkjʊment ðɪs æz ə noʊn ˈɪʃuː/",use:"バグや制限事項を正式記録するよう依頼するときに。",variant:"Please log this in the issue tracker.",tag:["文書化"]},
+  ],
+  nego:[
+    {en:"We'd like to propose the following terms.",ja:"以下の条件を提案させていただきます。",ipa:"/wiːd laɪk tə prəˈpoʊz ðə ˈfɒloʊɪŋ tɜːrmz/",use:"交渉の冒頭で提案を切り出すときに。",variant:"Our proposal is as follows...",tag:["提案"]},
+    {en:"That's a reasonable point, however...",ja:"それはもっともな指摘ですが...",ipa:"/ðæts ə ˈriːzənəbl pɔɪnt haʊˈevər/",use:"相手の意見を尊重しつつ反論するときに。",variant:"I understand your concern, but...",tag:["反論"]},
+    {en:"Would you be willing to consider...?",ja:"〜をご検討いただけますか？",ipa:"/wʊd juː biː ˈwɪlɪŋ tə kənˈsɪdər/",use:"妥協案や代替案を提示するときに。",variant:"Would you consider...? / How about...?",tag:["代替案"]},
+    {en:"Our bottom line is...",ja:"私どもとしての最終ラインは〜です。",ipa:"/ˈaʊər ˈbɒtəm laɪn ɪz/",use:"これ以上は譲れない条件を明示するときに。",variant:"We cannot go below... / The minimum we can accept is...",tag:["最終ライン"]},
+    {en:"Let's find a middle ground.",ja:"お互いに折り合える点を見つけましょう。",ipa:"/lets faɪnd ə ˈmɪdl ɡraʊnd/",use:"両者が歩み寄って妥協点を探るときに。",variant:"Let's meet halfway. / Can we reach a compromise?",tag:["妥協"]},
+    {en:"I need to check with my team before committing.",ja:"確約する前にチームに確認する必要があります。",ipa:"/aɪ niːd tə tʃek wɪð maɪ tiːm bɪˈfɔːr kəˈmɪtɪŋ/",use:"即答を避け、内部確認の時間を取るときに。",variant:"I'll need to run this by my manager.",tag:["確認"]},
+    {en:"We can offer X in exchange for Y.",ja:"YをいただければXをご提供できます。",ipa:"/wiː kæn ˈɒfər eks ɪn ɪksˈtʃeɪndʒ fɔːr waɪ/",use:"バーター交渉で条件を提示するときに。",variant:"If you can agree to..., we would be able to...",tag:["条件提示"]},
+    {en:"Let me get back to you on this.",ja:"この件については改めてご連絡いたします。",ipa:"/let miː ɡet bæk tə juː ɒn ðɪs/",use:"即答できないときの汎用的な表現。",variant:"I'll follow up with our answer by end of day.",tag:["保留"]},
+    {en:"Could we revisit the pricing structure?",ja:"価格体系を見直すことはできますか？",ipa:"/kʊd wiː ˌriːˈvɪzɪt ðə ˈpraɪsɪŋ ˈstrʌktʃər/",use:"価格交渉を改めて開始するときに。revisit = 再検討。",variant:"Is there any flexibility on the pricing?",tag:["価格"]},
+    {en:"That works for us.",ja:"それで問題ありません。",ipa:"/ðæt wɜːrks fɔːr ʌs/",use:"相手の提案を受け入れるときのカジュアルかつ丁寧な表現。",variant:"That's acceptable. / We can agree to that.",tag:["合意"]},
+    {en:"This is subject to management approval.",ja:"これはマネジメントの承認が必要です。",ipa:"/ðɪs ɪz ˈsʌbdʒɪkt tə ˈmænɪdʒmənt əˈpruːvəl/",use:"最終決定には上司の承認が必要な場合に。",variant:"I will need sign-off from my director.",tag:["承認"]},
+    {en:"Can we put this in writing?",ja:"これを書面にしていただけますか？",ipa:"/kæn wiː pʊt ðɪs ɪn ˈraɪtɪŋ/",use:"口頭合意を文書化するよう求めるときに。",variant:"Could you send a written confirmation?",tag:["文書化"]},
+    {en:"We appreciate your flexibility on this matter.",ja:"この件についてご柔軟に対応いただきありがとうございます。",ipa:"/wiː əˈpriːʃɪeɪt jɔːr ˌfleksɪˈbɪlɪti ɒn ðɪs ˈmætər/",use:"相手が歩み寄ってくれたときの感謝表現。",variant:"Thank you for your understanding.",tag:["感謝"]},
+    {en:"We'd like to request a longer payment term.",ja:"より長い支払い期間を希望します。",ipa:"/wiːd laɪk tə rɪˈkwest ə ˈlɒŋər ˈpeɪmənt tɜːrm/",use:"支払い条件の交渉。",variant:"Could we extend the payment terms to Net 60?",tag:["支払い"]},
+    {en:"Shall we draw up a formal agreement?",ja:"正式な合意書を作成しましょうか？",ipa:"/ʃæl wiː drɔː ʌp ə ˈfɔːrməl əˈɡriːmənt/",use:"交渉妥結後に契約書作成を提案するときに。",variant:"Let's put this in a formal contract.",tag:["合意締結"]},
+  ],
+};
+
+const SCENARIO_COLORS={meeting:'var(--blue)',email:'var(--green)',iso:'var(--gold)',it:'var(--purple)',nego:'var(--pink)'};
+const SCENARIO_LABELS={meeting:'Meeting',email:'Email',iso:'ISO Audit',it:'IT/Eng',nego:'Negotiation'};
+let currentSection='meeting';
+let fcDeck=[],fcIndex=0,fcFlipped=false,fcOK=0,fcNG=0;
+
+function renderSection(sec,q=''){
+  const list=document.getElementById('list-'+sec);
+  const cnt=document.getElementById('cnt-'+sec);
+  const color=SCENARIO_COLORS[sec];
+  const filtered=PHRASES[sec].filter(p=>!q||p.en.toLowerCase().includes(q.toLowerCase())||p.ja.includes(q));
+  cnt.textContent=filtered.length+' フレーズ';
+  list.innerHTML=filtered.map((p,i)=>`
+    <div class="pc" style="--pc-c:${color}" onclick="togglePc(this)">
+      <div class="pc-top">
+        <div class="pc-num">${String(i+1).padStart(2,'0')}</div>
+        <div class="pc-main">
+          <div class="pc-en">${p.en}</div>
+          <div class="pc-ja">${p.ja}</div>
+        </div>
+        <div class="pc-toggle">▾</div>
+      </div>
+      <div class="pc-detail">
+        <div class="pc-ipa">${p.ipa}</div>
+        <div class="pc-use">💡 ${p.use}</div>
+        ${p.variant?`<div class="pc-var">🔄 別表現: ${p.variant}</div>`:''}
+        <div class="pc-tag-row">${p.tag.map(t=>`<span class="pc-tag" style="color:${color};border-color:${color}">${t}</span>`).join('')}</div>
+      </div>
+    </div>`).join('');
+}
+
+function togglePc(el){el.classList.toggle('open')}
+
+function switchTab(btn,sec){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('on'));
+  document.getElementById('sec-'+sec).classList.add('on');
+  currentSection=sec;
+}
+
+function filterPhrases(input,sec){renderSection(sec,input.value)}
+
+function openFC(){
+  fcDeck=[...PHRASES[currentSection]];
+  fcIndex=0;fcOK=0;fcNG=0;fcFlipped=false;
+  document.getElementById('fcDeckInfo').textContent=`// ${SCENARIO_LABELS[currentSection]} — ${fcDeck.length} フレーズ`;
+  document.getElementById('fcOverlay').classList.add('show');
+  document.getElementById('fcToggle').classList.add('active');
+  showFC();
+}
+function closeFC(){
+  document.getElementById('fcOverlay').classList.remove('show');
+  document.getElementById('fcToggle').classList.remove('active');
+}
+function showFC(){
+  const p=fcDeck[fcIndex];
+  const color=SCENARIO_COLORS[currentSection];
+  document.getElementById('fcEn').textContent=p.en;
+  document.getElementById('fcJa').textContent=p.ja;
+  document.getElementById('fcIpa').textContent=p.ipa;
+  document.getElementById('fcUse').textContent=p.use;
+  document.getElementById('fcScenario').textContent=SCENARIO_LABELS[currentSection];
+  document.getElementById('fcScenario').style.cssText=`background:rgba(128,128,128,0.15);color:${color}`;
+  document.getElementById('fcNum').textContent=`${fcIndex+1} / ${fcDeck.length}`;
+  document.getElementById('fcCt').textContent=`${fcIndex+1} / ${fcDeck.length}`;
+  document.getElementById('fcProgF').style.width=((fcIndex+1)/fcDeck.length*100)+'%';
+  document.getElementById('fcOkCnt').textContent=`✓ ${fcOK}`;
+  document.getElementById('fcNgCnt').textContent=`✗ ${fcNG}`;
+  document.getElementById('fcPrev').disabled=fcIndex===0;
+  document.getElementById('fcNext').disabled=fcIndex===fcDeck.length-1;
+  fcFlipped=false;
+  document.getElementById('fcCard').classList.remove('flipped');
+  document.getElementById('fcBack').classList.remove('show');
+}
+function flipCard(){
+  fcFlipped=!fcFlipped;
+  document.getElementById('fcCard').classList.toggle('flipped',fcFlipped);
+  document.getElementById('fcBack').classList.toggle('show',fcFlipped);
+}
+function markOK(){fcOK++;fcMove(1)}
+function markNG(){fcNG++;fcMove(1)}
+function fcMove(dir){
+  fcIndex=Math.max(0,Math.min(fcDeck.length-1,fcIndex+dir));
+  showFC();
+}
+function shuffleFC(){
+  for(let i=fcDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcDeck[i],fcDeck[j]]=[fcDeck[j],fcDeck[i]];}
+  fcIndex=0;fcOK=0;fcNG=0;showFC();
+}
+
+// Initialize all sections
+Object.keys(PHRASES).forEach(s=>renderSection(s));
+</script>
+</body>
+</html>

@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etymology — ENG HUB</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080c14;--bg2:#0d1320;--bg3:#131a2a;--surface:#1a2235;
+  --border:#1f2d45;--border2:rgba(255,255,255,0.14);
+  --pink:#e91e8c;--pink-dim:rgba(233,30,140,0.12);
+  --blue:#4fc3f7;--blue-dim:rgba(79,195,247,0.12);
+  --gold:#f4c842;--gold-dim:rgba(244,200,66,0.12);
+  --green:#29d89e;--green-dim:rgba(41,216,158,0.12);
+  --purple:#a78bfa;--purple-dim:rgba(167,139,250,0.12);
+  --red:#ff6b6b;--amber:#f59e0b;
+  --text:#d8e2f0;--text-dim:#6b7f99;--text-bright:#f0f4ff;--faint:#3a4158;
+  --mono:'JetBrains Mono',monospace;--sans:'Noto Sans JP',sans-serif;--display:'Syne',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;min-height:100vh}
+button{font-family:var(--sans);cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(8,12,20,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 1.5rem;display:flex;align-items:center;gap:1rem;height:52px;flex-wrap:wrap}
+.nav-logo{font-family:var(--mono);font-size:12px;color:var(--pink);font-weight:600;letter-spacing:0.1em}
+.nav-back{padding:4px 10px;border:1px solid var(--border2);border-radius:4px;font-size:11px;color:var(--text-dim);transition:all 0.2s}
+.nav-back:hover{color:var(--blue);border-color:var(--blue)}
+.nav-title{font-family:var(--display);font-size:14px;font-weight:700;color:var(--text-bright);flex:1}
+.nav-fc-btn{padding:5px 14px;border:1px solid var(--border2);border-radius:4px;background:none;color:var(--text-dim);font-size:12px;transition:all 0.2s}
+.nav-fc-btn:hover{border-color:var(--purple);color:var(--purple)}
+.nav-fc-btn.active{background:var(--purple-dim);border-color:var(--purple);color:var(--purple)}
+
+/* TABS */
+.tabbar{padding:0 1.5rem;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;gap:0;overflow-x:auto}
+.tab{padding:11px 18px;font-size:12px;font-weight:500;color:var(--text-dim);border:none;border-bottom:2px solid transparent;background:none;white-space:nowrap;transition:all 0.15s}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--purple);border-bottom-color:var(--purple)}
+
+/* CONTENT */
+.content{padding:18px 1.5rem;max-width:1000px}
+.sec{display:none}.sec.on{display:block}
+
+/* TOOLBAR */
+.toolbar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.search-input{padding:7px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-size:13px;width:200px;outline:none;font-family:var(--mono);transition:border 0.2s}
+.search-input:focus{border-color:var(--purple)}
+.search-input::placeholder{color:var(--text-dim)}
+.cat-btn{padding:4px 12px;border:1px solid var(--border2);border-radius:20px;background:none;color:var(--text-dim);font-size:11px;font-family:var(--mono);transition:all 0.15s}
+.cat-btn:hover{color:var(--text)}
+.cat-btn.on{border-color:var(--purple);color:var(--purple);background:var(--purple-dim)}
+.word-count{font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-left:auto}
+
+/* ROOT CARDS */
+.root-list{display:flex;flex-direction:column;gap:8px}
+.rc{background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.rc-head{padding:13px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:background 0.15s}
+.rc-head:hover{background:var(--bg3)}
+.rc.open .rc-head{border-bottom:1px solid var(--border);background:var(--bg3)}
+.rc-root{font-family:var(--mono);font-size:16px;font-weight:600;color:var(--purple);min-width:120px}
+.rc-meaning{font-size:13px;color:var(--text-bright);flex:1}
+.rc-en{font-size:11px;color:var(--text-dim);font-family:var(--mono)}
+.rc-count{font-family:var(--mono);font-size:10px;color:var(--text-dim);padding:2px 8px;border-radius:3px;background:var(--bg3)}
+.rc-cat{font-size:9px;padding:2px 7px;border-radius:2px;font-family:var(--mono)}
+.cat-move{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(79,195,247,0.3)}
+.cat-make{background:var(--green-dim);color:var(--green);border:1px solid rgba(41,216,158,0.3)}
+.cat-see{background:var(--gold-dim);color:var(--gold);border:1px solid rgba(244,200,66,0.3)}
+.cat-say{background:var(--pink-dim);color:var(--pink);border:1px solid rgba(233,30,140,0.3)}
+.cat-hold{background:var(--purple-dim);color:var(--purple);border:1px solid rgba(167,139,250,0.3)}
+.rc-arrow{font-size:11px;color:var(--text-dim);transition:transform 0.2s}
+.rc.open .rc-arrow{transform:rotate(180deg)}
+.rc-body{display:none;padding:14px 16px}
+.rc.open .rc-body{display:block}
+.word-table{width:100%;border-collapse:collapse}
+.word-table th{font-family:var(--mono);font-size:9px;color:var(--text-dim);letter-spacing:0.1em;text-transform:uppercase;padding:6px 10px;text-align:left;border-bottom:1px solid var(--border);background:var(--bg3)}
+.word-table td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top;font-size:12px}
+.word-table tr:last-child td{border-bottom:none}
+.word-table tr:hover td{background:rgba(255,255,255,0.02)}
+.wt-en{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--text-bright)}
+.wt-pos{font-size:9px;padding:1px 5px;border-radius:2px;background:var(--bg3);color:var(--text-dim);font-family:var(--mono);margin-left:5px}
+.wt-analysis{font-family:var(--mono);font-size:11px;color:var(--purple);margin-top:3px}
+.wt-jp{color:var(--text)}
+.wt-ex{font-family:var(--mono);font-size:11px;color:var(--text-dim);line-height:1.7}
+.ex-hl{color:var(--purple);font-weight:600}
+
+/* AFFIX GRID */
+.affix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-bottom:20px}
+.affix-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px}
+.affix-card.suffix{border-left:2px solid var(--gold)}
+.affix-card:not(.suffix){border-left:2px solid var(--blue)}
+.affix-key{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--purple);margin-bottom:4px}
+.affix-card:not(.suffix) .affix-key{color:var(--blue)}
+.affix-card.suffix .affix-key{color:var(--gold)}
+.affix-meaning{font-size:12px;color:var(--text);margin-bottom:8px}
+.affix-examples{display:flex;flex-direction:column;gap:4px}
+.affix-example{font-family:var(--mono);font-size:10px;color:var(--text-dim);padding:3px 6px;background:var(--bg3);border-radius:3px}
+
+/* POS TABLE */
+.pos-table{width:100%;border-collapse:collapse;font-size:12px}
+.pos-table th{background:var(--surface);padding:8px 12px;text-align:left;color:var(--text-dim);font-weight:400;font-family:var(--mono);font-size:10px;letter-spacing:0.08em;border:1px solid var(--border)}
+.pos-table td{padding:9px 12px;border:1px solid var(--border);color:var(--text);background:var(--bg2);vertical-align:top}
+.pos-table tr:hover td{background:var(--bg3)}
+.pos-root-cell{font-family:var(--mono);font-weight:600;color:var(--purple)}
+.pos-v{color:#ff8a8a}.pos-n{color:#4fc3f7}.pos-adj{color:#29d89e}.pos-adv{color:#f4c842}
+
+/* SECTION HEADER */
+.sec-label{font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:12px;margin-top:20px;padding-bottom:6px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.sec-label::before{content:'//';color:var(--purple)}
+.intro-box{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--purple);border-radius:0 8px 8px 0;padding:14px 16px;margin-bottom:20px;font-size:13px;color:var(--text-dim);line-height:1.9}
+.intro-box strong{color:var(--text)}
+.stat-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.stat-item{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:10px 16px;text-align:center}
+.stat-n{font-family:var(--mono);font-size:20px;font-weight:600;color:var(--purple)}
+.stat-l{font-size:10px;color:var(--text-dim);margin-top:2px;letter-spacing:0.08em}
+
+/* FLASHCARD */
+.fc-overlay{display:none;position:fixed;inset:0;background:var(--bg);z-index:300;flex-direction:column;align-items:center;justify-content:center;padding:2rem}
+.fc-overlay.show{display:flex}
+.fc-card{width:100%;max-width:620px;min-height:280px;background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:2.5rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:all 0.2s;position:relative;user-select:none}
+.fc-card:hover{border-color:var(--purple);transform:translateY(-2px)}
+.fc-card.flipped{border-color:var(--purple)}
+.fc-root-tag{position:absolute;top:14px;left:14px;font-family:var(--mono);font-size:10px;color:var(--purple);padding:2px 7px;border:1px solid rgba(167,139,250,0.3);border-radius:2px}
+.fc-num{position:absolute;top:14px;right:14px;font-family:var(--mono);font-size:10px;color:var(--text-dim)}
+.fc-word{font-family:var(--mono);font-size:22px;font-weight:600;margin-bottom:6px;color:var(--text-bright)}
+.fc-analysis{font-family:var(--mono);font-size:12px;color:var(--purple);margin-bottom:10px}
+.fc-hint{font-size:11px;color:var(--faint);margin-top:8px}
+.fc-back{display:none;width:100%;padding-top:14px;border-top:1px solid var(--border);margin-top:14px}
+.fc-card.flipped .fc-back{display:block}
+.fc-jp{font-size:17px;color:var(--green);text-align:center;margin-bottom:8px}
+.fc-ex-fc{font-family:var(--mono);font-size:11px;color:var(--text-dim);text-align:center;line-height:1.8}
+.fc-btns{display:flex;gap:10px;margin-top:12px;justify-content:center}
+.fc-btn-ok{padding:6px 20px;border-radius:5px;font-size:12px;border:1px solid var(--green);color:var(--green);background:var(--green-dim)}
+.fc-btn-ng{padding:6px 20px;border-radius:5px;font-size:12px;border:1px solid var(--red);color:var(--red);background:rgba(255,107,107,0.1)}
+.fc-nav{display:flex;align-items:center;gap:14px;margin-top:14px}
+.fc-nb{padding:7px 18px;border:1px solid var(--border2);border-radius:6px;background:none;color:var(--text);font-size:13px;transition:all 0.15s}
+.fc-nb:hover{background:var(--bg3);border-color:var(--purple)}
+.fc-nb:disabled{opacity:0.3;cursor:not-allowed}
+.fc-ct{font-family:var(--mono);font-size:12px;color:var(--text-dim);min-width:70px;text-align:center}
+.fc-prog{width:100%;max-width:620px;height:3px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:10px}
+.fc-prog-f{height:100%;background:var(--purple);border-radius:2px;transition:width 0.3s}
+.fc-score{font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-top:8px;display:flex;gap:14px}
+.fc-close{position:absolute;top:16px;right:16px;padding:5px 12px;border:1px solid var(--border2);border-radius:4px;background:none;color:var(--text-dim);font-size:12px;transition:all 0.2s}
+.fc-close:hover{color:var(--red);border-color:var(--red)}
+.fc-deck-info{font-family:var(--mono);font-size:10px;color:var(--text-dim);margin-bottom:10px}
+.fc-shuffle{padding:5px 14px;border:1px solid var(--border2);border-radius:4px;background:none;color:var(--text-dim);font-size:11px;margin-top:12px;transition:all 0.2s}
+.fc-shuffle:hover{border-color:var(--purple);color:var(--purple)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-back" href="index.html">← HUB</a>
+  <span class="nav-logo">// ENG-HUB</span>
+  <span class="nav-title">Etymology — 語源学習</span>
+  <button class="nav-fc-btn" id="fcToggle" onclick="openFC()">⊞ 語源フラッシュカード</button>
+</nav>
+
+<div class="tabbar">
+  <button class="tab on" onclick="showTab('roots',this)">語根辞典</button>
+  <button class="tab" onclick="showTab('prefix',this)">接頭語 (20)</button>
+  <button class="tab" onclick="showTab('suffix',this)">接尾語 (15)</button>
+  <button class="tab" onclick="showTab('pos',this)">品詞変化表</button>
+  <button class="tab" onclick="showTab('guide',this)">学習ガイド</button>
+</div>
+
+<div class="content">
+
+<!-- ── ROOTS ── -->
+<div class="sec on" id="tab-roots">
+  <div class="toolbar">
+    <input class="search-input" id="rootSearch" placeholder="語根・単語を検索..." oninput="filterRoots()">
+    <button class="cat-btn on" data-cat="all" onclick="setCat(this)">ALL</button>
+    <button class="cat-btn" data-cat="move" onclick="setCat(this)">🔵 移動</button>
+    <button class="cat-btn" data-cat="make" onclick="setCat(this)">🟢 作成</button>
+    <button class="cat-btn" data-cat="see" onclick="setCat(this)">🟡 視覚</button>
+    <button class="cat-btn" data-cat="say" onclick="setCat(this)">🔴 言語</button>
+    <button class="cat-btn" data-cat="hold" onclick="setCat(this)">🟣 保持</button>
+    <span class="word-count" id="rootCount"></span>
+  </div>
+  <div class="root-list" id="rootList"></div>
+</div>
+
+<!-- ── PREFIX ── -->
+<div class="sec" id="tab-prefix">
+  <div class="sec-label">接頭語 Prefixes — 20語</div>
+  <div class="intro-box">接頭語は語根の前に置かれ、意味の<strong>方向・強度・否定</strong>を追加する。20の主要接頭語を覚えると未知語の意味を大幅に推測できるようになる。</div>
+  <div class="affix-grid" id="prefixGrid"></div>
+</div>
+
+<!-- ── SUFFIX ── -->
+<div class="sec" id="tab-suffix">
+  <div class="sec-label">接尾語 Suffixes — 15語</div>
+  <div class="intro-box">接尾語は語根の後に置かれ、<strong>品詞（名詞・動詞・形容詞・副詞）</strong>を決定する。接尾語を覚えると1つの語根から複数の品詞形を展開できる。</div>
+  <div class="affix-grid" id="suffixGrid"></div>
+</div>
+
+<!-- ── POS TABLE ── -->
+<div class="sec" id="tab-pos">
+  <div class="sec-label">品詞変化表 POS Conversion Table</div>
+  <div class="intro-box">同じ語根から動詞・名詞・形容詞・副詞が派生する。接尾語を付け替えることで品詞を変換できる。<strong>ビジネス文書・ISOレポート作成に必須。</strong></div>
+  <table class="pos-table" id="posTable">
+    <thead><tr>
+      <th>語根 Root</th>
+      <th class="pos-v">動詞 Verb</th>
+      <th class="pos-n">名詞 Noun</th>
+      <th class="pos-adj">形容詞 Adj</th>
+      <th class="pos-adv">副詞 Adv</th>
+    </tr></thead>
+    <tbody id="posBody"></tbody>
+  </table>
+</div>
+
+<!-- ── GUIDE ── -->
+<div class="sec" id="tab-guide">
+  <div class="sec-label">語源学習ガイド</div>
+  <div class="stat-row">
+    <div class="stat-item"><div class="stat-n">20</div><div class="stat-l">語根 Roots</div></div>
+    <div class="stat-item"><div class="stat-n">130+</div><div class="stat-l">派生語 Words</div></div>
+    <div class="stat-item"><div class="stat-n">20</div><div class="stat-l">接頭語</div></div>
+    <div class="stat-item"><div class="stat-n">15</div><div class="stat-l">接尾語</div></div>
+  </div>
+
+  <div class="intro-box">
+    <strong>語源学習の効果：</strong> 1つの語根（例：port = 運ぶ）を覚えると、import / export / transport / support / report / portable の6〜8語を同時に理解できる。<br><br>
+    <strong>記憶のメカニズム：</strong> 孤立した単語を暗記するより、語根ネットワークで「関連付け記憶」を作ることで、脳の長期記憶への転送効率が大幅に上がる。<br><br>
+    <strong>未知語への対応：</strong> 接頭語＋語根＋接尾語に分解することで、初めて見た単語でも意味を推測できる。例：<code style="font-family:var(--mono);color:var(--purple)">re + struct + ion = reconstruction（再建）</code>
+  </div>
+
+  <div class="sec-label">5カテゴリ語根マップ</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-bottom:20px">
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px">
+      <div style="color:var(--blue);font-family:var(--mono);font-size:11px;margin-bottom:8px">🔵 移動 MOVE</div>
+      <div style="font-size:11px;color:var(--text-dim);line-height:2">port / ject / duct / mit / fer / tend / ven / tract</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px">
+      <div style="color:var(--green);font-family:var(--mono);font-size:11px;margin-bottom:8px">🟢 作成 MAKE</div>
+      <div style="font-size:11px;color:var(--text-dim);line-height:2">struct / form / press / gen / pos</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px">
+      <div style="color:var(--gold);font-family:var(--mono);font-size:11px;margin-bottom:8px">🟡 視覚 SEE</div>
+      <div style="font-size:11px;color:var(--text-dim);line-height:2">spect / vis</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px">
+      <div style="color:var(--pink);font-family:var(--mono);font-size:11px;margin-bottom:8px">🔴 言語 SAY</div>
+      <div style="font-size:11px;color:var(--text-dim);line-height:2">dict / scrib / log / graph / sign</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px">
+      <div style="color:var(--purple);font-family:var(--mono);font-size:11px;margin-bottom:8px">🟣 保持 HOLD</div>
+      <div style="font-size:11px;color:var(--text-dim);line-height:2">pend / tain / cept</div>
+    </div>
+  </div>
+
+  <div class="sec-label">12週間ロードマップ</div>
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden">
+    <div style="display:flex;gap:0;overflow-x:auto">
+      <div style="flex:1;min-width:140px;padding:14px;border-right:1px solid var(--border)">
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text-dim);margin-bottom:6px">W 01–03</div>
+        <div style="font-size:12px;font-weight:500;color:var(--text-bright);margin-bottom:4px">Phase 1</div>
+        <div style="font-size:11px;color:var(--text-dim);line-height:1.7">port/form/vis/ject/struct をマスター<br>接頭語 re-/in-/ex- を理解</div>
+      </div>
+      <div style="flex:1;min-width:140px;padding:14px;border-right:1px solid var(--border)">
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text-dim);margin-bottom:6px">W 04–08</div>
+        <div style="font-size:12px;font-weight:500;color:var(--text-bright);margin-bottom:4px">Phase 2</div>
+        <div style="font-size:11px;color:var(--text-dim);line-height:1.7">各語根から20〜40語を展開<br>接尾語で品詞変化を習得</div>
+      </div>
+      <div style="flex:1;min-width:140px;padding:14px">
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text-dim);margin-bottom:6px">W 09–12</div>
+        <div style="font-size:12px;font-weight:500;color:var(--text-bright);margin-bottom:4px">Phase 3</div>
+        <div style="font-size:11px;color:var(--text-dim);line-height:1.7">実文脈（ISO/ビジネス）で運用<br>未知語の推測力を定着</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<!-- FLASHCARD OVERLAY -->
+<div class="fc-overlay" id="fcOverlay">
+  <button class="fc-close" onclick="closeFC()">✕ 閉じる</button>
+  <div class="fc-deck-info" id="fcDeckInfo"></div>
+  <div class="fc-prog"><div class="fc-prog-f" id="fcProgF"></div></div>
+  <div style="height:12px"></div>
+  <div class="fc-card" id="fcCard" onclick="flipCard()">
+    <div class="fc-root-tag" id="fcRootTag"></div>
+    <div class="fc-num" id="fcNum">1 / 0</div>
+    <div class="fc-word" id="fcWord">—</div>
+    <div class="fc-analysis" id="fcAnalysis"></div>
+    <div class="fc-hint">タップして日本語・例文を確認</div>
+    <div class="fc-back" id="fcBack">
+      <div class="fc-jp" id="fcJp"></div>
+      <div class="fc-ex-fc" id="fcEx"></div>
+      <div class="fc-btns">
+        <button class="fc-btn-ok" onclick="event.stopPropagation();markOK()">✓ 正解</button>
+        <button class="fc-btn-ng" onclick="event.stopPropagation();markNG()">✗ 再学習</button>
+      </div>
+    </div>
+  </div>
+  <div class="fc-nav">
+    <button class="fc-nb" id="fcPrev" onclick="fcMove(-1)">◀ 前</button>
+    <span class="fc-ct" id="fcCt">— / —</span>
+    <button class="fc-nb" id="fcNext" onclick="fcMove(1)">次 ▶</button>
+  </div>
+  <div class="fc-score"><span id="fcOkCnt" style="color:var(--green)">✓ 0</span><span id="fcNgCnt" style="color:var(--red)">✗ 0</span></div>
+  <button class="fc-shuffle" onclick="shuffleFC()">⇄ シャッフル</button>
+</div>
+
+<script>
+/* ── DATA ── */
+const ROOTS=[
+  {id:'port',root:'port',meaning:'運ぶ',en:'carry',category:'move',words:[
+    {en:'transport',pos:'v/n',jp:'輸送する・運ぶ',analysis:'trans(向こうへ)+port',ex:'We <w>transport</w> parts from the warehouse to the factory.'},
+    {en:'import',pos:'v/n',jp:'輸入する',analysis:'im(中へ)+port',ex:'Japan <w>imports</w> a lot of oil from overseas.'},
+    {en:'export',pos:'v/n',jp:'輸出する',analysis:'ex(外へ)+port',ex:'Thailand <w>exports</w> automotive parts to many countries.'},
+    {en:'portable',pos:'adj',jp:'持ち運び可能な',analysis:'port+able(できる)',ex:'This is a <w>portable</w> device you can take anywhere.'},
+    {en:'support',pos:'v/n',jp:'支援する・サポート',analysis:'sup(下から)+port',ex:'The team leader must <w>support</w> all members.'},
+    {en:'report',pos:'v/n',jp:'報告する・レポート',analysis:'re(戻して)+port',ex:'Please <w>report</w> the defect to the quality team immediately.'},
+    {en:'deport',pos:'v',jp:'強制退去させる',analysis:'de(離れて)+port',ex:'The government decided to <w>deport</w> illegal immigrants.'},
+    {en:'portfolio',pos:'n',jp:'ポートフォリオ',analysis:'port+folio(葉)',ex:'Show your <w>portfolio</w> during the job interview.'},
+  ]},
+  {id:'spect',root:'spect / spec',meaning:'見る',en:'look / see',category:'see',words:[
+    {en:'inspect',pos:'v',jp:'検査する・点検する',analysis:'in(中を)+spect',ex:'The quality engineer will <w>inspect</w> each part before shipping.'},
+    {en:'respect',pos:'v/n',jp:'尊敬する・尊重',analysis:'re(再び)+spect',ex:'We must <w>respect</w> the safety rules at all times.'},
+    {en:'prospect',pos:'n',jp:'見通し・将来性',analysis:'pro(前を)+spect',ex:'The <w>prospect</w> of promotion motivates employees.'},
+    {en:'suspect',pos:'v/n',jp:'疑う・容疑者',analysis:'sus(下から)+spect',ex:'The auditor began to <w>suspect</w> a process violation.'},
+    {en:'retrospect',pos:'n',jp:'回顧・振り返り',analysis:'retro(後ろ)+spect',ex:'In <w>retrospect</w>, we should have started the project earlier.'},
+    {en:'aspect',pos:'n',jp:'側面・観点',analysis:'a(に向けて)+spect',ex:'Safety is the most important <w>aspect</w> of this design.'},
+    {en:'expect',pos:'v',jp:'期待する・予想する',analysis:'ex(外を)+spect',ex:'I <w>expect</w> the delivery to arrive by Friday.'},
+    {en:'spectator',pos:'n',jp:'観客・傍観者',analysis:'spect+ator(人)',ex:'The <w>spectators</w> watched the presentation carefully.'},
+  ]},
+  {id:'struct',root:'struct',meaning:'建てる・組み立てる',en:'build',category:'make',words:[
+    {en:'construct',pos:'v',jp:'建設する・組み立てる',analysis:'con(共に)+struct',ex:'We will <w>construct</w> a new production line next quarter.'},
+    {en:'structure',pos:'n',jp:'構造・仕組み',analysis:'struct+ure(名詞)',ex:'The management <w>structure</w> needs to be simplified.'},
+    {en:'instruct',pos:'v',jp:'指示する・教える',analysis:'in(中に)+struct',ex:'Please <w>instruct</w> the new staff on the procedure.'},
+    {en:'obstruct',pos:'v',jp:'妨害する・ふさぐ',analysis:'ob(前に)+struct',ex:'Do not <w>obstruct</w> the emergency exit.'},
+    {en:'infrastructure',pos:'n',jp:'インフラ・基盤設備',analysis:'infra(下に)+struct',ex:'Investment in <w>infrastructure</w> is critical for growth.'},
+    {en:'destructive',pos:'adj',jp:'破壊的な',analysis:'de(解体)+struct+ive',ex:'The earthquake had a <w>destructive</w> impact on the facility.'},
+    {en:'reconstruction',pos:'n',jp:'再建・復興',analysis:'re(再び)+con+struct',ex:'The <w>reconstruction</w> of the plant took two years.'},
+  ]},
+  {id:'ject',root:'ject',meaning:'投げる',en:'throw',category:'move',words:[
+    {en:'project',pos:'v/n',jp:'計画する・プロジェクト',analysis:'pro(前へ)+ject',ex:'This <w>project</w> will improve our production efficiency by 20%.'},
+    {en:'reject',pos:'v',jp:'拒否する・却下する',analysis:'re(戻す)+ject',ex:'The QC team had to <w>reject</w> 5% of the total output.'},
+    {en:'inject',pos:'v',jp:'注入する',analysis:'in(中へ)+ject',ex:'They <w>inject</w> resin under high pressure.'},
+    {en:'object',pos:'v/n',jp:'反対する・物体',analysis:'ob(前に)+ject',ex:'Several engineers <w>objected</w> to the new design.'},
+    {en:'eject',pos:'v',jp:'排出する・放出する',analysis:'e(外へ)+ject',ex:'The machine will <w>eject</w> defective parts automatically.'},
+    {en:'subject',pos:'n/v',jp:'主題・対象・従わせる',analysis:'sub(下に)+ject',ex:'The new process is the <w>subject</w> of our audit.'},
+    {en:'trajectory',pos:'n',jp:'軌道・弾道',analysis:'tra(横切る)+ject',ex:'The company\'s <w>trajectory</w> points toward global expansion.'},
+  ]},
+  {id:'duct',root:'duc / duct',meaning:'導く',en:'lead',category:'move',words:[
+    {en:'conduct',pos:'v/n',jp:'実施する・指揮する',analysis:'con(共に)+duct',ex:'We will <w>conduct</w> a full audit next month.'},
+    {en:'educate',pos:'v',jp:'教育する',analysis:'e(外に)+duc+ate',ex:'Companies must <w>educate</w> employees about safety regulations.'},
+    {en:'produce',pos:'v',jp:'生産する・産出する',analysis:'pro(前に)+duce',ex:'This factory can <w>produce</w> 10,000 units per day.'},
+    {en:'reduce',pos:'v',jp:'削減する・減らす',analysis:'re(戻す)+duce',ex:'We need to <w>reduce</w> the defect rate to below 1%.'},
+    {en:'introduce',pos:'v',jp:'導入する・紹介する',analysis:'intro(内に)+duce',ex:'They plan to <w>introduce</w> a new ERP system this year.'},
+    {en:'deduce',pos:'v',jp:'推論する・推測する',analysis:'de(下へ)+duce',ex:'From the data, we can <w>deduce</w> that the process is unstable.'},
+  ]},
+  {id:'form',root:'form',meaning:'形・形づくる',en:'shape / form',category:'make',words:[
+    {en:'transform',pos:'v',jp:'変革する・変換する',analysis:'trans(超えて)+form',ex:'Automation will <w>transform</w> our manufacturing process.'},
+    {en:'inform',pos:'v',jp:'知らせる・通知する',analysis:'in(中に)+form',ex:'Please <w>inform</w> the team about the schedule change.'},
+    {en:'reform',pos:'v/n',jp:'改革する・改善',analysis:'re(再び)+form',ex:'The company began a major quality <w>reform</w> program.'},
+    {en:'uniform',pos:'adj/n',jp:'均一な・制服',analysis:'uni(一つ)+form',ex:'All products must have a <w>uniform</w> surface finish.'},
+    {en:'conform',pos:'v',jp:'準拠する・従う',analysis:'con(共に)+form',ex:'All processes must <w>conform</w> to ISO 9001 requirements.'},
+    {en:'perform',pos:'v',jp:'実施する・遂行する',analysis:'per(完全に)+form',ex:'The auditor will <w>perform</w> a thorough review of all records.'},
+    {en:'format',pos:'n',jp:'形式・フォーマット',analysis:'form+at',ex:'The report <w>format</w> must follow the company template.'},
+  ]},
+  {id:'dict',root:'dict',meaning:'言う・宣言する',en:'say / declare',category:'say',words:[
+    {en:'predict',pos:'v',jp:'予測する',analysis:'pre(前に)+dict',ex:'We can <w>predict</w> failures using statistical process control.'},
+    {en:'dictate',pos:'v',jp:'命令する・口述する',analysis:'dict+ate',ex:'The standard <w>dictates</w> the minimum inspection frequency.'},
+    {en:'verdict',pos:'n',jp:'判決・評決',analysis:'ver(真実)+dict',ex:'The final audit <w>verdict</w> was "minor nonconformity."'},
+    {en:'contradict',pos:'v',jp:'矛盾する・否定する',analysis:'contra(反対)+dict',ex:'The test results <w>contradict</w> the initial assumption.'},
+    {en:'diction',pos:'n',jp:'発音・話し方',analysis:'dict+ion',ex:'Clear <w>diction</w> is essential when presenting in English.'},
+  ]},
+  {id:'mit',root:'mit / miss',meaning:'送る',en:'send',category:'move',words:[
+    {en:'submit',pos:'v',jp:'提出する・服従する',analysis:'sub(下へ)+mit',ex:'Please <w>submit</w> your report by the end of the week.'},
+    {en:'permit',pos:'v/n',jp:'許可する・許可証',analysis:'per(完全に)+mit',ex:'You need written permission to access the restricted area.'},
+    {en:'transmit',pos:'v',jp:'送信する・伝達する',analysis:'trans(超えて)+mit',ex:'The sensor <w>transmits</w> data to the central server.'},
+    {en:'commit',pos:'v',jp:'コミットする・誓約する',analysis:'com(共に)+mit',ex:'We must <w>commit</w> to continuous improvement.'},
+    {en:'omit',pos:'v',jp:'省略する・除外する',analysis:'o(外へ)+mit',ex:'Do not <w>omit</w> any steps in the inspection checklist.'},
+    {en:'mission',pos:'n',jp:'使命・任務',analysis:'miss+ion',ex:'Our <w>mission</w> is to deliver zero-defect products.'},
+    {en:'dismiss',pos:'v',jp:'解雇する・却下する',analysis:'dis(離れて)+miss',ex:'The manager decided to <w>dismiss</w> the complaint without review.'},
+  ]},
+  {id:'vis',root:'vis / vid',meaning:'見る',en:'see',category:'see',words:[
+    {en:'vision',pos:'n',jp:'ビジョン・視覚',analysis:'vis+ion',ex:'The company\'s <w>vision</w> is to become the global quality leader.'},
+    {en:'visible',pos:'adj',jp:'目に見える',analysis:'vis+ible(できる)',ex:'All defects must be <w>visible</w> under standard lighting.'},
+    {en:'revise',pos:'v',jp:'修正する・改訂する',analysis:'re(再び)+vis+e',ex:'We need to <w>revise</w> the control plan after each FMEA update.'},
+    {en:'supervise',pos:'v',jp:'監督する',analysis:'super(上)+vis+e',ex:'The team leader must <w>supervise</w> the assembly process.'},
+    {en:'evidence',pos:'n',jp:'証拠・エビデンス',analysis:'e+vid+ence',ex:'Always document <w>evidence</w> of inspection results.'},
+    {en:'provide',pos:'v',jp:'提供する',analysis:'pro(前)+vid+e',ex:'Management must <w>provide</w> adequate resources for quality.'},
+  ]},
+  {id:'scrib',root:'scrib / script',meaning:'書く',en:'write',category:'say',words:[
+    {en:'describe',pos:'v',jp:'説明する・記述する',analysis:'de(下に)+scrib+e',ex:'Please <w>describe</w> the nonconformity clearly in the report.'},
+    {en:'prescribe',pos:'v',jp:'規定する・処方する',analysis:'pre(前に)+scrib+e',ex:'The procedure <w>prescribes</w> a specific inspection sequence.'},
+    {en:'subscribe',pos:'v',jp:'購読する・同意する',analysis:'sub(下に)+scrib+e',ex:'Please <w>subscribe</w> to the quality alert notification system.'},
+    {en:'manuscript',pos:'n',jp:'原稿・写本',analysis:'manu(手)+script',ex:'The original <w>manuscript</w> of the procedure was handwritten.'},
+    {en:'script',pos:'n',jp:'台本・スクリプト',analysis:'script',ex:'Follow the audit <w>script</w> when interviewing operators.'},
+    {en:'transcript',pos:'n',jp:'議事録・成績証明書',analysis:'trans(越えて)+script',ex:'The <w>transcript</w> of the meeting was distributed to all attendees.'},
+  ]},
+  {id:'pos',root:'pos / pon',meaning:'置く',en:'put / place',category:'make',words:[
+    {en:'propose',pos:'v',jp:'提案する',analysis:'pro(前へ)+pos+e',ex:'I would like to <w>propose</w> a new inspection method.'},
+    {en:'compose',pos:'v',jp:'構成する・作曲する',analysis:'com(共に)+pos+e',ex:'The team is <w>composed</w> of engineers from three departments.'},
+    {en:'expose',pos:'v',jp:'露出させる・暴露する',analysis:'ex(外へ)+pos+e',ex:'Workers should not be <w>exposed</w> to excessive noise.'},
+    {en:'impose',pos:'v',jp:'課す・押しつける',analysis:'im(上に)+pos+e',ex:'The regulator may <w>impose</w> penalties for noncompliance.'},
+    {en:'postpone',pos:'v',jp:'延期する',analysis:'post(後へ)+pon+e',ex:'We had to <w>postpone</w> the audit due to the holiday.'},
+    {en:'dispose',pos:'v',jp:'処分する・配置する',analysis:'dis(別々に)+pos+e',ex:'All hazardous materials must be <w>disposed</w> of properly.'},
+  ]},
+  {id:'tract',root:'tract',meaning:'引く',en:'pull / draw',category:'move',words:[
+    {en:'attract',pos:'v',jp:'引き付ける',analysis:'at(〜へ)+tract',ex:'The new compensation package will <w>attract</w> top talent.'},
+    {en:'contract',pos:'n/v',jp:'契約・収縮する',analysis:'con(共に)+tract',ex:'Review the <w>contract</w> carefully before signing.'},
+    {en:'distract',pos:'v',jp:'気を散らす',analysis:'dis(離れて)+tract',ex:'Noise on the shop floor can <w>distract</w> workers.'},
+    {en:'extract',pos:'v',jp:'抽出する・引き出す',analysis:'ex(外へ)+tract',ex:'Extract the core data from the production log.'},
+    {en:'subtract',pos:'v',jp:'引き算する・差し引く',analysis:'sub(下から)+tract',ex:'Subtract the tare weight from the gross weight.'},
+    {en:'abstract',pos:'adj/n',jp:'抽象的な・要約',analysis:'ab(離れて)+tract',ex:'Please provide an <w>abstract</w> of your research findings.'},
+  ]},
+  {id:'tend',root:'tend / tens',meaning:'伸ばす・向かう',en:'stretch / aim',category:'move',words:[
+    {en:'extend',pos:'v',jp:'延長する・拡大する',analysis:'ex(外へ)+tend',ex:'We will <w>extend</w> the project deadline by two weeks.'},
+    {en:'intend',pos:'v',jp:'意図する・するつもり',analysis:'in(中へ)+tend',ex:'We <w>intend</w> to achieve zero defects by Q4.'},
+    {en:'attend',pos:'v',jp:'出席する・注意を払う',analysis:'at(〜へ)+tend',ex:'All managers must <w>attend</w> the quality review meeting.'},
+    {en:'tension',pos:'n',jp:'張力・緊張',analysis:'tens+ion',ex:'Bolt <w>tension</w> must be checked after assembly.'},
+    {en:'extensive',pos:'adj',jp:'広範な・大規模な',analysis:'ex+tens+ive',ex:'An <w>extensive</w> review of all processes is required.'},
+  ]},
+  {id:'gen',root:'gen',meaning:'生む・生成する',en:'produce / create',category:'make',words:[
+    {en:'generate',pos:'v',jp:'生成する・発生させる',analysis:'gen+er+ate',ex:'The new system will <w>generate</w> detailed quality reports automatically.'},
+    {en:'genuine',pos:'adj',jp:'本物の・真正な',analysis:'gen+uine',ex:'We use only <w>genuine</w> spare parts for maintenance.'},
+    {en:'general',pos:'adj',jp:'一般的な・全体の',analysis:'gen+eral',ex:'This is a <w>general</w> guideline applicable to all departments.'},
+    {en:'origin',pos:'n',jp:'起源・原産地',analysis:'ori+gin',ex:'Identify the <w>origin</w> of each defect in the 8D report.'},
+  ]},
+  {id:'fer',root:'fer',meaning:'運ぶ・もたらす',en:'carry / bring',category:'move',words:[
+    {en:'transfer',pos:'v',jp:'転送する・移転する',analysis:'trans(越えて)+fer',ex:'Transfer the production data to the cloud server daily.'},
+    {en:'refer',pos:'v',jp:'参照する・言及する',analysis:'re(戻す)+fer',ex:'Please <w>refer</w> to section 4.1 of the quality manual.'},
+    {en:'prefer',pos:'v',jp:'〜を好む',analysis:'pre(前へ)+fer',ex:'Engineers <w>prefer</w> digital calipers over analog ones.'},
+    {en:'differ',pos:'v',jp:'異なる',analysis:'dif(離れて)+fer',ex:'The actual dimensions <w>differ</w> from the design specification.'},
+    {en:'offer',pos:'v/n',jp:'申し出る・提供する',analysis:'of(前に)+fer',ex:'The supplier <w>offered</w> a 5% discount for bulk orders.'},
+    {en:'infer',pos:'v',jp:'推論する・推測する',analysis:'in(中に)+fer',ex:'From the trend chart, we can <w>infer</w> that Cpk is declining.'},
+  ]},
+  {id:'press',root:'press',meaning:'押す',en:'press / push',category:'make',words:[
+    {en:'express',pos:'v/adj',jp:'表現する・急行の',analysis:'ex(外へ)+press',ex:'The operator must <w>express</w> any safety concerns immediately.'},
+    {en:'impress',pos:'v',jp:'印象づける',analysis:'im(中へ)+press',ex:'The factory\'s cleanliness will <w>impress</w> the customer auditors.'},
+    {en:'suppress',pos:'v',jp:'抑制する・隠蔽する',analysis:'sup(下へ)+press',ex:'Never <w>suppress</w> a defect report for the sake of output.'},
+    {en:'compress',pos:'v',jp:'圧縮する',analysis:'com(共に)+press',ex:'The data is <w>compressed</w> before transmission.'},
+    {en:'pressure',pos:'n',jp:'圧力・プレッシャー',analysis:'press+ure',ex:'Hydraulic <w>pressure</w> must be within the specified range.'},
+  ]},
+  {id:'pend',root:'pend / pens',meaning:'ぶら下がる・支払う',en:'hang / weigh',category:'hold',words:[
+    {en:'depend',pos:'v',jp:'依存する',analysis:'de(下へ)+pend',ex:'Product quality <w>depends</w> on proper calibration of equipment.'},
+    {en:'suspend',pos:'v',jp:'一時停止する・吊るす',analysis:'sus+pend',ex:'Production was <w>suspended</w> after a safety incident.'},
+    {en:'independent',pos:'adj',jp:'独立した',analysis:'in+de+pend+ent',ex:'An <w>independent</w> auditor will conduct the external audit.'},
+    {en:'expense',pos:'n',jp:'費用・経費',analysis:'ex(外へ)+pens+e',ex:'Travel <w>expenses</w> must be approved before the trip.'},
+    {en:'compensate',pos:'v',jp:'補償する',analysis:'com+pens+ate',ex:'The supplier agreed to <w>compensate</w> for the defective parts.'},
+  ]},
+  {id:'tain',root:'tain / ten',meaning:'保つ・持つ',en:'hold / keep',category:'hold',words:[
+    {en:'contain',pos:'v',jp:'含む・収容する',analysis:'con(共に)+tain',ex:'The container must <w>contain</w> the specified quantity of parts.'},
+    {en:'maintain',pos:'v',jp:'維持する・保守する',analysis:'main+tain',ex:'We must <w>maintain</w> accurate production records at all times.'},
+    {en:'obtain',pos:'v',jp:'入手する・取得する',analysis:'ob(向かって)+tain',ex:'Obtain the customer\'s written approval before changing specifications.'},
+    {en:'retain',pos:'v',jp:'保持する・保有する',analysis:'re(戻して)+tain',ex:'We must <w>retain</w> quality records for at least 3 years.'},
+    {en:'sustain',pos:'v',jp:'持続する',analysis:'sus+tain',ex:'We need to <w>sustain</w> our continuous improvement momentum.'},
+  ]},
+  {id:'log',root:'log / logy',meaning:'言葉・論理・学問',en:'word / reason',category:'say',words:[
+    {en:'logic',pos:'n',jp:'論理・論法',analysis:'log+ic',ex:'The failure analysis must follow strict <w>logic</w> to find the root cause.'},
+    {en:'dialogue',pos:'n',jp:'対話・話し合い',analysis:'dia(間で)+log',ex:'Open <w>dialogue</w> between management and workers improves quality.'},
+    {en:'technology',pos:'n',jp:'技術・テクノロジー',analysis:'techno+logy',ex:'New <w>technology</w> enables real-time quality monitoring.'},
+    {en:'analogy',pos:'n',jp:'類推・アナロジー',analysis:'ana(並んで)+logy',ex:'Use an <w>analogy</w> to explain the concept to non-technical staff.'},
+  ]},
+  {id:'sign',root:'sign',meaning:'印・しるし',en:'mark / sign',category:'say',words:[
+    {en:'sign',pos:'n/v',jp:'サイン・署名する',analysis:'sign',ex:'Please <w>sign</w> the inspection record to confirm completion.'},
+    {en:'design',pos:'v/n',jp:'設計する・デザイン',analysis:'de(下に)+sign',ex:'The <w>design</w> engineer is responsible for DFM compliance.'},
+    {en:'signal',pos:'n',jp:'信号・シグナル',analysis:'sign+al',ex:'A red <w>signal</w> on the andon board indicates a line stop.'},
+    {en:'assign',pos:'v',jp:'割り当てる',analysis:'as(〜へ)+sign',ex:'Assign each operator a specific inspection responsibility.'},
+    {en:'significant',pos:'adj',jp:'重要な・有意な',analysis:'sign+ific+ant',ex:'A <w>significant</w> improvement in yield rate was observed after the change.'},
+  ]},
+  {id:'cept',root:'cept / ceive',meaning:'取る・受け取る',en:'take / receive',category:'hold',words:[
+    {en:'receive',pos:'v',jp:'受け取る',analysis:'re(戻す)+ceive',ex:'Receive and inspect all incoming materials before acceptance.'},
+    {en:'accept',pos:'v',jp:'受け入れる',analysis:'ac(〜へ)+cept',ex:'We cannot <w>accept</w> parts that fall outside the tolerance.'},
+    {en:'concept',pos:'n',jp:'概念・コンセプト',analysis:'con(共に)+cept',ex:'The <w>concept</w> of zero defects was introduced by Philip Crosby.'},
+    {en:'perceive',pos:'v',jp:'知覚する・気づく',analysis:'per(通して)+ceive',ex:'Workers should <w>perceive</w> quality as their personal responsibility.'},
+    {en:'intercept',pos:'v',jp:'横取りする・遮断する',analysis:'inter(間で)+cept',ex:'The poka-yoke system <w>intercepts</w> defective items before assembly.'},
+    {en:'except',pos:'prep',jp:'〜を除いて',analysis:'ex(外へ)+cept',ex:'All parts passed inspection, <w>except</w> for three with surface scratches.'},
+  ]},
+];
+
+const PREFIXES=[
+  {key:'re-',meaning:'再び・戻る',examples:['re+build → rebuild','re+view → review','re+port → report']},
+  {key:'trans-',meaning:'越えて・向こうへ',examples:['trans+port → transport','trans+form → transform','trans+fer → transfer']},
+  {key:'ex-',meaning:'外へ',examples:['ex+port → export','ex+press → express','ex+tract → extract']},
+  {key:'in-',meaning:'中へ／否定',examples:['in+spect → inspect','in+form → inform','in+valid → invalid']},
+  {key:'sub-',meaning:'下に',examples:['sub+mit → submit','sub+ject → subject','sub+way → subway']},
+  {key:'con-',meaning:'共に・完全に',examples:['con+struct → construct','con+form → conform','con+duct → conduct']},
+  {key:'de-',meaning:'下へ・取り除く',examples:['de+form → deform','de+press → depress','de+port → deport']},
+  {key:'pro-',meaning:'前へ・代わりに',examples:['pro+ject → project','pro+duce → produce','pro+pose → propose']},
+  {key:'pre-',meaning:'前もって',examples:['pre+dict → predict','pre+fix → prefix','pre+vent → prevent']},
+  {key:'inter-',meaning:'間に',examples:['inter+national','inter+cept → intercept','inter+act → interact']},
+  {key:'over-',meaning:'過度に・上に',examples:['over+work','over+look','over+come']},
+  {key:'dis-',meaning:'離れて・否定',examples:['dis+miss → dismiss','dis+tract → distract','dis+pose → dispose']},
+  {key:'ob-',meaning:'に向かって',examples:['ob+struct → obstruct','ob+ject → object','ob+serve → observe']},
+  {key:'per-',meaning:'完全に・通して',examples:['per+form → perform','per+mit → permit','per+ceive → perceive']},
+  {key:'super-',meaning:'上に・超えて',examples:['super+vise → supervise','super+impose','super+struct']},
+  {key:'un-',meaning:'否定',examples:['un+known','un+able','un+fair']},
+  {key:'ab-',meaning:'離れて・から',examples:['ab+duct → abduct','ab+stract → abstract','ab+sent']},
+  {key:'retro-',meaning:'後ろへ・過去へ',examples:['retro+spect → retrospect','retro+grade','retro+fit']},
+  {key:'intro-',meaning:'内側へ',examples:['intro+duce → introduce','intro+spect','intro+vert']},
+  {key:'contra-',meaning:'反対に',examples:['contra+dict → contradict','contra+st','contra+band']},
+];
+
+const SUFFIXES=[
+  {key:'-ion/-tion',meaning:'名詞：行為・状態',examples:['inspect → inspec+tion','produce → produc+tion','act → ac+tion']},
+  {key:'-er/-or',meaning:'名詞：〜する人・もの',examples:['inspect → inspect+or','manage → manag+er','tract → tract+or']},
+  {key:'-able/-ible',meaning:'形容詞：〜できる',examples:['port → port+able','flex → flex+ible','access → access+ible']},
+  {key:'-ive',meaning:'形容詞：〜の性質を持つ',examples:['act → act+ive','produce → product+ive','progress → progress+ive']},
+  {key:'-ment',meaning:'名詞：行為・結果',examples:['manage → manage+ment','develop → develop+ment','improve → improve+ment']},
+  {key:'-ness',meaning:'名詞：状態・性質',examples:['aware → aware+ness','effective → effective+ness','ready → readi+ness']},
+  {key:'-ize/-ise',meaning:'動詞：〜化する',examples:['standard → standard+ize','automate → automat+ize','real → real+ize']},
+  {key:'-ful',meaning:'形容詞：〜に満ちた',examples:['care → care+ful','power → power+ful','skill → skill+ful']},
+  {key:'-less',meaning:'形容詞：〜のない',examples:['care → care+less','wire → wire+less','count → count+less']},
+  {key:'-ology',meaning:'名詞：〜学',examples:['bio → bi+ology','tech → techn+ology','psych → psych+ology']},
+  {key:'-al',meaning:'形容詞：〜に関する',examples:['structure → structur+al','form → form+al','function → function+al']},
+  {key:'-ance/-ence',meaning:'名詞：状態・質',examples:['perform → perform+ance','depend → depend+ence','prefer → prefer+ence']},
+  {key:'-ure',meaning:'名詞：行為・状態',examples:['press → press+ure','struct → struct+ure','fail → fail+ure']},
+  {key:'-ant/-ent',meaning:'形容詞・名詞：〜する人',examples:['depend → depend+ent','sign → signific+ant','differ → differ+ent']},
+  {key:'-ity',meaning:'名詞：性質・状態',examples:['credible → credibil+ity','quality → qual+ity','uniform → uniform+ity']},
+];
+
+const POS_TABLE=[
+  {root:'act',v:'act',n:'action',adj:'active',adv:'actively'},
+  {root:'form',v:'form',n:'formation',adj:'formal',adv:'formally'},
+  {root:'spect',v:'inspect',n:'inspection',adj:'spectacular',adv:'—'},
+  {root:'struct',v:'construct',n:'construction',adj:'structural',adv:'structurally'},
+  {root:'port',v:'transport',n:'transportation',adj:'portable',adv:'—'},
+  {root:'press',v:'express',n:'expression',adj:'expressive',adv:'expressively'},
+  {root:'duct',v:'produce',n:'production',adj:'productive',adv:'productively'},
+  {root:'vis',v:'revise',n:'vision',adj:'visible',adv:'visibly'},
+];
+
+/* ── CAT COLORS ── */
+const CAT_CLASS={move:'cat-move',make:'cat-make',see:'cat-see',say:'cat-say',hold:'cat-hold'};
+const CAT_LABELS={move:'移動',make:'作成',see:'視覚',say:'言語',hold:'保持'};
+
+let currentCat='all';
+let fcDeck=[],fcIndex=0,fcFlipped=false,fcOK=0,fcNG=0;
+
+/* ── ROOTS ── */
+function buildRootCard(r){
+  const cc=CAT_CLASS[r.category]||'';
+  const cl=CAT_LABELS[r.category]||r.category;
+  const rows=r.words.map(w=>{
+    const ex=w.ex.replace(/<w>/g,'<span class="ex-hl">').replace(/<\/w>/g,'</span>');
+    return`<tr>
+      <td><div class="wt-en">${w.en}<span class="wt-pos">${w.pos}</span></div><div class="wt-analysis">${w.analysis}</div></td>
+      <td class="wt-jp">${w.jp}</td>
+      <td class="wt-ex">${ex}</td>
+    </tr>`;
+  }).join('');
+  return`<div class="rc" id="rc-${r.id}" data-cat="${r.category}">
+    <div class="rc-head" onclick="toggleRoot('${r.id}')">
+      <div class="rc-root">${r.root}</div>
+      <div class="rc-meaning">${r.meaning} <span class="rc-en">(${r.en})</span></div>
+      <span class="rc-cat ${cc}">${cl}</span>
+      <span class="rc-count">${r.words.length}語</span>
+      <span class="rc-arrow">▾</span>
+    </div>
+    <div class="rc-body">
+      <table class="word-table">
+        <thead><tr><th>単語・語根分析</th><th>日本語</th><th>例文</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function toggleRoot(id){document.getElementById('rc-'+id).classList.toggle('open')}
+
+function renderRoots(list){
+  document.getElementById('rootList').innerHTML=list.map(buildRootCard).join('');
+  document.getElementById('rootCount').textContent=list.length+'語根 / '+list.reduce((s,r)=>s+r.words.length,0)+'語';
+}
+
+function filterRoots(){
+  const q=document.getElementById('rootSearch').value.toLowerCase();
+  const filtered=ROOTS.filter(r=>{
+    const catOk=currentCat==='all'||r.category===currentCat;
+    if(!q)return catOk;
+    return catOk&&(r.root.toLowerCase().includes(q)||r.words.some(w=>w.en.includes(q)||w.jp.includes(q)));
+  });
+  renderRoots(filtered);
+}
+
+function setCat(btn){
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  currentCat=btn.dataset.cat;
+  filterRoots();
+}
+
+/* ── PREFIX/SUFFIX ── */
+function renderAffixes(){
+  document.getElementById('prefixGrid').innerHTML=PREFIXES.map(p=>`
+    <div class="affix-card">
+      <div class="affix-key">${p.key}</div>
+      <div class="affix-meaning">${p.meaning}</div>
+      <div class="affix-examples">${p.examples.map(e=>`<div class="affix-example">${e}</div>`).join('')}</div>
+    </div>`).join('');
+
+  document.getElementById('suffixGrid').innerHTML=SUFFIXES.map(s=>`
+    <div class="affix-card suffix">
+      <div class="affix-key">${s.key}</div>
+      <div class="affix-meaning">${s.meaning}</div>
+      <div class="affix-examples">${s.examples.map(e=>`<div class="affix-example">${e}</div>`).join('')}</div>
+    </div>`).join('');
+}
+
+/* ── POS TABLE ── */
+function renderPOS(){
+  document.getElementById('posBody').innerHTML=POS_TABLE.map(r=>`
+    <tr>
+      <td><span class="pos-root-cell">${r.root}</span></td>
+      <td class="pos-v">${r.v||'—'}</td>
+      <td class="pos-n">${r.n||'—'}</td>
+      <td class="pos-adj">${r.adj||'—'}</td>
+      <td class="pos-adv">${r.adv||'—'}</td>
+    </tr>`).join('');
+}
+
+/* ── TABS ── */
+function showTab(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+/* ── FLASHCARD ── */
+function getAllWords(){return ROOTS.flatMap(r=>r.words.map(w=>({...w,rootRoot:r.root,rootMeaning:r.meaning,rootId:r.id})))}
+
+function openFC(){
+  fcDeck=[...getAllWords()].sort(()=>Math.random()-0.5);
+  fcIndex=0;fcOK=0;fcNG=0;fcFlipped=false;
+  document.getElementById('fcDeckInfo').textContent=`// 全語根 ${fcDeck.length}語`;
+  document.getElementById('fcOverlay').classList.add('show');
+  document.getElementById('fcToggle').classList.add('active');
+  showFC();
+}
+function closeFC(){
+  document.getElementById('fcOverlay').classList.remove('show');
+  document.getElementById('fcToggle').classList.remove('active');
+}
+function showFC(){
+  const w=fcDeck[fcIndex];
+  const ex=w.ex.replace(/<\/?w>/g,'');
+  document.getElementById('fcWord').textContent=w.en;
+  document.getElementById('fcAnalysis').textContent=w.analysis;
+  document.getElementById('fcJp').textContent=w.jp;
+  document.getElementById('fcEx').textContent=ex;
+  document.getElementById('fcRootTag').textContent=w.rootRoot+' = '+w.rootMeaning;
+  document.getElementById('fcNum').textContent=`${fcIndex+1} / ${fcDeck.length}`;
+  document.getElementById('fcCt').textContent=`${fcIndex+1} / ${fcDeck.length}`;
+  document.getElementById('fcProgF').style.width=((fcIndex+1)/fcDeck.length*100)+'%';
+  document.getElementById('fcOkCnt').textContent=`✓ ${fcOK}`;
+  document.getElementById('fcNgCnt').textContent=`✗ ${fcNG}`;
+  document.getElementById('fcPrev').disabled=fcIndex===0;
+  document.getElementById('fcNext').disabled=fcIndex===fcDeck.length-1;
+  fcFlipped=false;
+  document.getElementById('fcCard').classList.remove('flipped');
+  document.getElementById('fcBack').classList.remove('show');
+}
+function flipCard(){
+  fcFlipped=!fcFlipped;
+  document.getElementById('fcCard').classList.toggle('flipped',fcFlipped);
+  document.getElementById('fcBack').classList.toggle('show',fcFlipped);
+}
+function markOK(){fcOK++;fcMove(1)}
+function markNG(){fcNG++;fcMove(1)}
+function fcMove(dir){
+  fcIndex=Math.max(0,Math.min(fcDeck.length-1,fcIndex+dir));
+  showFC();
+}
+function shuffleFC(){
+  for(let i=fcDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcDeck[i],fcDeck[j]]=[fcDeck[j],fcDeck[i]];}
+  fcIndex=0;fcOK=0;fcNG=0;showFC();
+}
+
+/* ── INIT ── */
+renderRoots(ROOTS);
+renderAffixes();
+renderPOS();
+</script>
+</body>
+</html>

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENG HUB — 統合英語学習システム</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080c14;--bg2:#0d1320;--bg3:#131a2a;--surface:#1a2235;
+  --border:#1f2d45;--border2:rgba(255,255,255,0.18);
+  --pink:#e91e8c;--pink-dim:rgba(233,30,140,0.12);
+  --blue:#4fc3f7;--blue-dim:rgba(79,195,247,0.12);
+  --gold:#f4c842;--gold-dim:rgba(244,200,66,0.12);
+  --green:#29d89e;--green-dim:rgba(41,216,158,0.12);
+  --purple:#a78bfa;--purple-dim:rgba(167,139,250,0.12);
+  --text:#d8e2f0;--text-dim:#6b7f99;--text-bright:#f0f4ff;
+  --mono:'JetBrains Mono',monospace;--sans:'Noto Sans JP',sans-serif;--display:'Syne',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.75;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(8,12,20,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:54px}
+.nav-logo{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--pink);letter-spacing:0.15em}
+.nav-links{display:flex;gap:0.2rem;list-style:none}
+.nav-links a{padding:6px 11px;font-size:11px;font-weight:500;color:var(--text-dim);text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;border-radius:4px;transition:all 0.2s}
+.nav-links a:hover{color:var(--blue);background:var(--blue-dim)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 2rem 5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-300px;left:50%;transform:translateX(-50%);width:1000px;height:1000px;background:radial-gradient(ellipse,rgba(233,30,140,0.06) 0%,transparent 65%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-200px;right:-100px;width:600px;height:600px;background:radial-gradient(ellipse,rgba(79,195,247,0.04) 0%,transparent 65%);pointer-events:none}
+.hero-tag{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--pink);border:1px solid rgba(233,30,140,0.5);padding:0.35rem 1.1rem;border-radius:2px;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:2rem;animation:fadeDown 0.8s ease both}
+.hero h1{font-family:var(--display);font-size:clamp(3rem,8vw,6.5rem);font-weight:800;line-height:0.95;text-align:center;color:var(--text-bright);margin-bottom:0.8rem;animation:fadeUp 0.8s ease 0.1s both}
+.hero h1 .accent{color:var(--pink)}
+.hero h1 .accent2{color:var(--blue)}
+.hero-sub{font-size:1.05rem;color:var(--text-dim);text-align:center;margin-bottom:2.5rem;font-weight:400;animation:fadeUp 0.8s ease 0.2s both}
+
+/* HERO STATS */
+.hero-stats{display:flex;gap:0;background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:2.5rem;animation:fadeUp 0.8s ease 0.3s both;flex-wrap:wrap}
+.stat-item{flex:1;min-width:100px;padding:1.1rem 1.4rem;border-right:1px solid var(--border);text-align:center}
+.stat-item:last-child{border-right:none}
+.stat-n{font-family:var(--mono);font-size:1.8rem;font-weight:600;color:var(--blue);line-height:1}
+.stat-l{font-size:10px;color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;margin-top:4px}
+
+/* CTA */
+.hero-cta{display:flex;gap:1rem;animation:fadeUp 0.8s ease 0.4s both;flex-wrap:wrap;justify-content:center;margin-bottom:2rem}
+.btn-primary{padding:0.75rem 1.8rem;background:var(--pink);color:white;border:none;border-radius:4px;font-family:var(--sans);font-size:0.9rem;font-weight:500;cursor:pointer;text-decoration:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:0.5rem}
+.btn-primary:hover{background:#c4157a;transform:translateY(-2px)}
+.btn-outline{padding:0.75rem 1.8rem;border:1px solid var(--border2);color:var(--text);border-radius:4px;font-family:var(--sans);font-size:0.9rem;cursor:pointer;text-decoration:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:0.5rem}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-dim)}
+
+/* LEVEL BAR */
+.level-bar{display:flex;gap:0;background:var(--bg2);border:1px solid var(--border);border-radius:6px;overflow:hidden;max-width:720px;margin:0 auto;animation:fadeUp 0.8s ease 0.5s both}
+.lv{flex:1;padding:0.9rem 1rem;border-right:1px solid var(--border);text-align:center}
+.lv:last-child{border-right:none}
+.lv-badge{display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 6px;border-radius:2px;margin-bottom:4px;letter-spacing:0.08em}
+.lv-name{font-size:10px;color:var(--text-dim)}
+.l1 .lv-badge{background:var(--green-dim);color:var(--green);border:1px solid rgba(41,216,158,0.3)}
+.l2 .lv-badge{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(79,195,247,0.3)}
+.l3 .lv-badge{background:var(--gold-dim);color:var(--gold);border:1px solid rgba(244,200,66,0.3)}
+.l4 .lv-badge{background:var(--purple-dim);color:var(--purple);border:1px solid rgba(167,139,250,0.3)}
+.l5 .lv-badge{background:var(--pink-dim);color:var(--pink);border:1px solid rgba(233,30,140,0.3)}
+.l6 .lv-badge{background:rgba(100,100,120,0.2);color:#9ca3b8;border:1px solid rgba(156,163,184,0.3)}
+
+/* SECTION */
+.section{max-width:1100px;margin:0 auto;padding:5rem 2rem}
+.section-hdr{display:flex;align-items:baseline;gap:1.5rem;margin-bottom:2.5rem}
+.section-num{font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.15em}
+.section-title{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;color:var(--text-bright)}
+.section-title .accent{color:var(--pink)}
+.section-lead{font-size:0.875rem;color:var(--text-dim);max-width:600px;margin-bottom:2rem;padding-left:1rem;border-left:2px solid var(--border);line-height:1.85}
+
+/* MODULE GRID */
+.module-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;margin-bottom:2rem}
+@media(max-width:700px){.module-grid{grid-template-columns:1fr}}
+.module-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:1.8rem;text-decoration:none;color:var(--text);transition:all 0.25s;position:relative;overflow:hidden;display:block}
+.module-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--card-color,var(--pink))}
+.module-card:hover{border-color:rgba(255,255,255,0.14);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,0.4)}
+.mc-tag{font-family:var(--mono);font-size:9px;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.75rem;color:var(--card-color,var(--pink))}
+.mc-title{font-family:var(--display);font-size:1.4rem;font-weight:700;color:var(--text-bright);margin-bottom:0.6rem}
+.mc-desc{font-size:0.83rem;color:var(--text-dim);line-height:1.8;margin-bottom:1rem}
+
+/* MODULE DATA ROWS */
+.mc-data{display:flex;flex-direction:column;gap:5px;margin-bottom:1.2rem}
+.mc-row{display:flex;align-items:center;justify-content:space-between;padding:5px 8px;background:rgba(255,255,255,0.03);border-radius:4px;border:1px solid rgba(255,255,255,0.05)}
+.mc-row-label{font-size:11px;color:var(--text-dim)}
+.mc-row-val{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--card-color,var(--pink))}
+
+.mc-pills{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.2rem}
+.mc-pill{font-size:9px;padding:2px 7px;border-radius:2px;border:1px solid;font-family:var(--mono)}
+.mc-arrow{font-size:0.8rem;color:var(--card-color,var(--pink));font-family:var(--mono)}
+.card-voc{--card-color:var(--blue)}
+.card-gram{--card-color:var(--gold)}
+.card-phrase{--card-color:var(--green)}
+.card-etym{--card-color:var(--purple)}
+
+/* FULL-WIDTH DATA TABLE */
+.data-table-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:2rem}
+.dt-head{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr;padding:10px 16px;background:var(--bg3);border-bottom:1px solid var(--border)}
+.dt-head span,.dt-row span{font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.06em;text-transform:uppercase;text-align:right}
+.dt-head span:first-child,.dt-row span:first-child{text-align:left;color:var(--text)}
+.dt-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr;padding:9px 16px;border-bottom:1px solid rgba(255,255,255,0.04);transition:background 0.12s}
+.dt-row:last-child{border-bottom:none}
+.dt-row:hover{background:rgba(255,255,255,0.02)}
+.dt-label{font-size:12px;color:var(--text);display:flex;align-items:center;gap:8px}
+.dt-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dt-val{font-family:var(--mono);font-size:12px;text-align:right;font-weight:600}
+.dt-tot{background:var(--bg3);border-top:1px solid var(--border)}
+.dt-tot .dt-label{color:var(--text-bright);font-weight:500}
+.dt-tot .dt-val{color:var(--blue)}
+
+/* ROADMAP */
+.roadmap{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:1.8rem;margin-bottom:2rem}
+.roadmap-title{font-family:var(--display);font-size:0.95rem;font-weight:700;color:var(--text-bright);margin-bottom:1.2rem}
+.rm-steps{display:flex;gap:0;overflow-x:auto}
+.rm-step{flex:1;min-width:130px;padding:1rem 1.1rem;border-right:1px solid var(--border)}
+.rm-step:last-child{border-right:none}
+.rm-step-num{font-family:var(--mono);font-size:9px;color:var(--text-dim);letter-spacing:0.1em;margin-bottom:4px}
+.rm-step-title{font-size:12px;font-weight:500;color:var(--text-bright);margin-bottom:4px}
+.rm-step-desc{font-size:10px;color:var(--text-dim);line-height:1.6}
+.rm-step.s1{background:rgba(62,207,142,0.06)}.rm-step.s1 .rm-step-num{color:var(--green)}
+.rm-step.s2{background:rgba(91,138,240,0.06)}.rm-step.s2 .rm-step-num{color:var(--blue)}
+.rm-step.s3{background:rgba(244,200,66,0.06)}.rm-step.s3 .rm-step-num{color:var(--gold)}
+.rm-step.s4{background:rgba(167,139,250,0.06)}.rm-step.s4 .rm-step-num{color:var(--purple)}
+.rm-step.s5{background:rgba(233,30,140,0.06)}.rm-step.s5 .rm-step-num{color:var(--pink)}
+.rm-step.s6{background:rgba(79,195,247,0.04)}.rm-step.s6 .rm-step-num{color:var(--blue)}
+
+/* MEMORY GRID */
+.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:2rem}
+@media(max-width:700px){.memory-grid{grid-template-columns:1fr}}
+.m-block{background:var(--bg3);padding:1.4rem}
+.m-icon{font-size:1.4rem;margin-bottom:0.6rem}
+.m-title{font-family:var(--display);font-size:0.9rem;font-weight:700;color:var(--text-bright);margin-bottom:0.4rem}
+.m-desc{font-size:0.78rem;color:var(--text-dim);line-height:1.75}
+
+/* TIMER GRID */
+.timer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2.5rem}
+@media(max-width:700px){.timer-grid{grid-template-columns:1fr}}
+.timer-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:1.4rem}
+.timer-min{font-family:var(--mono);font-size:1.8rem;font-weight:600;margin-bottom:4px}
+.timer-card:nth-child(1) .timer-min{color:var(--green)}
+.timer-card:nth-child(2) .timer-min{color:var(--blue)}
+.timer-card:nth-child(3) .timer-min{color:var(--gold)}
+.timer-label{font-size:10px;color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.9rem}
+.timer-list{list-style:none;display:flex;flex-direction:column;gap:4px}
+.timer-list li{font-size:11px;color:var(--text-dim);display:flex;gap:6px;align-items:flex-start}
+.timer-list li::before{content:'▸';color:var(--text-dim);flex-shrink:0;margin-top:1px}
+.timer-list strong{color:var(--text)}
+
+/* CALLOUT */
+.callout{border-left:3px solid var(--pink);background:var(--pink-dim);padding:0.9rem 1.2rem;border-radius:0 6px 6px 0;font-size:0.85rem;color:var(--text);margin-bottom:1.5rem}
+.callout strong{color:var(--pink)}
+
+/* FOOTER */
+footer{padding:2.5rem 2rem;text-align:center;border-top:1px solid var(--border);color:var(--text-dim);font-size:11px;font-family:var(--mono)}
+.footer-links{display:flex;gap:1.5rem;justify-content:center;margin-top:0.8rem;flex-wrap:wrap}
+.footer-links a{color:var(--text-dim);text-decoration:none;font-size:11px;transition:color 0.2s}
+.footer-links a:hover{color:var(--blue)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">// ENG-HUB</span>
+  <ul class="nav-links">
+    <li><a href="vocabulary.html">単語</a></li>
+    <li><a href="grammar.html">文法</a></li>
+    <li><a href="phrases.html">フレーズ</a></li>
+    <li><a href="etymology.html">語源</a></li>
+    <li><a href="core400.html" style="color:var(--gold);background:rgba(244,200,66,0.08);border:1px solid rgba(244,200,66,0.3);border-radius:4px">⚡ Core 400</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-tag">Integrated English Learning System</div>
+  <h1>ENG<br><span class="accent">HUB</span><span class="accent2">.</span></h1>
+  <p class="hero-sub">統合英語学習システム</p>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-n">50</div>
+      <div class="stat-l">基本構文</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-n">454</div>
+      <div class="stat-l">収録単語</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-n">26</div>
+      <div class="stat-l">文法項目</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-n">77</div>
+      <div class="stat-l">実用フレーズ</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-n">20</div>
+      <div class="stat-l">語根</div>
+    </div>
+  </div>
+
+  <div class="hero-cta">
+    <a href="vocabulary.html" class="btn-primary">▶ 学習を開始する</a>
+    <a href="#modules" class="btn-outline">コンテンツを見る</a>
+  </div>
+
+  <div class="level-bar">
+    <div class="lv l1"><div class="lv-badge">中1</div><div class="lv-name">214語</div></div>
+    <div class="lv l2"><div class="lv-badge">中2</div><div class="lv-name">88語</div></div>
+    <div class="lv l3"><div class="lv-badge">中3</div><div class="lv-name">69語</div></div>
+    <div class="lv l4"><div class="lv-badge">Business</div><div class="lv-name">40語</div></div>
+    <div class="lv l5"><div class="lv-badge">ISO/IATF</div><div class="lv-name">20語</div></div>
+    <div class="lv l6"><div class="lv-badge">IT/Eng</div><div class="lv-name">23語</div></div>
+  </div>
+</section>
+
+<!-- ── MODULES ── -->
+<div id="modules" class="section">
+  <div class="section-hdr">
+    <span class="section-num">01</span>
+    <h2 class="section-title">学習<span class="accent">モジュール</span></h2>
+  </div>
+  <p class="section-lead">4つのモジュールで語彙・文法・実用フレーズ・語源を体系的にカバー。各モジュールは独立して使えるが、組み合わせることで学習効果が倍増する。</p>
+
+  <div class="module-grid">
+    <!-- VOCABULARY -->
+    <a href="vocabulary.html" class="module-card card-voc">
+      <div class="mc-tag">Module 01</div>
+      <div class="mc-title">Vocabulary</div>
+      <p class="mc-desc">IPA発音記号・日本語訳・例文付き。学年別・シーン別フィルター・フラッシュカード搭載。</p>
+      <div class="mc-data">
+        <div class="mc-row"><span class="mc-row-label">中1（be動詞〜前置詞・代名詞）</span><span class="mc-row-val">214語</span></div>
+        <div class="mc-row"><span class="mc-row-label">中2（不規則動詞・助動詞・副詞）</span><span class="mc-row-val">88語</span></div>
+        <div class="mc-row"><span class="mc-row-label">中3（発展動詞・社会系名詞・接続詞）</span><span class="mc-row-val">69語</span></div>
+        <div class="mc-row"><span class="mc-row-label">Business（承認・交渉・戦略）</span><span class="mc-row-val">40語</span></div>
+        <div class="mc-row"><span class="mc-row-label">ISO/IATF（監査・是正・トレース）</span><span class="mc-row-val">20語</span></div>
+        <div class="mc-row"><span class="mc-row-label">IT/Engineering（dev・deploy・DX）</span><span class="mc-row-val">23語</span></div>
+      </div>
+      <div class="mc-arrow">→ 単語学習へ（計 454語）</div>
+    </a>
+
+    <!-- GRAMMAR -->
+    <a href="grammar.html" class="module-card card-gram">
+      <div class="mc-tag">Module 02</div>
+      <div class="mc-title">Grammar</div>
+      <p class="mc-desc">色分け文構造分析（S/V/O/M/C）・IPA付き例文。中1基礎からISO shall/mustまで段階習得。</p>
+      <div class="mc-data">
+        <div class="mc-row"><span class="mc-row-label">G01〜G06（be動詞・一般動詞・can・命令文・疑問詞）</span><span class="mc-row-val">中1 6項目</span></div>
+        <div class="mc-row"><span class="mc-row-label">G07〜G14（過去・進行・未来・must・不定詞・動名詞・比較・There is）</span><span class="mc-row-val">中2 8項目</span></div>
+        <div class="mc-row"><span class="mc-row-label">G15〜G20（現在完了・受動態・関係代名詞・分詞・間接疑問・仮定法）</span><span class="mc-row-val">中3 6項目</span></div>
+        <div class="mc-row"><span class="mc-row-label">B01〜B06（助動詞完全版・受動態応用・丁寧依頼・ISO shall・条件文・メール文型）</span><span class="mc-row-val">実務 6項目</span></div>
+      </div>
+      <div class="mc-arrow">→ 文法学習へ（計 26項目）</div>
+    </a>
+
+    <!-- PHRASES -->
+    <a href="phrases.html" class="module-card card-phrase">
+      <div class="mc-tag">Module 03</div>
+      <div class="mc-title">Phrases</div>
+      <p class="mc-desc">IPA発音記号・使い方解説・別表現付き。シナリオ別フラッシュカードで即戦力化。</p>
+      <div class="mc-data">
+        <div class="mc-row"><span class="mc-row-label">Meeting（開始・進行・合意・アクション・クロージング）</span><span class="mc-row-val">16フレーズ</span></div>
+        <div class="mc-row"><span class="mc-row-label">Email（書き出し・添付・依頼・謝罪・結び）</span><span class="mc-row-val">15フレーズ</span></div>
+        <div class="mc-row"><span class="mc-row-label">ISO Audit（証拠要求・NC指摘・是正確認・クロージング）</span><span class="mc-row-val">16フレーズ</span></div>
+        <div class="mc-row"><span class="mc-row-label">IT/Engineering（インシデント・デバッグ・デプロイ・アジャイル）</span><span class="mc-row-val">15フレーズ</span></div>
+        <div class="mc-row"><span class="mc-row-label">Negotiation（提案・反論・妥協・合意・文書化）</span><span class="mc-row-val">15フレーズ</span></div>
+      </div>
+      <div class="mc-arrow">→ フレーズ学習へ（計 77フレーズ）</div>
+    </a>
+
+    <!-- ETYMOLOGY -->
+    <a href="etymology.html" class="module-card card-etym">
+      <div class="mc-tag">Module 04</div>
+      <div class="mc-title">Etymology</div>
+      <p class="mc-desc">語根×接頭語×接尾語のネットワーク学習。1語根で10語以上を推測。品詞変化表付き。</p>
+      <div class="mc-data">
+        <div class="mc-row"><span class="mc-row-label">語根辞典（move/make/see/say/hold 5カテゴリ）</span><span class="mc-row-val">20語根 130+語</span></div>
+        <div class="mc-row"><span class="mc-row-label">接頭語（re- / trans- / ex- / in- / sub- … ）</span><span class="mc-row-val">20語</span></div>
+        <div class="mc-row"><span class="mc-row-label">接尾語（-ion / -able / -ive / -ment / -ity … ）</span><span class="mc-row-val">15語</span></div>
+        <div class="mc-row"><span class="mc-row-label">品詞変化表（動詞→名詞→形容詞→副詞）</span><span class="mc-row-val">8語根</span></div>
+        <div class="mc-row"><span class="mc-row-label">語根フラッシュカード（全語根対応）</span><span class="mc-row-val">130+枚</span></div>
+      </div>
+      <div class="mc-arrow">→ 語源学習へ</div>
+    </a>
+  </div>
+
+  <!-- CORE 400 FEATURED CARD -->
+  <a href="core400.html" style="display:block;text-decoration:none;margin-top:1.2rem">
+    <div style="background:linear-gradient(135deg,var(--bg3),var(--bg2));border:1px solid rgba(244,200,66,0.35);border-radius:8px;padding:1.8rem;position:relative;overflow:hidden;transition:all 0.25s"
+         onmouseover="this.style.borderColor='rgba(244,200,66,0.7)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 40px rgba(0,0,0,0.4)'"
+         onmouseout="this.style.borderColor='rgba(244,200,66,0.35)';this.style.transform='none';this.style.boxShadow='none'">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold)"></div>
+      <div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(ellipse,rgba(244,200,66,0.07),transparent 70%);pointer-events:none"></div>
+      <div style="display:flex;align-items:flex-start;gap:2rem;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px">
+          <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem">⚡ Special Module — Research-Backed</div>
+          <div style="font-family:var(--display);font-size:1.5rem;font-weight:800;color:var(--text-bright);margin-bottom:0.5rem">Core 400 × 50構文</div>
+          <div style="font-size:13px;color:var(--text-dim);line-height:1.85;margin-bottom:1rem">
+            「<strong style="color:var(--text)">400語と50構文で日常会話の70%をカバーできる</strong>」という言語学研究に基づいたミニマム学習セット。
+            最速で英語の骨格を身につけるスタート地点。根拠データ・カバー率グラフ・フラッシュカード付き。
+          </div>
+          <div style="font-family:var(--mono);font-size:12px;color:var(--gold)">→ Core 400 × 50構文を開く</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start">
+          <div style="background:rgba(244,200,66,0.1);border:1px solid rgba(244,200,66,0.25);border-radius:6px;padding:12px 16px;text-align:center;min-width:88px">
+            <div style="font-family:var(--mono);font-size:1.6rem;font-weight:700;color:var(--gold)">400</div>
+            <div style="font-size:10px;color:var(--text-dim);margin-top:3px">高頻度語</div>
+          </div>
+          <div style="background:rgba(244,200,66,0.1);border:1px solid rgba(244,200,66,0.25);border-radius:6px;padding:12px 16px;text-align:center;min-width:88px">
+            <div style="font-family:var(--mono);font-size:1.6rem;font-weight:700;color:var(--gold)">50</div>
+            <div style="font-size:10px;color:var(--text-dim);margin-top:3px">基本構文</div>
+          </div>
+          <div style="background:rgba(244,200,66,0.1);border:1px solid rgba(244,200,66,0.25);border-radius:6px;padding:12px 16px;text-align:center;min-width:88px">
+            <div style="font-family:var(--mono);font-size:1.6rem;font-weight:700;color:var(--gold)">~70%</div>
+            <div style="font-size:10px;color:var(--text-dim);margin-top:3px">口語カバー率</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;justify-content:center">
+            <div style="font-size:10px;padding:3px 8px;border-radius:2px;background:rgba(41,216,158,0.12);color:var(--green);font-family:var(--mono)">📊 根拠・研究データ</div>
+            <div style="font-size:10px;padding:3px 8px;border-radius:2px;background:rgba(79,195,247,0.12);color:var(--blue);font-family:var(--mono)">📖 カテゴリ別単語雲</div>
+            <div style="font-size:10px;padding:3px 8px;border-radius:2px;background:rgba(167,139,250,0.12);color:var(--purple);font-family:var(--mono)">🔧 構文50パターン</div>
+            <div style="font-size:10px;padding:3px 8px;border-radius:2px;background:rgba(233,30,140,0.12);color:var(--pink);font-family:var(--mono)">⊞ フラッシュカード</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </a>
+</div>
+
+<!-- ── CONTENT BREAKDOWN ── -->
+<div class="section" style="padding-top:0">
+  <div class="section-hdr">
+    <span class="section-num">02</span>
+    <h2 class="section-title">コンテンツ<span class="accent">内訳</span></h2>
+  </div>
+  <p class="section-lead">全モジュールの収録データ一覧。学年・シーン別の詳細な内訳。</p>
+
+  <!-- VOCABULARY BREAKDOWN -->
+  <div style="margin-bottom:1.5rem">
+    <div style="font-family:var(--mono);font-size:10px;color:var(--blue);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px">// Vocabulary — 単語一覧</div>
+    <div class="data-table-wrap">
+      <div class="dt-head">
+        <span>カテゴリ</span>
+        <span>動詞</span>
+        <span>名詞</span>
+        <span>形容詞</span>
+        <span>副詞等</span>
+        <span>合計</span>
+      </div>
+      <div class="dt-row">
+        <span class="dt-label"><div class="dt-dot" style="background:var(--green)"></div>中1</span>
+        <span class="dt-val" style="color:var(--green)">64</span>
+        <span class="dt-val" style="color:var(--green)">72</span>
+        <span class="dt-val" style="color:var(--green)">33</span>
+        <span class="dt-val" style="color:var(--green)">45</span>
+        <span class="dt-val" style="color:var(--green)">214</span>
+      </div>
+      <div class="dt-row">
+        <span class="dt-label"><div class="dt-dot" style="background:var(--blue)"></div>中2</span>
+        <span class="dt-val" style="color:var(--blue)">36</span>
+        <span class="dt-val" style="color:var(--blue)">14</span>
+        <span class="dt-val" style="color:var(--blue)">22</span>
+        <span class="dt-val" style="color:var(--blue)">16</span>
+        <span class="dt-val" style="color:var(--blue)">88</span>
+      </div>
+      <div class="dt-row">
+        <span class="dt-label"><div class="dt-dot" style="background:var(--gold)"></div>中3</span>
+        <span class="dt-val" style="color:var(--gold)">26</span>
+        <span class="dt-val" style="color:var(--gold)">19</span>
+        <span class="dt-val" style="color:var(--gold)">13</span>
+        <span class="dt-val" style="color:var(--gold)">11</span>
+        <span class="dt-val" style="color:var(--gold)">69</span>
+      </div>
+      <div class="dt-row">
+        <span class="dt-label"><div class="dt-dot" style="background:var(--purple)"></div>Business</span>
+        <span class="dt-val" style="color:var(--purple)">27</span>
+        <span class="dt-val" style="color:var(--purple)">9</span>
+        <span class="dt-val" style="color:var(--purple)">3</span>
+        <span class="dt-val" style="color:var(--purple)">1</span>
+        <span class="dt-val" style="color:var(--purple)">40</span>
+      </div>
+      <div class="dt-row">
+        <span class="dt-label"><div class="dt-dot" style="background:var(--gold)"></div>ISO/IATF</span>
+        <span class="dt-val" style="color:var(--gold)">—</span>
+        <span class="dt-val" style="color:var(--gold)">20</span>
+        <span class="dt-val" style="color:var(--gold)">—</span>
+        <span class="dt-val" style="color:var(--gold)">—</span>
+        <span class="dt-val" style="color:var(--gold)">20</span>
+      </div>
+      <div class="dt-row">
+        <span class="dt-label"><div class="dt-dot" style="background:var(--pink)"></div>IT/Engineering</span>
+        <span class="dt-val" style="color:var(--pink)">10</span>
+        <span class="dt-val" style="color:var(--pink)">12</span>
+        <span class="dt-val" style="color:var(--pink)">2</span>
+        <span class="dt-val" style="color:var(--pink)">—</span>
+        <span class="dt-val" style="color:var(--pink)">23</span>
+      </div>
+      <div class="dt-row dt-tot">
+        <span class="dt-label"><div class="dt-dot" style="background:var(--blue)"></div>合計</span>
+        <span class="dt-val">163</span>
+        <span class="dt-val">146</span>
+        <span class="dt-val">73</span>
+        <span class="dt-val">73</span>
+        <span class="dt-val">454</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRAMMAR BREAKDOWN -->
+  <div style="margin-bottom:1.5rem">
+    <div style="font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px">// Grammar — 文法項目</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px">
+      <div style="background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--green);border-radius:6px;padding:12px">
+        <div style="font-family:var(--mono);font-size:9px;color:var(--green);letter-spacing:0.1em;margin-bottom:8px">中1 — G01〜G06</div>
+        <div style="font-size:11px;color:var(--text-dim);line-height:2">G01 be動詞 / G02 一般動詞 / G03 3単現-s<br>G04 助動詞 can / G05 命令文 / G06 疑問詞</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--blue);border-radius:6px;padding:12px">
+        <div style="font-family:var(--mono);font-size:9px;color:var(--blue);letter-spacing:0.1em;margin-bottom:8px">中2 — G07〜G14</div>
+        <div style="font-size:11px;color:var(--text-dim);line-height:2">G07 過去形 / G08 現在進行形 / G09 未来形<br>G10 must/should / G11 不定詞 / G12 動名詞<br>G13 比較表現 / G14 There is/are</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--gold);border-radius:6px;padding:12px">
+        <div style="font-family:var(--mono);font-size:9px;color:var(--gold);letter-spacing:0.1em;margin-bottom:8px">中3 — G15〜G20</div>
+        <div style="font-size:11px;color:var(--text-dim);line-height:2">G15 現在完了形 / G16 受動態<br>G17 関係代名詞 / G18 分詞修飾<br>G19 間接疑問文 / G20 仮定法過去</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--purple);border-radius:6px;padding:12px">
+        <div style="font-family:var(--mono);font-size:9px;color:var(--purple);letter-spacing:0.1em;margin-bottom:8px">Business/ISO — B01〜B06</div>
+        <div style="font-size:11px;color:var(--text-dim);line-height:2">B01 助動詞完全版 / B02 受動態応用<br>B03 丁寧な依頼・提案 / B04 ISO shall/must<br>B05 条件文 / B06 メール文型</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHRASES BREAKDOWN -->
+  <div style="margin-bottom:1.5rem">
+    <div style="font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px">// Phrases — シナリオ別フレーズ</div>
+    <div style="display:flex;gap:0;background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden;flex-wrap:wrap">
+      <div style="flex:1;min-width:130px;padding:14px 16px;border-right:1px solid var(--border);text-align:center">
+        <div style="font-family:var(--mono);font-size:1.4rem;font-weight:600;color:var(--blue)">16</div>
+        <div style="font-size:10px;color:var(--text-dim);margin-top:4px">Meeting</div>
+      </div>
+      <div style="flex:1;min-width:130px;padding:14px 16px;border-right:1px solid var(--border);text-align:center">
+        <div style="font-family:var(--mono);font-size:1.4rem;font-weight:600;color:var(--green)">15</div>
+        <div style="font-size:10px;color:var(--text-dim);margin-top:4px">Email</div>
+      </div>
+      <div style="flex:1;min-width:130px;padding:14px 16px;border-right:1px solid var(--border);text-align:center">
+        <div style="font-family:var(--mono);font-size:1.4rem;font-weight:600;color:var(--gold)">16</div>
+        <div style="font-size:10px;color:var(--text-dim);margin-top:4px">ISO Audit</div>
+      </div>
+      <div style="flex:1;min-width:130px;padding:14px 16px;border-right:1px solid var(--border);text-align:center">
+        <div style="font-family:var(--mono);font-size:1.4rem;font-weight:600;color:var(--purple)">15</div>
+        <div style="font-size:10px;color:var(--text-dim);margin-top:4px">IT/Engineering</div>
+      </div>
+      <div style="flex:1;min-width:130px;padding:14px 16px;text-align:center">
+        <div style="font-family:var(--mono);font-size:1.4rem;font-weight:600;color:var(--pink)">15</div>
+        <div style="font-size:10px;color:var(--text-dim);margin-top:4px">Negotiation</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ETYMOLOGY BREAKDOWN -->
+  <div>
+    <div style="font-family:var(--mono);font-size:10px;color:var(--purple);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px">// Etymology — 語源ネットワーク</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px">
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center">
+        <div style="font-family:var(--mono);font-size:1.6rem;font-weight:600;color:var(--purple)">20</div>
+        <div style="font-size:10px;color:var(--text-dim);margin-top:4px">語根（move/make/see/say/hold）</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center">
+        <div style="font-family:var(--mono);font-size:1.6rem;font-weight:600;color:var(--blue)">130+</div>
+        <div style="font-size:10px;color:var(--text-dim);margin-top:4px">派生語（ISO/IT文脈例文付き）</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center">
+        <div style="font-family:var(--mono);font-size:1.6rem;font-weight:600;color:var(--green)">20</div>
+        <div style="font-size:10px;color:var(--text-dim);margin-top:4px">接頭語（re-/trans-/ex-/in-…）</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center">
+        <div style="font-family:var(--mono);font-size:1.6rem;font-weight:600;color:var(--gold)">15</div>
+        <div style="font-size:10px;color:var(--text-dim);margin-top:4px">接尾語（-ion/-able/-ive/-ment…）</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── MEMORY SCIENCE ── -->
+<div class="section" style="padding-top:0">
+  <div class="section-hdr">
+    <span class="section-num">03</span>
+    <h2 class="section-title">記憶の<span class="accent">科学</span></h2>
+  </div>
+  <p class="section-lead">人間の記憶プロセス（符号化 → 保持 → 検索）に基づいた学習設計。丸暗記ではなく構造理解で長期記憶に転送する。</p>
+
+  <div class="memory-grid">
+    <div class="m-block">
+      <div class="m-icon">🧠</div>
+      <div class="m-title">ネットワーク記憶</div>
+      <p class="m-desc">語根を中心に単語を「関連付け」として記憶。孤立した単語より定着しやすい。<br><br><span style="font-family:var(--mono);color:var(--purple);font-size:10px">port（運ぶ）→ import / export / transport / report</span></p>
+    </div>
+    <div class="m-block" style="border-top:2px solid var(--blue)">
+      <div class="m-icon">🔄</div>
+      <div class="m-title">間隔反復（SRS）</div>
+      <p class="m-desc">学習翌日・3日後・1週間後・1ヶ月後に復習することで記憶が固定化される。就寝前15分の反復が最も効果的。</p>
+    </div>
+    <div class="m-block" style="border-top:2px solid var(--green)">
+      <div class="m-icon">🎯</div>
+      <div class="m-title">文脈記憶</div>
+      <p class="m-desc">実際の使用場面（ISO監査・会議・IT）と紐づけて覚えることで、出力時の検索が速くなる。例文は必ず一緒に学ぶ。</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>学習の黄金法則：</strong> 1つの語根を覚える → 派生語10語を理解する → ISO/ビジネス文脈の例文で定着させる → 翌日フラッシュカードで確認
+  </div>
+</div>
+
+<!-- ── DAILY ROUTINE ── -->
+<div class="section" style="padding-top:0">
+  <div class="section-hdr">
+    <span class="section-num">04</span>
+    <h2 class="section-title">デイリー<span class="accent">ルーティン</span></h2>
+  </div>
+
+  <div class="timer-grid">
+    <div class="timer-card">
+      <div class="timer-min">30</div>
+      <div class="timer-label">min / day</div>
+      <ul class="timer-list">
+        <li><strong>語彙 10分</strong> — 単語カード5語・IPA確認</li>
+        <li><strong>文法 5分</strong> — 例文を音読・暗唱</li>
+        <li><strong>フレーズ 15分</strong> — シナリオ別フラッシュカード</li>
+      </ul>
+    </div>
+    <div class="timer-card">
+      <div class="timer-min">60</div>
+      <div class="timer-label">min / day</div>
+      <ul class="timer-list">
+        <li><strong>語彙 15分</strong> — 語根×派生語でまとめ学習</li>
+        <li><strong>文法 15分</strong> — 色分け分析で構造理解</li>
+        <li><strong>フレーズ 20分</strong> — IPA音読+フラッシュカード</li>
+        <li><strong>復習 10分</strong> — 前日の弱点確認</li>
+      </ul>
+    </div>
+    <div class="timer-card">
+      <div class="timer-min">90</div>
+      <div class="timer-label">min / day</div>
+      <ul class="timer-list">
+        <li><strong>語根学習 25分</strong> — 1語根+派生語すべて</li>
+        <li><strong>文法深掘 25分</strong> — パターン別例文作成</li>
+        <li><strong>ISO/IT特訓 25分</strong> — シナリオ別フレーズ</li>
+        <li><strong>アウトプット 15分</strong> — 英作文/シミュレーション</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 12 WEEK ROADMAP -->
+  <div class="roadmap">
+    <div class="roadmap-title">12週間ロードマップ</div>
+    <div class="rm-steps">
+      <div class="rm-step s1">
+        <div class="rm-step-num">W 01–02</div>
+        <div class="rm-step-title">中1基礎固め</div>
+        <div class="rm-step-desc">be動詞・一般動詞・can<br>命令文・疑問詞<br>214語フラッシュカード</div>
+      </div>
+      <div class="rm-step s2">
+        <div class="rm-step-num">W 03–04</div>
+        <div class="rm-step-title">中2文法導入</div>
+        <div class="rm-step-desc">過去・進行・未来<br>must/should・不定詞<br>会議/メールフレーズ</div>
+      </div>
+      <div class="rm-step s3">
+        <div class="rm-step-num">W 05–06</div>
+        <div class="rm-step-title">中3応用</div>
+        <div class="rm-step-desc">現在完了・受動態<br>関係代名詞・仮定法<br>ISO監査フレーズ</div>
+      </div>
+      <div class="rm-step s4">
+        <div class="rm-step-num">W 07–08</div>
+        <div class="rm-step-title">語源ネットワーク</div>
+        <div class="rm-step-desc">20語根・接頭語20<br>接尾語15・品詞変化<br>Business/ISO単語</div>
+      </div>
+      <div class="rm-step s5">
+        <div class="rm-step-num">W 09–10</div>
+        <div class="rm-step-title">ISO/IT実務</div>
+        <div class="rm-step-desc">shall/must文法<br>IT用語・交渉フレーズ<br>条件文・受動態応用</div>
+      </div>
+      <div class="rm-step s6">
+        <div class="rm-step-num">W 11–12</div>
+        <div class="rm-step-title">統合・実践</div>
+        <div class="rm-step-desc">454語総復習<br>26項目文法確認<br>模擬シナリオ演習</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>// ENG-HUB — 統合英語学習システム</div>
+  <div class="footer-links">
+    <a href="vocabulary.html">Vocabulary 454語</a>
+    <a href="grammar.html">Grammar 26項目</a>
+    <a href="phrases.html">Phrases 77フレーズ</a>
+    <a href="etymology.html">Etymology 20語根</a>
+    <a href="core400.html" style="color:var(--gold)">⚡ Core 400×50構文</a>
+  </div>
+</footer>
+
+</body>
+</html>

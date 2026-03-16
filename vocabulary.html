@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocabulary — ENG HUB</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1117;--bg2:#181c27;--bg3:#1e2335;
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.16);
+  --g1:#3ecf8e;--g2:#5b8af0;--g3:#f5a623;--biz:#a78bfa;--iso:#f4c842;--it:#e91e8c;
+  --red:#ff6b6b;--text:#e2e4ed;--muted:#7b8099;--faint:#4a4f6a;
+  --mono:'JetBrains Mono',monospace;--sans:'Noto Sans JP',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;min-height:100vh}
+button,input{font-family:var(--sans);cursor:pointer}
+a{text-decoration:none;color:inherit}
+.nav{position:sticky;top:0;z-index:100;background:rgba(15,17,23,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 18px;display:flex;align-items:center;gap:10px;height:50px;flex-wrap:wrap}
+.nav-logo{font-family:var(--mono);font-size:11px;color:var(--g1);font-weight:600}
+.nav-back{padding:3px 10px;border:1px solid var(--border2);border-radius:5px;font-size:11px;color:var(--muted);transition:all .2s}
+.nav-back:hover{color:var(--g2);border-color:var(--g2)}
+.nav-title{font-size:14px;font-weight:500;flex:1}
+.fc-open-btn{padding:4px 12px;border:1px solid var(--border2);border-radius:5px;background:none;color:var(--muted);font-size:12px;transition:all .2s}
+.fc-open-btn:hover{border-color:var(--iso);color:var(--iso)}
+.fc-open-btn.on{background:rgba(244,200,66,.12);border-color:var(--iso);color:var(--iso)}
+.toolbar{padding:12px 18px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.si{padding:6px 12px;background:var(--bg3);border:1px solid var(--border2);border-radius:7px;color:var(--text);font-size:13px;width:180px;outline:none;transition:border .15s;font-family:var(--mono)}
+.si:focus{border-color:var(--g2)}
+.si::placeholder{color:var(--faint)}
+.fb{padding:4px 11px;border:1px solid var(--border2);border-radius:20px;background:none;color:var(--muted);font-size:11px;font-family:var(--mono);transition:all .15s;white-space:nowrap}
+.fb:hover{color:var(--text)}
+.fb[data-g="all"].on{background:var(--muted);border-color:var(--muted);color:var(--bg)}
+.fb[data-g="g1"].on{background:rgba(62,207,142,.18);border-color:var(--g1);color:var(--g1)}
+.fb[data-g="g2"].on{background:rgba(91,138,240,.18);border-color:var(--g2);color:var(--g2)}
+.fb[data-g="g3"].on{background:rgba(245,166,35,.18);border-color:var(--g3);color:var(--g3)}
+.fb[data-g="biz"].on{background:rgba(167,139,250,.18);border-color:var(--biz);color:var(--biz)}
+.fb[data-g="iso"].on{background:rgba(244,200,66,.18);border-color:var(--iso);color:var(--iso)}
+.fb[data-g="it"].on{background:rgba(233,30,140,.18);border-color:var(--it);color:var(--it)}
+.cnt{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:auto}
+.pos-filter{display:flex;gap:4px;flex-wrap:wrap}
+.pfb{padding:3px 9px;border:1px solid var(--border);border-radius:14px;background:none;color:var(--faint);font-size:10px;font-family:var(--mono);transition:all .15s}
+.pfb:hover{color:var(--muted);border-color:var(--border2)}
+.pfb.on{background:var(--bg3);border-color:var(--border2);color:var(--text)}
+.wrap{padding:14px 18px;max-width:1200px}
+.wg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:7px}
+.wc{background:var(--bg2);border:1px solid var(--border);border-radius:9px;padding:11px 12px;cursor:pointer;transition:border-color .15s}
+.wc:hover{border-color:var(--border2)}
+.wc.open{border-color:var(--wc-c,var(--g2))}
+.wc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:2px}
+.wc-word{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--text)}
+.wc-badges{display:flex;gap:4px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.gb{font-family:var(--mono);font-size:9px;padding:1px 6px;border-radius:3px;font-weight:500}
+.g1b{background:rgba(62,207,142,.15);color:var(--g1)}
+.g2b{background:rgba(91,138,240,.15);color:var(--g2)}
+.g3b{background:rgba(245,166,35,.15);color:var(--g3)}
+.bizb{background:rgba(167,139,250,.15);color:var(--biz)}
+.isob{background:rgba(244,200,66,.15);color:var(--iso)}
+.itb{background:rgba(233,30,140,.15);color:var(--it)}
+.pos-b{font-size:9px;padding:1px 5px;border-radius:3px;background:var(--bg3);color:var(--muted)}
+.wc-ipa{font-family:var(--mono);font-size:11px;color:var(--g1);margin-bottom:4px}
+.wc-ja{font-size:13px;color:var(--text)}
+.wc-det{display:none;margin-top:9px;padding-top:9px;border-top:1px solid var(--border)}
+.wc.open .wc-det{display:block}
+.wc-ex{font-family:var(--mono);font-size:11px;color:var(--g2);line-height:1.9;margin-bottom:3px}
+.wc-exja{font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:5px}
+.wc-note{font-size:10px;color:var(--g3);padding:3px 7px;background:rgba(245,166,35,.08);border-radius:3px;margin-top:5px}
+.fc-ov{display:none;position:fixed;inset:0;background:var(--bg);z-index:300;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.fc-ov.show{display:flex}
+.fc-close{position:absolute;top:14px;right:14px;padding:5px 12px;border:1px solid var(--border2);border-radius:5px;background:none;color:var(--muted);font-size:12px}
+.fc-close:hover{color:var(--red);border-color:var(--red)}
+.fc-prog{width:100%;max-width:560px;height:3px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:12px}
+.fc-pf{height:100%;background:var(--g2);border-radius:2px;transition:width .3s}
+.fc-card{width:100%;max-width:560px;min-height:220px;background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:22px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:all .2s;position:relative;user-select:none}
+.fc-card:hover{border-color:var(--g2);transform:translateY(-1px)}
+.fc-card.rev{border-color:var(--g1)}
+.fc-grd{position:absolute;top:12px;left:14px;font-family:var(--mono);font-size:9px;padding:1px 6px;border-radius:3px}
+.fc-pos2{position:absolute;top:12px;right:14px;font-size:10px;padding:1px 7px;border-radius:3px;background:var(--bg3);color:var(--muted)}
+.fc-num{position:absolute;bottom:12px;right:14px;font-family:var(--mono);font-size:10px;color:var(--faint)}
+.fc-word{font-family:var(--mono);font-size:20px;font-weight:600;margin-bottom:5px}
+.fc-ipa2{font-family:var(--mono);font-size:12px;color:var(--g1);margin-bottom:8px}
+.fc-hint{font-size:11px;color:var(--faint);margin-top:6px}
+.fc-bk{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);width:100%;display:none;text-align:left}
+.fc-bk.show{display:block}
+.fc-ja2{font-size:15px;color:var(--g1);text-align:center;margin-bottom:8px}
+.fc-ex2{font-family:var(--mono);font-size:11px;color:var(--g2);line-height:1.9;margin-bottom:3px;text-align:left}
+.fc-exja2{font-size:11px;color:var(--muted);text-align:left}
+.fc-rbts{display:flex;gap:8px;margin-top:10px;justify-content:center}
+.rb{padding:5px 15px;border-radius:6px;font-size:12px;border:1px solid}
+.rb-ok{border-color:var(--g1);color:var(--g1);background:rgba(62,207,142,.1)}
+.rb-ng{border-color:var(--red);color:var(--red);background:rgba(255,107,107,.1)}
+.fc-nav{display:flex;align-items:center;gap:12px;margin-top:12px}
+.nb{padding:6px 16px;border:1px solid var(--border2);border-radius:7px;background:none;color:var(--text);font-size:13px;transition:all .15s}
+.nb:hover{background:var(--bg3);border-color:var(--g2)}
+.nb:disabled{opacity:.3;cursor:not-allowed}
+.fc-ct{font-family:var(--mono);font-size:12px;color:var(--muted);min-width:70px;text-align:center}
+.fc-sc{font-family:var(--mono);font-size:11px;color:var(--muted);display:flex;gap:12px;margin-top:8px}
+.fc-shuf{padding:4px 12px;border:1px solid var(--border2);border-radius:5px;background:none;color:var(--muted);font-size:11px;margin-top:10px;transition:all .2s}
+.fc-shuf:hover{border-color:var(--biz);color:var(--biz)}
+.fc-info{font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="nav">
+  <a class="nav-back" href="index.html">← HUB</a>
+  <span class="nav-logo">// ENG-HUB</span>
+  <span class="nav-title">Vocabulary — 単語一覧</span>
+  <button class="fc-open-btn" id="fcBtn" onclick="openFC()">⊞ フラッシュカード</button>
+</div>
+<div class="toolbar">
+  <input class="si" id="si" placeholder="単語・日本語 検索..." oninput="render()">
+  <button class="fb on" data-g="all" onclick="setG(this)">ALL</button>
+  <button class="fb" data-g="g1" onclick="setG(this)">中1 (214語)</button>
+  <button class="fb" data-g="g2" onclick="setG(this)">中2 (88語)</button>
+  <button class="fb" data-g="g3" onclick="setG(this)">中3 (69語)</button>
+  <button class="fb" data-g="biz" onclick="setG(this)">Business</button>
+  <button class="fb" data-g="iso" onclick="setG(this)">ISO/IATF</button>
+  <button class="fb" data-g="it" onclick="setG(this)">IT/Eng</button>
+  <span class="cnt" id="cnt">0 語</span>
+</div>
+<div class="toolbar" style="padding-top:6px;padding-bottom:10px;border-top:none">
+  <div class="pos-filter">
+    <button class="pfb on" data-p="all" onclick="setPos(this)">全品詞</button>
+    <button class="pfb" data-p="verb" onclick="setPos(this)">動詞</button>
+    <button class="pfb" data-p="noun" onclick="setPos(this)">名詞</button>
+    <button class="pfb" data-p="adj" onclick="setPos(this)">形容詞</button>
+    <button class="pfb" data-p="adv" onclick="setPos(this)">副詞</button>
+    <button class="pfb" data-p="prep" onclick="setPos(this)">前置詞</button>
+    <button class="pfb" data-p="conj" onclick="setPos(this)">接続詞</button>
+    <button class="pfb" data-p="modal" onclick="setPos(this)">助動詞</button>
+    <button class="pfb" data-p="pron" onclick="setPos(this)">代名詞</button>
+  </div>
+</div>
+<div class="wrap"><div class="wg" id="wg"></div></div>
+<div class="fc-ov" id="fcOv">
+  <button class="fc-close" onclick="closeFC()">✕ 閉じる</button>
+  <div class="fc-info" id="fcInfo"></div>
+  <div class="fc-prog"><div class="fc-pf" id="fcPf"></div></div>
+  <div class="fc-card" id="fcCard" onclick="flipFC()">
+    <div class="fc-grd" id="fcGrd"></div>
+    <div class="fc-pos2" id="fcPos2"></div>
+    <div class="fc-word" id="fcWd">—</div>
+    <div class="fc-ipa2" id="fcIpa2"></div>
+    <div class="fc-hint">タップして答えを確認</div>
+    <div class="fc-bk" id="fcBk">
+      <div class="fc-ja2" id="fcJa2"></div>
+      <div class="fc-ex2" id="fcEx2"></div>
+      <div class="fc-exja2" id="fcExja2"></div>
+      <div class="fc-rbts">
+        <button class="rb rb-ok" onclick="event.stopPropagation();markOK()">✓ 正解</button>
+        <button class="rb rb-ng" onclick="event.stopPropagation();markNG()">✗ 再学習</button>
+      </div>
+    </div>
+    <div class="fc-num" id="fcNum"></div>
+  </div>
+  <div class="fc-nav">
+    <button class="nb" id="fcPrev" onclick="fcMv(-1)">◄ 前</button>
+    <span class="fc-ct" id="fcCt">— / —</span>
+    <button class="nb" id="fcNext" onclick="fcMv(1)">次 ►</button>
+  </div>
+  <div class="fc-sc"><span id="fcOk" style="color:var(--g1)">✓ 0</span><span id="fcNg" style="color:var(--red)">✗ 0</span></div>
+  <button class="fc-shuf" onclick="shuffleFC()">⇄ シャッフル</button>
+</div>
+<script>
+const W = [
+{w:"am",p:"/æm/",g:"g1",pos:"verb",j:"〜です・〜である（I amで使う）",ex:"I am a student.",ej:"私は学生です。",n:"be動詞の1人称単数現在形"},
+{w:"is",p:"/ɪz/",g:"g1",pos:"verb",j:"〜です・〜である（he/she/itで使う）",ex:"She is kind.",ej:"彼女は親切です。",n:"be動詞の3人称単数現在形"},
+{w:"are",p:"/ɑːr/",g:"g1",pos:"verb",j:"〜です・〜である（you/we/theyで使う）",ex:"They are friends.",ej:"彼らは友達です。",n:"be動詞の複数・2人称現在形"},
+{w:"was",p:"/wɒz/",g:"g1",pos:"verb",j:"〜でした（am/isの過去形）",ex:"I was tired yesterday.",ej:"昨日は疲れていました。",n:""},
+{w:"were",p:"/wɜːr/",g:"g1",pos:"verb",j:"〜でした（areの過去形）",ex:"We were happy.",ej:"私たちは嬉しかったです。",n:""},
+{w:"have",p:"/hæv/",g:"g1",pos:"verb",j:"持っている・食べる",ex:"I have a dog.",ej:"私は犬を飼っています。",n:"3単現はhas。現在完了でも使う（中3）"},
+{w:"has",p:"/hæz/",g:"g1",pos:"verb",j:"持っている（haveの3単現）",ex:"She has a cat.",ej:"彼女は猫を飼っています。",n:""},
+{w:"do",p:"/duː/",g:"g1",pos:"verb",j:"する・疑問文を作る助動詞",ex:"I do my homework every day.",ej:"私は毎日宿題をします。",n:"Do you〜? / I don't〜"},
+{w:"does",p:"/dʌz/",g:"g1",pos:"verb",j:"する（doの3単現）",ex:"He does the dishes.",ej:"彼は皿洗いをします。",n:"Does he〜? / He doesn't〜"},
+{w:"go",p:"/ɡəʊ/",g:"g1",pos:"verb",j:"行く",ex:"I go to school by bus.",ej:"私はバスで学校に行きます。",n:"went（過去形）"},
+{w:"come",p:"/kʌm/",g:"g1",pos:"verb",j:"来る",ex:"Please come here.",ej:"ここに来てください。",n:"came（過去形）"},
+{w:"see",p:"/siː/",g:"g1",pos:"verb",j:"見る・会う",ex:"I can see a bird.",ej:"鳥が見えます。",n:"saw（過去形）"},
+{w:"look",p:"/lʊk/",g:"g1",pos:"verb",j:"（意識して）見る・〜に見える",ex:"Look at this picture.",ej:"この絵を見てください。",n:"look at〜で「〜を見る」"},
+{w:"know",p:"/nəʊ/",g:"g1",pos:"verb",j:"知っている",ex:"Do you know him?",ej:"彼を知っていますか？",n:"knew（過去形）"},
+{w:"think",p:"/θɪŋk/",g:"g1",pos:"verb",j:"思う・考える",ex:"I think it is right.",ej:"それは正しいと思います。",n:"thought（過去形）"},
+{w:"like",p:"/laɪk/",g:"g1",pos:"verb",j:"好む・好きである",ex:"I like music.",ej:"私は音楽が好きです。",n:"like+動名詞/不定詞どちらも可"},
+{w:"love",p:"/lʌv/",g:"g1",pos:"verb",j:"大好きである",ex:"I love soccer.",ej:"私はサッカーが大好きです。",n:""},
+{w:"want",p:"/wɒnt/",g:"g1",pos:"verb",j:"欲しい・〜したい",ex:"I want a new bike.",ej:"新しい自転車が欲しいです。",n:"want to+動詞で「〜したい」"},
+{w:"need",p:"/niːd/",g:"g1",pos:"verb",j:"必要とする",ex:"I need help.",ej:"助けが必要です。",n:""},
+{w:"use",p:"/juːz/",g:"g1",pos:"verb",j:"使う",ex:"I use a computer.",ej:"私はコンピューターを使います。",n:""},
+{w:"make",p:"/meɪk/",g:"g1",pos:"verb",j:"作る・〜にする",ex:"Let's make lunch.",ej:"昼食を作りましょう。",n:"made（過去形）"},
+{w:"eat",p:"/iːt/",g:"g1",pos:"verb",j:"食べる",ex:"I eat breakfast at seven.",ej:"7時に朝食を食べます。",n:"ate（過去形）"},
+{w:"drink",p:"/drɪŋk/",g:"g1",pos:"verb",j:"飲む",ex:"I drink milk every morning.",ej:"私は毎朝牛乳を飲みます。",n:"drank（過去形）"},
+{w:"play",p:"/pleɪ/",g:"g1",pos:"verb",j:"遊ぶ・（スポーツ）する・（楽器）演奏する",ex:"I play tennis.",ej:"私はテニスをします。",n:"play+スポーツ（theなし）"},
+{w:"study",p:"/ˈstʌdi/",g:"g1",pos:"verb",j:"勉強する",ex:"I study English every day.",ej:"私は毎日英語を勉強します。",n:""},
+{w:"listen",p:"/ˈlɪsən/",g:"g1",pos:"verb",j:"聴く",ex:"Listen to the music.",ej:"音楽を聴いてください。",n:"listen to〜で「〜を聴く」"},
+{w:"speak",p:"/spiːk/",g:"g1",pos:"verb",j:"話す",ex:"I can speak Japanese.",ej:"私は日本語を話せます。",n:"spoke（過去形）"},
+{w:"read",p:"/riːd/",g:"g1",pos:"verb",j:"読む",ex:"I read books at night.",ej:"私は夜に本を読みます。",n:"過去形もread（発音は/red/）"},
+{w:"write",p:"/raɪt/",g:"g1",pos:"verb",j:"書く",ex:"Please write your name.",ej:"名前を書いてください。",n:"wrote（過去形）"},
+{w:"live",p:"/lɪv/",g:"g1",pos:"verb",j:"住む・生きる",ex:"I live in Osaka.",ej:"私は大阪に住んでいます。",n:""},
+{w:"call",p:"/kɔːl/",g:"g1",pos:"verb",j:"呼ぶ・電話する",ex:"Please call me Tom.",ej:"私をトムと呼んでください。",n:"call A Bで「AをBと呼ぶ」"},
+{w:"help",p:"/help/",g:"g1",pos:"verb",j:"助ける・手伝う",ex:"Can you help me?",ej:"手伝ってもらえますか？",n:""},
+{w:"teach",p:"/tiːtʃ/",g:"g1",pos:"verb",j:"教える",ex:"She teaches math.",ej:"彼女は数学を教えています。",n:"taught（過去形）"},
+{w:"open",p:"/ˈəʊpən/",g:"g1",pos:"verb",j:"開ける・開く",ex:"Open the window, please.",ej:"窓を開けてください。",n:""},
+{w:"close",p:"/kləʊz/",g:"g1",pos:"verb",j:"閉める・閉じる",ex:"Close the door.",ej:"ドアを閉めてください。",n:""},
+{w:"walk",p:"/wɔːk/",g:"g1",pos:"verb",j:"歩く",ex:"I walk to school.",ej:"私は歩いて学校に行きます。",n:""},
+{w:"run",p:"/rʌn/",g:"g1",pos:"verb",j:"走る",ex:"I run every morning.",ej:"私は毎朝走ります。",n:"ran（過去形）"},
+{w:"swim",p:"/swɪm/",g:"g1",pos:"verb",j:"泳ぐ",ex:"I can swim fast.",ej:"私は速く泳げます。",n:"swam（過去形）"},
+{w:"cook",p:"/kʊk/",g:"g1",pos:"verb",j:"料理する",ex:"My mother cooks dinner.",ej:"母が夕食を作ります。",n:""},
+{w:"clean",p:"/kliːn/",g:"g1",pos:"verb",j:"掃除する・きれいにする",ex:"I clean my room.",ej:"私は部屋を掃除します。",n:"形容詞「清潔な」の意味もある"},
+{w:"try",p:"/traɪ/",g:"g1",pos:"verb",j:"試みる・挑戦する",ex:"Try your best.",ej:"ベストを尽くして。",n:"tried（過去形）"},
+{w:"ask",p:"/ɑːsk/",g:"g1",pos:"verb",j:"尋ねる・頼む",ex:"I asked her a question.",ej:"彼女に質問しました。",n:""},
+{w:"answer",p:"/ˈɑːnsər/",g:"g1",pos:"verb",j:"答える",ex:"Please answer the question.",ej:"質問に答えてください。",n:"名詞「答え」の意味もある"},
+{w:"wait",p:"/weɪt/",g:"g1",pos:"verb",j:"待つ",ex:"Wait a moment, please.",ej:"少しお待ちください。",n:""},
+{w:"start",p:"/stɑːrt/",g:"g1",pos:"verb",j:"始まる・始める",ex:"The lesson starts at nine.",ej:"授業は9時に始まります。",n:""},
+{w:"stop",p:"/stɒp/",g:"g1",pos:"verb",j:"止まる・やめる",ex:"Stop talking, please.",ej:"話すのをやめてください。",n:""},
+{w:"put",p:"/pʊt/",g:"g1",pos:"verb",j:"置く",ex:"Put your bag here.",ej:"ここにカバンを置いて。",n:"過去形もput（同じ形）"},
+{w:"sit",p:"/sɪt/",g:"g1",pos:"verb",j:"座る",ex:"Please sit down.",ej:"座ってください。",n:"sat（過去形）"},
+{w:"stand",p:"/stænd/",g:"g1",pos:"verb",j:"立つ",ex:"Please stand up.",ej:"立ってください。",n:"stood（過去形）"},
+{w:"get",p:"/ɡet/",g:"g1",pos:"verb",j:"手に入れる・〜になる",ex:"I got a present.",ej:"プレゼントをもらいました。",n:"got（過去形）。get+形容詞で「〜になる」"},
+{w:"give",p:"/ɡɪv/",g:"g1",pos:"verb",j:"与える",ex:"Give me a hand.",ej:"手伝ってください。",n:"gave（過去形）"},
+{w:"take",p:"/teɪk/",g:"g1",pos:"verb",j:"取る・持っていく",ex:"Take this medicine.",ej:"この薬を飲んでください。",n:"took（過去形）"},
+{w:"bring",p:"/brɪŋ/",g:"g1",pos:"verb",j:"持ってくる",ex:"Bring your textbook.",ej:"教科書を持ってきて。",n:"brought（過去形）"},
+{w:"find",p:"/faɪnd/",g:"g1",pos:"verb",j:"見つける",ex:"I found my key.",ej:"鍵を見つけました。",n:"found（過去形）"},
+{w:"show",p:"/ʃəʊ/",g:"g1",pos:"verb",j:"見せる",ex:"Show me your picture.",ej:"絵を見せて。",n:""},
+{w:"say",p:"/seɪ/",g:"g1",pos:"verb",j:"言う",ex:"What did you say?",ej:"何を言いましたか？",n:"said（過去形）"},
+{w:"tell",p:"/tel/",g:"g1",pos:"verb",j:"伝える",ex:"Tell me your name.",ej:"名前を教えて。",n:"told（過去形）"},
+{w:"talk",p:"/tɔːk/",g:"g1",pos:"verb",j:"話す・しゃべる",ex:"Let's talk about it.",ej:"それについて話しましょう。",n:"talk about〜"},
+{w:"hear",p:"/hɪər/",g:"g1",pos:"verb",j:"聞こえる",ex:"I can hear a dog.",ej:"犬の声が聞こえます。",n:"heard（過去形）"},
+{w:"meet",p:"/miːt/",g:"g1",pos:"verb",j:"会う",ex:"Nice to meet you.",ej:"はじめまして。",n:"met（過去形）"},
+{w:"visit",p:"/ˈvɪzɪt/",g:"g1",pos:"verb",j:"訪れる",ex:"I visited Tokyo last year.",ej:"去年東京を訪れました。",n:""},
+{w:"enjoy",p:"/ɪnˈdʒɔɪ/",g:"g1",pos:"verb",j:"楽しむ",ex:"I enjoy watching movies.",ej:"映画を見ることを楽しみます。",n:"enjoy+動名詞(-ing)"},
+{w:"learn",p:"/lɜːrn/",g:"g1",pos:"verb",j:"学ぶ",ex:"I want to learn English.",ej:"英語を学びたいです。",n:""},
+{w:"school",p:"/skuːl/",g:"g1",pos:"noun",j:"学校",ex:"I go to school every day.",ej:"私は毎日学校に行きます。",n:""},
+{w:"class",p:"/klɑːs/",g:"g1",pos:"noun",j:"授業・クラス",ex:"Our class has 30 students.",ej:"クラスは30人です。",n:""},
+{w:"student",p:"/ˈstjuːdənt/",g:"g1",pos:"noun",j:"生徒・学生",ex:"I am a junior high school student.",ej:"私は中学生です。",n:""},
+{w:"teacher",p:"/ˈtiːtʃər/",g:"g1",pos:"noun",j:"先生",ex:"My teacher is kind.",ej:"先生は親切です。",n:""},
+{w:"friend",p:"/frend/",g:"g1",pos:"noun",j:"友達",ex:"He is my best friend.",ej:"彼は親友です。",n:""},
+{w:"family",p:"/ˈfæməli/",g:"g1",pos:"noun",j:"家族",ex:"I love my family.",ej:"家族が大好きです。",n:""},
+{w:"father",p:"/ˈfɑːðər/",g:"g1",pos:"noun",j:"父",ex:"My father is a doctor.",ej:"父は医者です。",n:"dad（くだけた言い方）"},
+{w:"mother",p:"/ˈmʌðər/",g:"g1",pos:"noun",j:"母",ex:"My mother cooks well.",ej:"母は料理が上手です。",n:"mom（くだけた言い方）"},
+{w:"brother",p:"/ˈbrʌðər/",g:"g1",pos:"noun",j:"兄・弟",ex:"I have one brother.",ej:"兄が一人います。",n:"older/younger brother"},
+{w:"sister",p:"/ˈsɪstər/",g:"g1",pos:"noun",j:"姉・妹",ex:"My sister is twelve.",ej:"妹は12歳です。",n:""},
+{w:"name",p:"/neɪm/",g:"g1",pos:"noun",j:"名前",ex:"My name is Yuki.",ej:"名前はユキです。",n:""},
+{w:"book",p:"/bʊk/",g:"g1",pos:"noun",j:"本",ex:"I read a book last night.",ej:"昨夜本を読みました。",n:""},
+{w:"bag",p:"/bæɡ/",g:"g1",pos:"noun",j:"カバン",ex:"Put your bag on the chair.",ej:"椅子にカバンを置いて。",n:""},
+{w:"pen",p:"/pen/",g:"g1",pos:"noun",j:"ペン",ex:"Please lend me a pen.",ej:"ペンを貸してください。",n:""},
+{w:"pencil",p:"/ˈpensəl/",g:"g1",pos:"noun",j:"鉛筆",ex:"I have two pencils.",ej:"鉛筆を2本持っています。",n:""},
+{w:"desk",p:"/desk/",g:"g1",pos:"noun",j:"机",ex:"There is a book on my desk.",ej:"机の上に本があります。",n:""},
+{w:"chair",p:"/tʃeər/",g:"g1",pos:"noun",j:"椅子",ex:"Sit on the chair.",ej:"椅子に座ってください。",n:""},
+{w:"door",p:"/dɔːr/",g:"g1",pos:"noun",j:"ドア",ex:"Open the door, please.",ej:"ドアを開けてください。",n:""},
+{w:"window",p:"/ˈwɪndəʊ/",g:"g1",pos:"noun",j:"窓",ex:"Open the window.",ej:"窓を開けて。",n:""},
+{w:"room",p:"/ruːm/",g:"g1",pos:"noun",j:"部屋",ex:"My room is small.",ej:"部屋は小さいです。",n:""},
+{w:"house",p:"/haʊs/",g:"g1",pos:"noun",j:"家（建物）",ex:"I live in a big house.",ej:"大きな家に住んでいます。",n:"home（帰る場所）との違い"},
+{w:"home",p:"/həʊm/",g:"g1",pos:"noun",j:"家（帰る場所）",ex:"I go home at five.",ej:"5時に家に帰ります。",n:"go homeのhomeはtoが不要"},
+{w:"town",p:"/taʊn/",g:"g1",pos:"noun",j:"町",ex:"My town is quiet.",ej:"町は静かです。",n:""},
+{w:"city",p:"/ˈsɪti/",g:"g1",pos:"noun",j:"都市",ex:"Tokyo is a big city.",ej:"東京は大きな都市です。",n:""},
+{w:"park",p:"/pɑːrk/",g:"g1",pos:"noun",j:"公園",ex:"I play in the park.",ej:"公園で遊びます。",n:""},
+{w:"station",p:"/ˈsteɪʃən/",g:"g1",pos:"noun",j:"駅",ex:"The station is near here.",ej:"駅はここから近いです。",n:""},
+{w:"store",p:"/stɔːr/",g:"g1",pos:"noun",j:"店",ex:"There is a convenience store.",ej:"コンビニがあります。",n:"shopとも言う"},
+{w:"food",p:"/fuːd/",g:"g1",pos:"noun",j:"食べ物",ex:"Japanese food is delicious.",ej:"日本食はおいしいです。",n:"不可算名詞"},
+{w:"lunch",p:"/lʌntʃ/",g:"g1",pos:"noun",j:"昼食",ex:"I eat lunch at school.",ej:"学校で昼食を食べます。",n:""},
+{w:"breakfast",p:"/ˈbrekfəst/",g:"g1",pos:"noun",j:"朝食",ex:"I eat breakfast every morning.",ej:"毎朝朝食を食べます。",n:""},
+{w:"dinner",p:"/ˈdɪnər/",g:"g1",pos:"noun",j:"夕食",ex:"Dinner is ready.",ej:"夕食ができました。",n:""},
+{w:"water",p:"/ˈwɔːtər/",g:"g1",pos:"noun",j:"水",ex:"Can I have some water?",ej:"水をもらえますか？",n:"不可算名詞"},
+{w:"music",p:"/ˈmjuːzɪk/",g:"g1",pos:"noun",j:"音楽",ex:"I like music very much.",ej:"音楽がとても好きです。",n:"不可算名詞"},
+{w:"sport",p:"/spɔːrt/",g:"g1",pos:"noun",j:"スポーツ",ex:"My favorite sport is soccer.",ej:"好きなスポーツはサッカーです。",n:""},
+{w:"game",p:"/ɡeɪm/",g:"g1",pos:"noun",j:"ゲーム・試合",ex:"Let's play a game.",ej:"ゲームをしましょう。",n:""},
+{w:"club",p:"/klʌb/",g:"g1",pos:"noun",j:"部・クラブ",ex:"I am in the tennis club.",ej:"テニス部に入っています。",n:""},
+{w:"team",p:"/tiːm/",g:"g1",pos:"noun",j:"チーム",ex:"Our team won the game.",ej:"チームが試合に勝ちました。",n:""},
+{w:"country",p:"/ˈkʌntri/",g:"g1",pos:"noun",j:"国",ex:"Japan is a beautiful country.",ej:"日本は美しい国です。",n:""},
+{w:"language",p:"/ˈlæŋɡwɪdʒ/",g:"g1",pos:"noun",j:"言語",ex:"English is an international language.",ej:"英語は国際言語です。",n:""},
+{w:"animal",p:"/ˈænɪməl/",g:"g1",pos:"noun",j:"動物",ex:"Do you like animals?",ej:"動物は好きですか？",n:""},
+{w:"cat",p:"/kæt/",g:"g1",pos:"noun",j:"猫",ex:"I have a white cat.",ej:"白い猫を飼っています。",n:""},
+{w:"dog",p:"/dɒɡ/",g:"g1",pos:"noun",j:"犬",ex:"My dog is very friendly.",ej:"犬はとても人なつこいです。",n:""},
+{w:"bird",p:"/bɜːrd/",g:"g1",pos:"noun",j:"鳥",ex:"I can hear a bird singing.",ej:"鳥が歌っているのが聞こえます。",n:""},
+{w:"flower",p:"/ˈflaʊər/",g:"g1",pos:"noun",j:"花",ex:"I like cherry blossoms.",ej:"桜の花が好きです。",n:""},
+{w:"tree",p:"/triː/",g:"g1",pos:"noun",j:"木",ex:"There is a big tree in the garden.",ej:"庭に大きな木があります。",n:""},
+{w:"mountain",p:"/ˈmaʊntɪn/",g:"g1",pos:"noun",j:"山",ex:"Mt. Fuji is the highest mountain.",ej:"富士山は一番高い山です。",n:""},
+{w:"river",p:"/ˈrɪvər/",g:"g1",pos:"noun",j:"川",ex:"We went fishing in the river.",ej:"川で釣りをしました。",n:""},
+{w:"sea",p:"/siː/",g:"g1",pos:"noun",j:"海",ex:"I love the sea.",ej:"海が大好きです。",n:"ocean（大洋）より小さい"},
+{w:"sky",p:"/skaɪ/",g:"g1",pos:"noun",j:"空",ex:"The sky is blue.",ej:"空は青いです。",n:""},
+{w:"sun",p:"/sʌn/",g:"g1",pos:"noun",j:"太陽",ex:"The sun rises in the east.",ej:"太陽は東から昇ります。",n:""},
+{w:"day",p:"/deɪ/",g:"g1",pos:"noun",j:"日・昼間",ex:"Have a nice day!",ej:"良い一日を！",n:""},
+{w:"time",p:"/taɪm/",g:"g1",pos:"noun",j:"時間・時刻",ex:"What time is it?",ej:"何時ですか？",n:""},
+{w:"year",p:"/jɪər/",g:"g1",pos:"noun",j:"年",ex:"I am thirteen years old.",ej:"私は13歳です。",n:""},
+{w:"month",p:"/mʌnθ/",g:"g1",pos:"noun",j:"月（1ヶ月）",ex:"April is the fourth month.",ej:"4月は4番目の月です。",n:""},
+{w:"week",p:"/wiːk/",g:"g1",pos:"noun",j:"週",ex:"I have tennis club twice a week.",ej:"テニス部は週2回あります。",n:""},
+{w:"morning",p:"/ˈmɔːrnɪŋ/",g:"g1",pos:"noun",j:"朝・午前",ex:"I jog every morning.",ej:"毎朝ジョギングします。",n:"in the morning / this morning"},
+{w:"afternoon",p:"/ˌɑːftərˈnuːn/",g:"g1",pos:"noun",j:"午後",ex:"I study in the afternoon.",ej:"午後に勉強します。",n:""},
+{w:"evening",p:"/ˈiːvnɪŋ/",g:"g1",pos:"noun",j:"夕方・夜",ex:"Good evening.",ej:"こんばんは。",n:""},
+{w:"night",p:"/naɪt/",g:"g1",pos:"noun",j:"夜",ex:"Good night.",ej:"おやすみなさい。",n:"at nightで「夜に」"},
+{w:"today",p:"/təˈdeɪ/",g:"g1",pos:"noun",j:"今日",ex:"What day is today?",ej:"今日は何曜日ですか？",n:"副詞としても使える"},
+{w:"tomorrow",p:"/təˈmɒrəʊ/",g:"g1",pos:"noun",j:"明日",ex:"See you tomorrow.",ej:"また明日。",n:"副詞としても使える"},
+{w:"yesterday",p:"/ˈjestərdeɪ/",g:"g1",pos:"noun",j:"昨日",ex:"I was tired yesterday.",ej:"昨日は疲れていました。",n:"副詞としても使える"},
+{w:"birthday",p:"/ˈbɜːrθdeɪ/",g:"g1",pos:"noun",j:"誕生日",ex:"Happy birthday!",ej:"お誕生日おめでとう！",n:""},
+{w:"picture",p:"/ˈpɪktʃər/",g:"g1",pos:"noun",j:"絵・写真",ex:"I drew a picture.",ej:"絵を描きました。",n:""},
+{w:"letter",p:"/ˈletər/",g:"g1",pos:"noun",j:"手紙・文字",ex:"I write a letter to my friend.",ej:"友達に手紙を書きます。",n:""},
+{w:"word",p:"/wɜːrd/",g:"g1",pos:"noun",j:"言葉・単語",ex:"I learned ten new words today.",ej:"今日10個の単語を覚えました。",n:""},
+{w:"place",p:"/pleɪs/",g:"g1",pos:"noun",j:"場所",ex:"This is a good place.",ej:"ここは良い場所です。",n:""},
+{w:"thing",p:"/θɪŋ/",g:"g1",pos:"noun",j:"もの・こと",ex:"I have many things to do.",ej:"やることがたくさんあります。",n:""},
+{w:"way",p:"/weɪ/",g:"g1",pos:"noun",j:"方法・道",ex:"Is there a way to do it?",ej:"方法はありますか？",n:"on the wayで「途中で」"},
+{w:"idea",p:"/aɪˈdɪə/",g:"g1",pos:"noun",j:"考え・アイデア",ex:"That's a good idea.",ej:"良い考えです。",n:""},
+{w:"question",p:"/ˈkwestʃən/",g:"g1",pos:"noun",j:"質問",ex:"I have a question.",ej:"質問があります。",n:""},
+{w:"story",p:"/ˈstɔːri/",g:"g1",pos:"noun",j:"話・物語",ex:"Tell me a story.",ej:"話を聞かせて。",n:""},
+{w:"life",p:"/laɪf/",g:"g1",pos:"noun",j:"生活・人生・命",ex:"I enjoy my school life.",ej:"学校生活を楽しんでいます。",n:"複数形はlives"},
+{w:"I",p:"/aɪ/",g:"g1",pos:"pron",j:"私は（主格）",ex:"I am a student.",ej:"私は学生です。",n:"目的格はme"},
+{w:"you",p:"/juː/",g:"g1",pos:"pron",j:"あなたは",ex:"You are kind.",ej:"あなたは親切です。",n:"単数・複数どちらも同じ形"},
+{w:"he",p:"/hiː/",g:"g1",pos:"pron",j:"彼は",ex:"He is tall.",ej:"彼は背が高い。",n:"目的格はhim"},
+{w:"she",p:"/ʃiː/",g:"g1",pos:"pron",j:"彼女は",ex:"She likes cats.",ej:"彼女は猫が好きです。",n:"目的格はher"},
+{w:"it",p:"/ɪt/",g:"g1",pos:"pron",j:"それは",ex:"It is a pen.",ej:"それはペンです。",n:"天気・時刻の主語にも使う"},
+{w:"we",p:"/wiː/",g:"g1",pos:"pron",j:"私たちは",ex:"We are friends.",ej:"私たちは友達です。",n:"目的格はus"},
+{w:"they",p:"/ðeɪ/",g:"g1",pos:"pron",j:"彼らは",ex:"They are students.",ej:"彼らは学生です。",n:"目的格はthem"},
+{w:"this",p:"/ðɪs/",g:"g1",pos:"pron",j:"これ・この",ex:"This is my book.",ej:"これは私の本です。",n:"複数形はthese"},
+{w:"that",p:"/ðæt/",g:"g1",pos:"pron",j:"あれ・その",ex:"That is my bag.",ej:"あれは私のカバンです。",n:"複数形はthose"},
+{w:"big",p:"/bɪɡ/",g:"g1",pos:"adj",j:"大きい",ex:"I have a big dog.",ej:"大きな犬を飼っています。",n:"large同義。bigはより口語的"},
+{w:"small",p:"/smɔːl/",g:"g1",pos:"adj",j:"小さい",ex:"My room is small.",ej:"部屋は小さいです。",n:""},
+{w:"long",p:"/lɒŋ/",g:"g1",pos:"adj",j:"長い",ex:"Her hair is long.",ej:"彼女の髪は長いです。",n:"反対はshort"},
+{w:"short",p:"/ʃɔːrt/",g:"g1",pos:"adj",j:"短い・（背が）低い",ex:"He is short.",ej:"彼は背が低いです。",n:""},
+{w:"tall",p:"/tɔːl/",g:"g1",pos:"adj",j:"（背が）高い",ex:"She is tall.",ej:"彼女は背が高いです。",n:"highは場所が高い"},
+{w:"high",p:"/haɪ/",g:"g1",pos:"adj",j:"（位置が）高い",ex:"The mountain is high.",ej:"山は高いです。",n:""},
+{w:"good",p:"/ɡʊd/",g:"g1",pos:"adj",j:"良い・上手な",ex:"She is good at tennis.",ej:"テニスが上手です。",n:"better→best"},
+{w:"bad",p:"/bæd/",g:"g1",pos:"adj",j:"悪い・下手な",ex:"I am bad at singing.",ej:"歌が下手です。",n:"worse→worst"},
+{w:"new",p:"/njuː/",g:"g1",pos:"adj",j:"新しい",ex:"I want a new phone.",ej:"新しいスマホが欲しいです。",n:""},
+{w:"old",p:"/əʊld/",g:"g1",pos:"adj",j:"古い・年老いた",ex:"This is an old building.",ej:"古い建物です。",n:""},
+{w:"young",p:"/jʌŋ/",g:"g1",pos:"adj",j:"若い",ex:"She is young and energetic.",ej:"若くて元気です。",n:""},
+{w:"beautiful",p:"/ˈbjuːtɪfəl/",g:"g1",pos:"adj",j:"美しい",ex:"The flower is beautiful.",ej:"花は美しいです。",n:""},
+{w:"nice",p:"/naɪs/",g:"g1",pos:"adj",j:"すてきな・親切な",ex:"What a nice day!",ej:"なんて良い日だ！",n:""},
+{w:"fine",p:"/faɪn/",g:"g1",pos:"adj",j:"元気な・晴れた",ex:"I'm fine, thank you.",ej:"元気です、ありがとう。",n:""},
+{w:"happy",p:"/ˈhæpi/",g:"g1",pos:"adj",j:"幸せな・嬉しい",ex:"I am very happy today.",ej:"とても嬉しいです。",n:""},
+{w:"sad",p:"/sæd/",g:"g1",pos:"adj",j:"悲しい",ex:"I am sad to hear that.",ej:"それを聞いて悲しいです。",n:""},
+{w:"fun",p:"/fʌn/",g:"g1",pos:"adj",j:"楽しい",ex:"It is fun to play soccer.",ej:"サッカーは楽しいです。",n:""},
+{w:"funny",p:"/ˈfʌni/",g:"g1",pos:"adj",j:"おかしい・滑稽な",ex:"The story is funny.",ej:"その話はおかしいです。",n:""},
+{w:"busy",p:"/ˈbɪzi/",g:"g1",pos:"adj",j:"忙しい",ex:"I am busy today.",ej:"今日は忙しいです。",n:""},
+{w:"tired",p:"/ˈtaɪərd/",g:"g1",pos:"adj",j:"疲れた",ex:"I am very tired.",ej:"とても疲れています。",n:""},
+{w:"hungry",p:"/ˈhʌŋɡri/",g:"g1",pos:"adj",j:"お腹が空いた",ex:"I am very hungry.",ej:"とてもお腹が空きました。",n:""},
+{w:"hot",p:"/hɒt/",g:"g1",pos:"adj",j:"暑い・熱い",ex:"It is hot today.",ej:"今日は暑いです。",n:""},
+{w:"cold",p:"/kəʊld/",g:"g1",pos:"adj",j:"寒い・冷たい",ex:"It is cold today.",ej:"今日は寒いです。",n:""},
+{w:"warm",p:"/wɔːrm/",g:"g1",pos:"adj",j:"暖かい",ex:"It is warm and sunny.",ej:"暖かくて晴れています。",n:""},
+{w:"cool",p:"/kuːl/",g:"g1",pos:"adj",j:"涼しい・かっこいい",ex:"It is cool in autumn.",ej:"秋は涼しいです。",n:""},
+{w:"easy",p:"/ˈiːzi/",g:"g1",pos:"adj",j:"簡単な",ex:"The test was easy.",ej:"テストは簡単でした。",n:""},
+{w:"hard",p:"/hɑːrd/",g:"g1",pos:"adj",j:"難しい・一生懸命",ex:"Math is hard for me.",ej:"数学は難しいです。",n:"副詞でも使う：work hard"},
+{w:"popular",p:"/ˈpɒpjələr/",g:"g1",pos:"adj",j:"人気のある",ex:"Soccer is popular in Japan.",ej:"サッカーは人気があります。",n:""},
+{w:"interesting",p:"/ˈɪntrəstɪŋ/",g:"g1",pos:"adj",j:"面白い・興味深い",ex:"This book is interesting.",ej:"この本は面白いです。",n:""},
+{w:"important",p:"/ɪmˈpɔːrtənt/",g:"g1",pos:"adj",j:"重要な",ex:"English is an important subject.",ej:"英語は重要な教科です。",n:""},
+{w:"very",p:"/ˈveri/",g:"g1",pos:"adv",j:"とても",ex:"I am very happy.",ej:"とても嬉しいです。",n:"形容詞・副詞を修飾"},
+{w:"well",p:"/wel/",g:"g1",pos:"adv",j:"上手に・元気に",ex:"She sings well.",ej:"歌が上手です。",n:"goodの副詞形"},
+{w:"now",p:"/naʊ/",g:"g1",pos:"adv",j:"今",ex:"I am studying now.",ej:"今勉強しています。",n:""},
+{w:"here",p:"/hɪər/",g:"g1",pos:"adv",j:"ここに",ex:"Come here, please.",ej:"ここに来てください。",n:""},
+{w:"there",p:"/ðeər/",g:"g1",pos:"adv",j:"そこに",ex:"She lives there.",ej:"彼女はそこに住んでいます。",n:"There is〜で「〜がある」"},
+{w:"also",p:"/ˈɔːlsəʊ/",g:"g1",pos:"adv",j:"また・〜も",ex:"I also like music.",ej:"音楽も好きです。",n:"tooは文末に置く"},
+{w:"too",p:"/tuː/",g:"g1",pos:"adv",j:"〜も",ex:"I like dogs, too.",ej:"犬も好きです。",n:"文末に置く"},
+{w:"always",p:"/ˈɔːlweɪz/",g:"g1",pos:"adv",j:"いつも",ex:"I always eat breakfast.",ej:"いつも朝食を食べます。",n:"頻度の副詞（100%）"},
+{w:"usually",p:"/ˈjuːʒuəli/",g:"g1",pos:"adv",j:"たいてい",ex:"I usually walk to school.",ej:"たいてい歩いて学校に行きます。",n:"頻度80%"},
+{w:"often",p:"/ˈɒfən/",g:"g1",pos:"adv",j:"よく・しばしば",ex:"I often read books.",ej:"よく本を読みます。",n:"頻度60%"},
+{w:"sometimes",p:"/ˈsʌmtaɪmz/",g:"g1",pos:"adv",j:"ときどき",ex:"I sometimes play video games.",ej:"ときどきビデオゲームをします。",n:"頻度40%"},
+{w:"never",p:"/ˈnevər/",g:"g1",pos:"adv",j:"決して〜しない",ex:"I never eat meat.",ej:"決して肉を食べません。",n:"頻度0%。notは不要"},
+{w:"just",p:"/dʒʌst/",g:"g1",pos:"adv",j:"ちょうど・ただ",ex:"I just finished my homework.",ej:"ちょうど宿題が終わりました。",n:""},
+{w:"really",p:"/ˈrɪəli/",g:"g1",pos:"adv",j:"本当に",ex:"I really like sushi.",ej:"本当に寿司が好きです。",n:""},
+{w:"maybe",p:"/ˈmeɪbi/",g:"g1",pos:"adv",j:"たぶん",ex:"Maybe he is right.",ej:"たぶん正しいです。",n:"perhapsより口語的"},
+{w:"together",p:"/təˈɡeðər/",g:"g1",pos:"adv",j:"一緒に",ex:"Let's study together.",ej:"一緒に勉強しましょう。",n:""},
+{w:"again",p:"/əˈɡen/",g:"g1",pos:"adv",j:"また・もう一度",ex:"Please say it again.",ej:"もう一度言ってください。",n:""},
+{w:"in",p:"/ɪn/",g:"g1",pos:"prep",j:"〜の中に・〜に（場所・時間）",ex:"I live in Japan.",ej:"日本に住んでいます。",n:"in Tokyo / in the room / in April"},
+{w:"on",p:"/ɒn/",g:"g1",pos:"prep",j:"〜の上に・〜に（接触・曜日）",ex:"Put it on the desk.",ej:"机の上に置いて。",n:"on Monday / on the table"},
+{w:"at",p:"/æt/",g:"g1",pos:"prep",j:"〜に（時刻・地点）",ex:"I get up at seven.",ej:"7時に起きます。",n:"at seven / at the station"},
+{w:"to",p:"/tuː/",g:"g1",pos:"prep",j:"〜へ・〜に",ex:"I go to school.",ej:"学校に行きます。",n:"方向・目的地"},
+{w:"from",p:"/frɒm/",g:"g1",pos:"prep",j:"〜から",ex:"I am from Osaka.",ej:"大阪出身です。",n:"起点を示す"},
+{w:"of",p:"/ɒv/",g:"g1",pos:"prep",j:"〜の",ex:"This is a map of Japan.",ej:"日本の地図です。",n:""},
+{w:"for",p:"/fɔːr/",g:"g1",pos:"prep",j:"〜のために・〜の間",ex:"This is a gift for you.",ej:"あなたへのプレゼントです。",n:"期間：for two hours"},
+{w:"with",p:"/wɪð/",g:"g1",pos:"prep",j:"〜と一緒に",ex:"I play tennis with my friends.",ej:"友達とテニスをします。",n:""},
+{w:"by",p:"/baɪ/",g:"g1",pos:"prep",j:"〜によって・〜で（交通手段）",ex:"I go to school by bike.",ej:"自転車で学校に行きます。",n:"by+交通手段（冠詞なし）"},
+{w:"about",p:"/əˈbaʊt/",g:"g1",pos:"prep",j:"〜について",ex:"Tell me about yourself.",ej:"自己紹介してください。",n:""},
+{w:"after",p:"/ˈɑːftər/",g:"g1",pos:"prep",j:"〜の後に",ex:"I study after school.",ej:"放課後に勉強します。",n:""},
+{w:"before",p:"/bɪˈfɔːr/",g:"g1",pos:"prep",j:"〜の前に",ex:"Wash your hands before eating.",ej:"食事の前に手を洗って。",n:""},
+{w:"near",p:"/nɪər/",g:"g1",pos:"prep",j:"〜の近くに",ex:"The station is near my house.",ej:"駅は家の近くです。",n:""},
+{w:"under",p:"/ˈʌndər/",g:"g1",pos:"prep",j:"〜の下に",ex:"The cat is under the table.",ej:"猫はテーブルの下にいます。",n:""},
+{w:"can",p:"/kæn/",g:"g1",pos:"modal",j:"〜できる",ex:"I can swim.",ej:"泳げます。",n:"can+動詞原形。否定はcannot/can't"},
+{w:"and",p:"/ænd/",g:"g1",pos:"conj",j:"〜と・そして",ex:"I like cats and dogs.",ej:"猫と犬が好きです。",n:""},
+{w:"but",p:"/bʌt/",g:"g1",pos:"conj",j:"しかし",ex:"I like English, but math is hard.",ej:"英語は好きですが数学は難しいです。",n:""},
+{w:"or",p:"/ɔːr/",g:"g1",pos:"conj",j:"または",ex:"Do you want tea or coffee?",ej:"紅茶とコーヒー、どちらですか？",n:""},
+{w:"so",p:"/səʊ/",g:"g1",pos:"conj",j:"だから",ex:"I was tired, so I went to bed early.",ej:"疲れていたので早く寝ました。",n:""},
+{w:"because",p:"/bɪˈkɒz/",g:"g1",pos:"conj",j:"なぜなら",ex:"I like cats because they are cute.",ej:"猫は可愛いので好きです。",n:""},
+{w:"when",p:"/wen/",g:"g1",pos:"conj",j:"〜の時",ex:"Call me when you arrive.",ej:"着いたら電話して。",n:""},
+{w:"if",p:"/ɪf/",g:"g1",pos:"conj",j:"もし〜なら",ex:"If it rains, I will stay home.",ej:"雨なら家にいます。",n:""},
+{w:"become",p:"/bɪˈkʌm/",g:"g2",pos:"verb",j:"〜になる",ex:"I want to become a doctor.",ej:"医者になりたいです。",n:"became（過去形）"},
+{w:"begin",p:"/bɪˈɡɪn/",g:"g2",pos:"verb",j:"始まる・始める",ex:"The movie began at seven.",ej:"映画は7時に始まりました。",n:"began（過去形）"},
+{w:"decide",p:"/dɪˈsaɪd/",g:"g2",pos:"verb",j:"決める",ex:"I decided to study abroad.",ej:"留学することを決めました。",n:"decide to+動詞"},
+{w:"hope",p:"/həʊp/",g:"g2",pos:"verb",j:"望む",ex:"I hope to visit Paris.",ej:"パリを訪れたいです。",n:"hope to+動詞"},
+{w:"plan",p:"/plæn/",g:"g2",pos:"verb",j:"計画する",ex:"I plan to visit Kyoto.",ej:"京都を訪れる予定です。",n:"plan to+動詞"},
+{w:"practice",p:"/ˈpræktɪs/",g:"g2",pos:"verb",j:"練習する",ex:"I practice the piano every day.",ej:"毎日ピアノを練習します。",n:""},
+{w:"finish",p:"/ˈfɪnɪʃ/",g:"g2",pos:"verb",j:"終える・終わる",ex:"I finished my homework.",ej:"宿題を終えました。",n:"finish+動名詞(-ing)"},
+{w:"miss",p:"/mɪs/",g:"g2",pos:"verb",j:"恋しく思う・乗り遅れる",ex:"I miss my family.",ej:"家族が恋しいです。",n:""},
+{w:"remember",p:"/rɪˈmembər/",g:"g2",pos:"verb",j:"覚えている・思い出す",ex:"I remember her name.",ej:"彼女の名前を覚えています。",n:""},
+{w:"forget",p:"/fərˈɡet/",g:"g2",pos:"verb",j:"忘れる",ex:"Don't forget your bag.",ej:"カバンを忘れないで。",n:"forgot（過去形）"},
+{w:"understand",p:"/ˌʌndərˈstænd/",g:"g2",pos:"verb",j:"理解する",ex:"I understand your problem.",ej:"問題は分かります。",n:"understood（過去形）"},
+{w:"agree",p:"/əˈɡriː/",g:"g2",pos:"verb",j:"同意する",ex:"I agree with you.",ej:"同意します。",n:"agree with+人"},
+{w:"build",p:"/bɪld/",g:"g2",pos:"verb",j:"建てる",ex:"They built a new school.",ej:"新しい学校が建てられました。",n:"built（過去形）"},
+{w:"catch",p:"/kætʃ/",g:"g2",pos:"verb",j:"捕まえる",ex:"Catch the ball.",ej:"ボールを捕まえて。",n:"caught（過去形）"},
+{w:"choose",p:"/tʃuːz/",g:"g2",pos:"verb",j:"選ぶ",ex:"You can choose any color.",ej:"どの色でも選べます。",n:"chose（過去形）"},
+{w:"draw",p:"/drɔː/",g:"g2",pos:"verb",j:"描く・引く",ex:"Can you draw a picture?",ej:"絵が描けますか？",n:"drew（過去形）"},
+{w:"feel",p:"/fiːl/",g:"g2",pos:"verb",j:"感じる",ex:"I feel cold.",ej:"寒く感じます。",n:"felt（過去形）"},
+{w:"hold",p:"/həʊld/",g:"g2",pos:"verb",j:"持つ・抱く",ex:"Hold this for me.",ej:"これを持っていて。",n:"held（過去形）"},
+{w:"join",p:"/dʒɔɪn/",g:"g2",pos:"verb",j:"参加する",ex:"Will you join our club?",ej:"クラブに入りますか？",n:""},
+{w:"keep",p:"/kiːp/",g:"g2",pos:"verb",j:"保つ・続ける",ex:"Keep studying hard.",ej:"一生懸命勉強し続けて。",n:"kept（過去形）keep+動名詞"},
+{w:"lose",p:"/luːz/",g:"g2",pos:"verb",j:"失う・負ける",ex:"We lost the game.",ej:"試合に負けました。",n:"lost（過去形）"},
+{w:"mean",p:"/miːn/",g:"g2",pos:"verb",j:"意味する",ex:"What does this word mean?",ej:"この単語の意味は？",n:"meant（過去形）"},
+{w:"pass",p:"/pɑːs/",g:"g2",pos:"verb",j:"通り過ぎる・渡す",ex:"Pass me the salt.",ej:"塩を取ってください。",n:""},
+{w:"receive",p:"/rɪˈsiːv/",g:"g2",pos:"verb",j:"受け取る",ex:"I received a letter.",ej:"手紙を受け取りました。",n:""},
+{w:"save",p:"/seɪv/",g:"g2",pos:"verb",j:"救う・節約する",ex:"Please save the Earth.",ej:"地球を救ってください。",n:""},
+{w:"send",p:"/send/",g:"g2",pos:"verb",j:"送る",ex:"I sent an email.",ej:"メールを送りました。",n:"sent（過去形）"},
+{w:"share",p:"/ʃeər/",g:"g2",pos:"verb",j:"共有する",ex:"Let's share this food.",ej:"食べ物を分け合いましょう。",n:""},
+{w:"sleep",p:"/sliːp/",g:"g2",pos:"verb",j:"眠る",ex:"I sleep eight hours a day.",ej:"一日8時間眠ります。",n:"slept（過去形）"},
+{w:"smile",p:"/smaɪl/",g:"g2",pos:"verb",j:"微笑む",ex:"She smiled at me.",ej:"彼女は微笑みました。",n:""},
+{w:"spend",p:"/spend/",g:"g2",pos:"verb",j:"（時間・お金を）使う",ex:"I spent two hours on homework.",ej:"宿題に2時間使いました。",n:"spent（過去形）"},
+{w:"surprise",p:"/sərˈpraɪz/",g:"g2",pos:"verb",j:"驚かせる",ex:"He surprised me.",ej:"驚かせました。",n:"be surprised at〜"},
+{w:"travel",p:"/ˈtrævəl/",g:"g2",pos:"verb",j:"旅行する",ex:"I want to travel to Europe.",ej:"ヨーロッパを旅行したい。",n:""},
+{w:"turn",p:"/tɜːrn/",g:"g2",pos:"verb",j:"回る・曲がる",ex:"Turn left at the corner.",ej:"角を左に曲がってください。",n:"turn into〜「〜に変わる」"},
+{w:"wake",p:"/weɪk/",g:"g2",pos:"verb",j:"目覚める",ex:"I wake up at six.",ej:"6時に目が覚めます。",n:"woke（過去形）"},
+{w:"win",p:"/wɪn/",g:"g2",pos:"verb",j:"勝つ",ex:"We won the match.",ej:"試合に勝ちました。",n:"won（過去形）"},
+{w:"worry",p:"/ˈwʌri/",g:"g2",pos:"verb",j:"心配する",ex:"Don't worry about it.",ej:"心配しないで。",n:"worry about〜"},
+{w:"dream",p:"/driːm/",g:"g2",pos:"noun",j:"夢",ex:"I have a dream to travel the world.",ej:"世界を旅する夢があります。",n:""},
+{w:"environment",p:"/ɪnˈvaɪrənmənt/",g:"g2",pos:"noun",j:"環境",ex:"We must protect the environment.",ej:"環境を守らなければなりません。",n:""},
+{w:"event",p:"/ɪˈvent/",g:"g2",pos:"noun",j:"行事・イベント",ex:"The school event was fun.",ej:"学校行事は楽しかったです。",n:""},
+{w:"experience",p:"/ɪkˈspɪəriəns/",g:"g2",pos:"noun",j:"経験",ex:"It was a great experience.",ej:"すばらしい経験でした。",n:""},
+{w:"future",p:"/ˈfjuːtʃər/",g:"g2",pos:"noun",j:"未来",ex:"I think about my future.",ej:"将来について考えます。",n:""},
+{w:"health",p:"/helθ/",g:"g2",pos:"noun",j:"健康",ex:"Health is important.",ej:"健康は大切です。",n:"healthy（形容詞）"},
+{w:"history",p:"/ˈhɪstəri/",g:"g2",pos:"noun",j:"歴史",ex:"I am interested in history.",ej:"歴史に興味があります。",n:""},
+{w:"information",p:"/ˌɪnfərˈmeɪʃən/",g:"g2",pos:"noun",j:"情報",ex:"I need more information.",ej:"もっと情報が必要です。",n:"不可算名詞"},
+{w:"memory",p:"/ˈmeməri/",g:"g2",pos:"noun",j:"思い出・記憶",ex:"I have good memories of school.",ej:"学校の良い思い出があります。",n:""},
+{w:"message",p:"/ˈmesɪdʒ/",g:"g2",pos:"noun",j:"メッセージ",ex:"Please leave a message.",ej:"伝言をどうぞ。",n:""},
+{w:"nature",p:"/ˈneɪtʃər/",g:"g2",pos:"noun",j:"自然",ex:"I love nature.",ej:"自然が大好きです。",n:""},
+{w:"news",p:"/njuːz/",g:"g2",pos:"noun",j:"ニュース",ex:"Did you see the news?",ej:"ニュースを見ましたか？",n:"単数扱い"},
+{w:"people",p:"/ˈpiːpəl/",g:"g2",pos:"noun",j:"人々",ex:"Many people live in Tokyo.",ej:"多くの人が東京に住んでいます。",n:"personの複数形とは別"},
+{w:"problem",p:"/ˈprɒbləm/",g:"g2",pos:"noun",j:"問題",ex:"We have a big problem.",ej:"大きな問題があります。",n:""},
+{w:"reason",p:"/ˈriːzən/",g:"g2",pos:"noun",j:"理由",ex:"What is the reason?",ej:"理由は何ですか？",n:""},
+{w:"season",p:"/ˈsiːzən/",g:"g2",pos:"noun",j:"季節",ex:"My favorite season is spring.",ej:"好きな季節は春です。",n:""},
+{w:"subject",p:"/ˈsʌbdʒɪkt/",g:"g2",pos:"noun",j:"教科・主題",ex:"My favorite subject is PE.",ej:"好きな教科は体育です。",n:""},
+{w:"volunteer",p:"/ˌvɒlənˈtɪər/",g:"g2",pos:"noun",j:"ボランティア",ex:"I want to be a volunteer.",ej:"ボランティアをしたいです。",n:""},
+{w:"able",p:"/ˈeɪbəl/",g:"g2",pos:"adj",j:"〜できる",ex:"I am able to speak English.",ej:"英語が話せます。",n:"be able to=can"},
+{w:"afraid",p:"/əˈfreɪd/",g:"g2",pos:"adj",j:"恐れている",ex:"Are you afraid of dogs?",ej:"犬が怖いですか？",n:"be afraid of〜"},
+{w:"angry",p:"/ˈæŋɡri/",g:"g2",pos:"adj",j:"怒っている",ex:"She is angry at him.",ej:"彼に怒っています。",n:""},
+{w:"careful",p:"/ˈkeərfəl/",g:"g2",pos:"adj",j:"注意深い",ex:"Be careful on the road.",ej:"道路では気をつけて。",n:"carefully（副詞）"},
+{w:"cheap",p:"/tʃiːp/",g:"g2",pos:"adj",j:"安い",ex:"This bag is cheap.",ej:"このカバンは安いです。",n:""},
+{w:"dangerous",p:"/ˈdeɪndʒərəs/",g:"g2",pos:"adj",j:"危険な",ex:"This road is dangerous.",ej:"この道は危険です。",n:"safeの反対"},
+{w:"delicious",p:"/dɪˈlɪʃəs/",g:"g2",pos:"adj",j:"おいしい",ex:"This pizza is delicious.",ej:"ピザはおいしいです。",n:""},
+{w:"different",p:"/ˈdɪfrənt/",g:"g2",pos:"adj",j:"異なる",ex:"We have different opinions.",ej:"異なる意見があります。",n:""},
+{w:"difficult",p:"/ˈdɪfɪkəlt/",g:"g2",pos:"adj",j:"難しい",ex:"Math is difficult for me.",ej:"数学は難しいです。",n:""},
+{w:"excited",p:"/ɪkˈsaɪtɪd/",g:"g2",pos:"adj",j:"興奮した・ワクワクした",ex:"I am excited about the trip.",ej:"旅行がとても楽しみです。",n:"excitingとの違いに注意"},
+{w:"exciting",p:"/ɪkˈsaɪtɪŋ/",g:"g2",pos:"adj",j:"興奮させる",ex:"It was an exciting game.",ej:"ワクワクする試合でした。",n:"物・事に使う"},
+{w:"expensive",p:"/ɪkˈspensɪv/",g:"g2",pos:"adj",j:"高価な",ex:"This coat is expensive.",ej:"このコートは高いです。",n:"cheapの反対"},
+{w:"famous",p:"/ˈfeɪməs/",g:"g2",pos:"adj",j:"有名な",ex:"Mt. Fuji is famous.",ej:"富士山は有名です。",n:"famous for〜"},
+{w:"free",p:"/friː/",g:"g2",pos:"adj",j:"自由な・無料の・暇な",ex:"Are you free on Saturday?",ej:"土曜日は暇ですか？",n:""},
+{w:"glad",p:"/ɡlæd/",g:"g2",pos:"adj",j:"嬉しい",ex:"I am glad to see you.",ej:"会えて嬉しいです。",n:""},
+{w:"kind",p:"/kaɪnd/",g:"g2",pos:"adj",j:"親切な",ex:"She is kind to everyone.",ej:"みんなに親切です。",n:""},
+{w:"lucky",p:"/ˈlʌki/",g:"g2",pos:"adj",j:"幸運な",ex:"I feel lucky today.",ej:"今日は運が良い。",n:""},
+{w:"safe",p:"/seɪf/",g:"g2",pos:"adj",j:"安全な",ex:"This area is safe.",ej:"このエリアは安全です。",n:""},
+{w:"sick",p:"/sɪk/",g:"g2",pos:"adj",j:"病気の",ex:"I was sick yesterday.",ej:"昨日は病気でした。",n:""},
+{w:"surprised",p:"/sərˈpraɪzd/",g:"g2",pos:"adj",j:"驚いた",ex:"I was surprised at the news.",ej:"ニュースに驚きました。",n:"be surprised at〜"},
+{w:"wonderful",p:"/ˈwʌndərfəl/",g:"g2",pos:"adj",j:"すばらしい",ex:"What a wonderful view!",ej:"すばらしい景色だ！",n:""},
+{w:"must",p:"/mʌst/",g:"g2",pos:"modal",j:"〜しなければならない",ex:"You must study harder.",ej:"もっと勉強しなければなりません。",n:"must not（禁止）≠ don't have to（不要）"},
+{w:"should",p:"/ʃʊd/",g:"g2",pos:"modal",j:"〜すべきだ",ex:"You should see a doctor.",ej:"医者に行くべきです。",n:""},
+{w:"will",p:"/wɪl/",g:"g2",pos:"modal",j:"〜するつもり",ex:"I will study tonight.",ej:"今夜勉強します。",n:"be going toと区別"},
+{w:"would",p:"/wʊd/",g:"g2",pos:"modal",j:"〜でしょう（丁寧）",ex:"Would you like some tea?",ej:"お茶はいかがですか？",n:"Would you〜?で丁寧な依頼"},
+{w:"already",p:"/ɔːlˈredi/",g:"g2",pos:"adv",j:"すでに・もう",ex:"I have already eaten.",ej:"もう食べました。",n:"現在完了でよく使う"},
+{w:"carefully",p:"/ˈkeərfəli/",g:"g2",pos:"adv",j:"注意深く",ex:"Drive carefully.",ej:"注意して運転してください。",n:""},
+{w:"enough",p:"/ɪˈnʌf/",g:"g2",pos:"adv",j:"十分に",ex:"I have enough money.",ej:"十分なお金があります。",n:"形容詞の後に置く"},
+{w:"finally",p:"/ˈfaɪnəli/",g:"g2",pos:"adv",j:"ついに",ex:"I finally finished the book.",ej:"ついに本を読み終えました。",n:""},
+{w:"quickly",p:"/ˈkwɪkli/",g:"g2",pos:"adv",j:"素早く",ex:"Run quickly!",ej:"素早く走れ！",n:""},
+{w:"quietly",p:"/ˈkwaɪətli/",g:"g2",pos:"adv",j:"静かに",ex:"Please walk quietly.",ej:"静かに歩いてください。",n:""},
+{w:"slowly",p:"/ˈsləʊli/",g:"g2",pos:"adv",j:"ゆっくりと",ex:"Please speak slowly.",ej:"ゆっくり話してください。",n:""},
+{w:"still",p:"/stɪl/",g:"g2",pos:"adv",j:"まだ",ex:"I still have some work to do.",ej:"まだ仕事があります。",n:""},
+{w:"yet",p:"/jet/",g:"g2",pos:"adv",j:"まだ（否定）・もう（疑問）",ex:"I haven't finished yet.",ej:"まだ終わっていません。",n:"現在完了の否定・疑問で使う"},
+{w:"accept",p:"/əkˈsept/",g:"g3",pos:"verb",j:"受け入れる",ex:"Please accept my invitation.",ej:"招待を受け入れてください。",n:""},
+{w:"achieve",p:"/əˈtʃiːv/",g:"g3",pos:"verb",j:"達成する",ex:"You can achieve your goal.",ej:"目標を達成できます。",n:"achievement（名詞）"},
+{w:"believe",p:"/bɪˈliːv/",g:"g3",pos:"verb",j:"信じる",ex:"I believe in you.",ej:"信じています。",n:"believe in〜「〜を信頼する」"},
+{w:"carry",p:"/ˈkæri/",g:"g3",pos:"verb",j:"運ぶ",ex:"Can you carry this bag?",ej:"このカバンを運べますか？",n:""},
+{w:"cause",p:"/kɔːz/",g:"g3",pos:"verb",j:"引き起こす",ex:"What caused the accident?",ej:"何が事故を引き起こしましたか？",n:"名詞「原因」の意味もある"},
+{w:"communicate",p:"/kəˈmjuːnɪkeɪt/",g:"g3",pos:"verb",j:"伝え合う",ex:"We communicate by email.",ej:"メールで連絡をとります。",n:""},
+{w:"consider",p:"/kənˈsɪdər/",g:"g3",pos:"verb",j:"よく考える",ex:"Please consider my idea.",ej:"考えてください。",n:""},
+{w:"continue",p:"/kənˈtɪnjuː/",g:"g3",pos:"verb",j:"続ける・続く",ex:"Continue walking straight.",ej:"まっすぐ歩き続けてください。",n:""},
+{w:"create",p:"/kriˈeɪt/",g:"g3",pos:"verb",j:"創造する",ex:"She created a new design.",ej:"新しいデザインを作りました。",n:""},
+{w:"develop",p:"/dɪˈveləp/",g:"g3",pos:"verb",j:"発展させる・開発する",ex:"She developed a new app.",ej:"新しいアプリを開発しました。",n:"development（名詞）"},
+{w:"discover",p:"/dɪˈskʌvər/",g:"g3",pos:"verb",j:"発見する",ex:"Columbus discovered America.",ej:"コロンブスはアメリカを発見しました。",n:""},
+{w:"drive",p:"/draɪv/",g:"g3",pos:"verb",j:"運転する",ex:"My father drives to work.",ej:"父は車で仕事に行きます。",n:"drove（過去形）"},
+{w:"explain",p:"/ɪkˈspleɪn/",g:"g3",pos:"verb",j:"説明する",ex:"Please explain the rule.",ej:"ルールを説明してください。",n:"explanation（名詞）"},
+{w:"focus",p:"/ˈfəʊkəs/",g:"g3",pos:"verb",j:"集中する",ex:"Focus on your studies.",ej:"勉強に集中しなさい。",n:"focus on〜"},
+{w:"grow",p:"/ɡrəʊ/",g:"g3",pos:"verb",j:"成長する・育てる",ex:"Children grow quickly.",ej:"子どもは早く成長します。",n:"grew（過去形）"},
+{w:"improve",p:"/ɪmˈpruːv/",g:"g3",pos:"verb",j:"改善する・上達する",ex:"My English improved a lot.",ej:"英語がとても上達しました。",n:""},
+{w:"increase",p:"/ɪnˈkriːs/",g:"g3",pos:"verb",j:"増加する",ex:"The population is increasing.",ej:"人口が増加しています。",n:"decreaseの反対"},
+{w:"introduce",p:"/ˌɪntrəˈdjuːs/",g:"g3",pos:"verb",j:"紹介する",ex:"Let me introduce my friend.",ej:"友達を紹介させてください。",n:""},
+{w:"invite",p:"/ɪnˈvaɪt/",g:"g3",pos:"verb",j:"招待する",ex:"I invited her to my party.",ej:"パーティーに招待しました。",n:""},
+{w:"protect",p:"/prəˈtekt/",g:"g3",pos:"verb",j:"守る",ex:"We must protect nature.",ej:"自然を守らなければなりません。",n:"protection（名詞）"},
+{w:"realize",p:"/ˈrɪəlaɪz/",g:"g3",pos:"verb",j:"気づく・実現する",ex:"I realized my mistake.",ej:"ミスに気づきました。",n:""},
+{w:"reduce",p:"/rɪˈdjuːs/",g:"g3",pos:"verb",j:"減らす",ex:"We should reduce waste.",ej:"ゴミを減らすべきです。",n:""},
+{w:"search",p:"/sɜːrtʃ/",g:"g3",pos:"verb",j:"探す・検索する",ex:"I searched for information.",ej:"情報を検索しました。",n:"search for〜"},
+{w:"solve",p:"/sɒlv/",g:"g3",pos:"verb",j:"解く・解決する",ex:"Can you solve this problem?",ej:"この問題を解けますか？",n:""},
+{w:"support",p:"/səˈpɔːrt/",g:"g3",pos:"verb",j:"支える",ex:"My family supports me.",ej:"家族が支えてくれています。",n:""},
+{w:"suggest",p:"/səˈdʒest/",g:"g3",pos:"verb",j:"提案する",ex:"She suggested a good idea.",ej:"良いアイデアを提案しました。",n:"suggestion（名詞）"},
+{w:"ability",p:"/əˈbɪlɪti/",g:"g3",pos:"noun",j:"能力",ex:"She has the ability to learn quickly.",ej:"素早く学ぶ能力があります。",n:""},
+{w:"action",p:"/ˈækʃən/",g:"g3",pos:"noun",j:"行動",ex:"We need to take action now.",ej:"今すぐ行動しなければなりません。",n:""},
+{w:"culture",p:"/ˈkʌltʃər/",g:"g3",pos:"noun",j:"文化",ex:"I am interested in Japanese culture.",ej:"日本文化に興味があります。",n:""},
+{w:"chance",p:"/tʃɑːns/",g:"g3",pos:"noun",j:"機会・チャンス",ex:"This is a great chance.",ej:"すばらしい機会です。",n:""},
+{w:"choice",p:"/tʃɔɪs/",g:"g3",pos:"noun",j:"選択",ex:"It is your choice.",ej:"あなたの選択です。",n:"choose（動詞）の名詞形"},
+{w:"community",p:"/kəˈmjuːnɪti/",g:"g3",pos:"noun",j:"地域社会",ex:"I help my local community.",ej:"地域社会を助けています。",n:""},
+{w:"earth",p:"/ɜːrθ/",g:"g3",pos:"noun",j:"地球・土",ex:"We must protect the Earth.",ej:"地球を守らなければなりません。",n:"大文字Earthは地球"},
+{w:"effort",p:"/ˈefərt/",g:"g3",pos:"noun",j:"努力",ex:"Make an effort every day.",ej:"毎日努力してください。",n:""},
+{w:"energy",p:"/ˈenərdʒi/",g:"g3",pos:"noun",j:"エネルギー",ex:"We need to save energy.",ej:"エネルギーを節約しなければなりません。",n:""},
+{w:"goal",p:"/ɡəʊl/",g:"g3",pos:"noun",j:"目標・ゴール",ex:"My goal is to become a nurse.",ej:"目標は看護師になることです。",n:""},
+{w:"government",p:"/ˈɡʌvərnmənt/",g:"g3",pos:"noun",j:"政府",ex:"The government helps poor people.",ej:"政府は貧しい人々を助けます。",n:""},
+{w:"habit",p:"/ˈhæbɪt/",g:"g3",pos:"noun",j:"習慣",ex:"Good habits are important.",ej:"良い習慣は大切です。",n:""},
+{w:"leader",p:"/ˈliːdər/",g:"g3",pos:"noun",j:"リーダー",ex:"She is a good leader.",ej:"良いリーダーです。",n:"lead（動詞）"},
+{w:"peace",p:"/piːs/",g:"g3",pos:"noun",j:"平和",ex:"We want world peace.",ej:"世界平和を望みます。",n:"peaceful（形容詞）"},
+{w:"pollution",p:"/pəˈluːʃən/",g:"g3",pos:"noun",j:"汚染",ex:"Air pollution is a serious problem.",ej:"大気汚染は深刻な問題です。",n:"pollute（動詞）"},
+{w:"population",p:"/ˌpɒpjʊˈleɪʃən/",g:"g3",pos:"noun",j:"人口",ex:"The world population is increasing.",ej:"世界人口が増加しています。",n:""},
+{w:"poverty",p:"/ˈpɒvəti/",g:"g3",pos:"noun",j:"貧困",ex:"We should fight against poverty.",ej:"貧困と戦わなければなりません。",n:""},
+{w:"result",p:"/rɪˈzʌlt/",g:"g3",pos:"noun",j:"結果",ex:"What is the result?",ej:"結果は何ですか？",n:"as a result「その結果」"},
+{w:"role",p:"/rəʊl/",g:"g3",pos:"noun",j:"役割",ex:"What is your role in the team?",ej:"チームでの役割は何ですか？",n:""},
+{w:"rule",p:"/ruːl/",g:"g3",pos:"noun",j:"ルール・規則",ex:"Follow the rules.",ej:"ルールに従ってください。",n:""},
+{w:"skill",p:"/skɪl/",g:"g3",pos:"noun",j:"技術・スキル",ex:"Reading is an important skill.",ej:"読書は重要なスキルです。",n:""},
+{w:"technology",p:"/tekˈnɒlədʒi/",g:"g3",pos:"noun",j:"科学技術",ex:"Technology is changing our lives.",ej:"技術が生活を変えています。",n:""},
+{w:"tradition",p:"/trəˈdɪʃən/",g:"g3",pos:"noun",j:"伝統",ex:"This is an old tradition.",ej:"古い伝統です。",n:"traditional（形容詞）"},
+{w:"truth",p:"/truːθ/",g:"g3",pos:"noun",j:"真実",ex:"Tell me the truth.",ej:"真実を教えてください。",n:"true（形容詞）の名詞形"},
+{w:"war",p:"/wɔːr/",g:"g3",pos:"noun",j:"戦争",ex:"We must never have war.",ej:"戦争は絶対にあってはなりません。",n:"peaceの反対"},
+{w:"amazing",p:"/əˈmeɪzɪŋ/",g:"g3",pos:"adj",j:"驚くほどすばらしい",ex:"The view is amazing.",ej:"景色は驚くほどすばらしい。",n:""},
+{w:"common",p:"/ˈkɒmən/",g:"g3",pos:"adj",j:"一般的な・共通の",ex:"It is a common problem.",ej:"一般的な問題です。",n:""},
+{w:"creative",p:"/kriˈeɪtɪv/",g:"g3",pos:"adj",j:"創造的な",ex:"She is very creative.",ej:"とても創造的です。",n:""},
+{w:"global",p:"/ˈɡləʊbəl/",g:"g3",pos:"adj",j:"地球規模の",ex:"Climate change is a global issue.",ej:"気候変動は世界規模の問題です。",n:""},
+{w:"necessary",p:"/ˈnesəsəri/",g:"g3",pos:"adj",j:"必要な",ex:"Sleep is necessary for health.",ej:"睡眠は健康に必要です。",n:""},
+{w:"positive",p:"/ˈpɒzɪtɪv/",g:"g3",pos:"adj",j:"前向きな",ex:"Stay positive.",ej:"前向きでいてください。",n:""},
+{w:"proud",p:"/praʊd/",g:"g3",pos:"adj",j:"誇りに思う",ex:"I am proud of you.",ej:"あなたを誇りに思います。",n:"be proud of〜"},
+{w:"serious",p:"/ˈsɪəriəs/",g:"g3",pos:"adj",j:"深刻な・真剣な",ex:"This is a serious problem.",ej:"深刻な問題です。",n:""},
+{w:"similar",p:"/ˈsɪmɪlər/",g:"g3",pos:"adj",j:"似ている",ex:"Our ideas are similar.",ej:"アイデアは似ています。",n:""},
+{w:"successful",p:"/səkˈsesfəl/",g:"g3",pos:"adj",j:"成功した",ex:"She is a successful doctor.",ej:"成功した医者です。",n:""},
+{w:"whole",p:"/həʊl/",g:"g3",pos:"adj",j:"全体の",ex:"I read the whole book.",ej:"本全体を読みました。",n:""},
+{w:"own",p:"/əʊn/",g:"g3",pos:"adj",j:"自分自身の",ex:"I have my own room.",ej:"自分の部屋があります。",n:""},
+{w:"however",p:"/haʊˈevər/",g:"g3",pos:"conj",j:"しかしながら",ex:"I tried. However, I failed.",ej:"試みました。しかしながら失敗しました。",n:"butより格式的"},
+{w:"although",p:"/ɔːlˈðəʊ/",g:"g3",pos:"conj",j:"〜であるけれども",ex:"Although it rained, we enjoyed the trip.",ej:"雨だったが旅を楽しみました。",n:""},
+{w:"therefore",p:"/ˈðeərfɔːr/",g:"g3",pos:"adv",j:"したがって",ex:"I studied hard. Therefore, I passed.",ej:"一生懸命勉強した。したがって合格した。",n:"soの格式表現"},
+{w:"especially",p:"/ɪˈspeʃəli/",g:"g3",pos:"adv",j:"特に",ex:"I like music, especially jazz.",ej:"音楽が好きです、特にジャズが。",n:""},
+{w:"recently",p:"/ˈriːsəntli/",g:"g3",pos:"adv",j:"最近",ex:"I have been busy recently.",ej:"最近忙しいです。",n:"現在完了とよく使う"},
+{w:"such",p:"/sʌtʃ/",g:"g3",pos:"adj",j:"そのような",ex:"I have never seen such a thing.",ej:"そんなものを見たことがありません。",n:"such as〜「〜のような」"},
+
+{w:"analyze",p:"/ˈænəlaɪz/",g:"biz",pos:"verb",j:"分析する",ex:"Please analyze the root cause of this defect.",ej:"この不良の根本原因を分析してください。",n:"名詞形: analysis"},
+{w:"apply",p:"/əˈplaɪ/",g:"biz",pos:"verb",j:"適用する / 応募する",ex:"This procedure applies to all manufacturing processes.",ej:"この手順書はすべての製造プロセスに適用されます。",n:"apply to ~ = ~に適用される"},
+{w:"approve",p:"/əˈpruːv/",g:"biz",pos:"verb",j:"承認する",ex:"The manager needs to approve the revised document.",ej:"マネージャーが改訂文書を承認する必要があります。",n:"名詞形: approval"},
+{w:"confirm",p:"/kənˈfɜːrm/",g:"biz",pos:"verb",j:"確認する",ex:"Please confirm receipt of this email.",ej:"このメールの受信を確認してください。",n:"名詞形: confirmation"},
+{w:"define",p:"/dɪˈfaɪn/",g:"biz",pos:"verb",j:"定義する",ex:"We must clearly define the scope of the audit.",ej:"監査の適用範囲を明確に定義する必要があります。",n:"名詞形: definition"},
+{w:"deliver",p:"/dɪˈlɪvər/",g:"biz",pos:"verb",j:"提供する / 納品する",ex:"We will deliver the report by Friday.",ej:"金曜日までにレポートを提出します。",n:"名詞形: delivery"},
+{w:"document",p:"/ˈdɒkjʊmənt/",g:"biz",pos:"verb",j:"文書化する / 文書",ex:"All changes must be documented in the system.",ej:"すべての変更はシステムに文書化する必要があります。",n:"動詞の発音: /ˈdɒkjʊment/"},
+{w:"ensure",p:"/ɪnˈʃʊər/",g:"biz",pos:"verb",j:"確実にする",ex:"Please ensure the data is accurate before submitting.",ej:"提出前にデータが正確であることを確認してください。",n:"ensure = make sure"},
+{w:"evaluate",p:"/ɪˈvæljueɪt/",g:"biz",pos:"verb",j:"評価する",ex:"The team evaluated three different methods.",ej:"チームは3つの異なる方法を評価しました。",n:"名詞形: evaluation"},
+{w:"identify",p:"/aɪˈdentɪfaɪ/",g:"biz",pos:"verb",j:"特定する",ex:"We identified several risks in the process.",ej:"プロセス内でいくつかのリスクを特定しました。",n:"名詞形: identification"},
+{w:"implement",p:"/ˈɪmplɪment/",g:"biz",pos:"verb",j:"実施する / 導入する",ex:"The corrective action was implemented immediately.",ej:"是正処置は直ちに実施されました。",n:"名詞形: implementation"},
+{w:"maintain",p:"/meɪnˈteɪn/",g:"biz",pos:"verb",j:"維持する / 保持する",ex:"The temperature must be maintained at 25°C.",ej:"温度は25°Cに維持する必要があります。",n:"名詞形: maintenance"},
+{w:"measure",p:"/ˈmeʒər/",g:"biz",pos:"verb",j:"測定する / 測定値",ex:"We measure process performance using KPIs.",ej:"KPIを使用してプロセスパフォーマンスを測定します。",n:"名詞形: measurement"},
+{w:"monitor",p:"/ˈmɒnɪtər/",g:"biz",pos:"verb",j:"監視する",ex:"We continuously monitor the production line.",ej:"生産ラインを継続的に監視します。",n:""},
+{w:"prevent",p:"/prɪˈvent/",g:"biz",pos:"verb",j:"防止する",ex:"The goal is to prevent defects from occurring.",ej:"目標は不良の発生を防止することです。",n:"名詞形: prevention"},
+{w:"provide",p:"/prəˈvaɪd/",g:"biz",pos:"verb",j:"提供する",ex:"Please provide the requested documents.",ej:"要求された文書を提供してください。",n:""},
+{w:"record",p:"/rɪˈkɔːrd/",g:"biz",pos:"verb",j:"記録する / 記録",ex:"All inspections must be recorded.",ej:"すべての検査は記録されなければなりません。",n:"名詞は /ˈrekərd/"},
+{w:"report",p:"/rɪˈpɔːrt/",g:"biz",pos:"verb",j:"報告する / 報告書",ex:"Please report any abnormalities immediately.",ej:"異常があれば直ちに報告してください。",n:""},
+{w:"require",p:"/rɪˈkwaɪər/",g:"biz",pos:"verb",j:"要求する / 必要とする",ex:"ISO 9001 requires documented information.",ej:"ISO 9001は文書化された情報を要求しています。",n:"名詞形: requirement"},
+{w:"resolve",p:"/rɪˈzɒlv/",g:"biz",pos:"verb",j:"解決する",ex:"The issue was resolved within 24 hours.",ej:"問題は24時間以内に解決されました。",n:"名詞形: resolution"},
+{w:"review",p:"/rɪˈvjuː/",g:"biz",pos:"verb",j:"見直す / レビュー",ex:"Let's review the data before the meeting.",ej:"会議の前にデータを確認しましょう。",n:"management review = マネジメントレビュー"},
+{w:"update",p:"/ˈʌpdeɪt/",g:"biz",pos:"verb",j:"更新する / 更新",ex:"Please update the procedure to the latest version.",ej:"手順書を最新版に更新してください。",n:""},
+{w:"verify",p:"/ˈverɪfaɪ/",g:"biz",pos:"verb",j:"検証する",ex:"The engineer verified the calibration results.",ej:"エンジニアは校正結果を検証しました。",n:"名詞形: verification"},
+{w:"agenda",p:"/əˈdʒendə/",g:"biz",pos:"noun",j:"議題 / アジェンダ",ex:"The agenda for today's meeting has been distributed.",ej:"本日の会議のアジェンダが配布されました。",n:""},
+{w:"compliance",p:"/kəmˈplaɪəns/",g:"biz",pos:"noun",j:"コンプライアンス / 適合",ex:"Full compliance with regulations is mandatory.",ej:"規制への完全な適合が義務付けられています。",n:"comply with ~ = ~に従う"},
+{w:"deadline",p:"/ˈdedlaɪn/",g:"biz",pos:"noun",j:"締め切り / 期限",ex:"The deadline for this report is next Monday.",ej:"このレポートの締め切りは来週の月曜日です。",n:""},
+{w:"feedback",p:"/ˈfiːdbæk/",g:"biz",pos:"noun",j:"フィードバック",ex:"We appreciate your feedback on the proposal.",ej:"提案へのフィードバックをありがとうございます。",n:""},
+{w:"milestone",p:"/ˈmaɪlstoʊn/",g:"biz",pos:"noun",j:"マイルストーン / 節目",ex:"The next milestone is the audit in March.",ej:"次のマイルストーンは3月の監査です。",n:""},
+{w:"objective",p:"/əbˈdʒektɪv/",g:"biz",pos:"noun",j:"目標 / 目的",ex:"Our objective is to achieve zero defects.",ej:"私たちの目標はゼロ欠陥を達成することです。",n:"adj: 客観的な"},
+{w:"proposal",p:"/prəˈpoʊzəl/",g:"biz",pos:"noun",j:"提案書 / 提案",ex:"Please submit your proposal by end of week.",ej:"今週末までに提案書を提出してください。",n:"動詞形: propose"},
+{w:"stakeholder",p:"/ˈsteɪkhoʊldər/",g:"biz",pos:"noun",j:"ステークホルダー / 利害関係者",ex:"All stakeholders were informed of the decision.",ej:"すべてのステークホルダーに決定が通知されました。",n:""},
+{w:"strategy",p:"/ˈstræteɪdʒi/",g:"biz",pos:"noun",j:"戦略",ex:"Our quality strategy aligns with the business plan.",ej:"品質戦略はビジネス計画と一致しています。",n:"adj: strategic"},
+{w:"standard",p:"/ˈstændərd/",g:"biz",pos:"noun",j:"標準 / 基準",ex:"This product meets the international standard.",ej:"この製品は国際規格を満たしています。",n:""},
+{w:"effective",p:"/ɪˈfektɪv/",g:"biz",pos:"adj",j:"効果的な / 有効な",ex:"We need an effective corrective action.",ej:"効果的な是正処置が必要です。",n:"名詞形: effectiveness"},
+{w:"concise",p:"/kənˈsaɪs/",g:"biz",pos:"adj",j:"簡潔な",ex:"Please keep your presentation concise.",ej:"プレゼンテーションを簡潔にしてください。",n:""},
+{w:"prompt",p:"/prɒmpt/",g:"biz",pos:"adj",j:"迅速な / すみやかな",ex:"We appreciate your prompt response.",ej:"迅速なご回答に感謝します。",n:"副詞: promptly = 直ちに"},
+{w:"negotiate",p:"/nɪˈɡoʊʃieɪt/",g:"biz",pos:"verb",j:"交渉する",ex:"We need to negotiate the delivery terms.",ej:"納期条件を交渉する必要があります。",n:"名詞形: negotiation"},
+{w:"prioritize",p:"/praɪˈɒrɪtaɪz/",g:"biz",pos:"verb",j:"優先順位をつける",ex:"We need to prioritize the critical issues first.",ej:"最初に重要な問題を優先する必要があります。",n:"名詞形: priority"},
+{w:"streamline",p:"/ˈstriːmlaɪn/",g:"biz",pos:"verb",j:"合理化する / 効率化する",ex:"We streamlined the approval process significantly.",ej:"承認プロセスを大幅に合理化しました。",n:""},
+{w:"escalate",p:"/ˈeskəleɪt/",g:"biz",pos:"verb",j:"エスカレートする / 上申する",ex:"This issue needs to be escalated to management.",ej:"この問題はマネジメントにエスカレートする必要があります。",n:""},
+,
+{w:"audit",p:"/ˈɔːdɪt/",g:"iso",pos:"noun",j:"監査",ex:"The internal audit will be conducted next week.",ej:"来週、内部監査が実施されます。",n:"auditor = 監査員 / auditee = 被監査者"},
+{w:"calibration",p:"/ˌkælɪˈbreɪʃən/",g:"iso",pos:"noun",j:"校正",ex:"All measuring equipment requires annual calibration.",ej:"すべての測定機器は年次校正が必要です。",n:"動詞形: calibrate"},
+{w:"conformance",p:"/kənˈfɔːrməns/",g:"iso",pos:"noun",j:"適合",ex:"The product demonstrates full conformance to the spec.",ej:"製品は仕様への完全な適合を示しています。",n:"= conformity; 動詞: conform to"},
+{w:"containment",p:"/kənˈteɪnmənt/",g:"iso",pos:"noun",j:"封じ込め / 流出防止処置",ex:"The containment action was implemented within 1 hour.",ej:"封じ込め処置は1時間以内に実施されました。",n:"8D Step 3: containment action"},
+{w:"corrective action",p:"/kəˈrektɪv ˈækʃən/",g:"iso",pos:"noun",j:"是正処置",ex:"A corrective action plan must be submitted within 30 days.",ej:"30日以内に是正処置計画を提出しなければなりません。",n:"略語: CA / CAR"},
+{w:"defect",p:"/ˈdiːfekt/",g:"iso",pos:"noun",j:"不良 / 欠陥",ex:"The defect rate has been reduced to below 100 PPM.",ej:"不良率は100PPM以下に低減されました。",n:"defective = 不良な (adj)"},
+{w:"deviation",p:"/ˌdiːvɪˈeɪʃən/",g:"iso",pos:"noun",j:"逸脱 / ずれ",ex:"Any deviation from the control plan must be documented.",ej:"コントロールプランからの逸脱はすべて文書化されなければなりません。",n:"動詞形: deviate from"},
+{w:"nonconformance",p:"/ˌnɒnkənˈfɔːrməns/",g:"iso",pos:"noun",j:"不適合",ex:"This nonconformance requires immediate corrective action.",ej:"この不適合は即座の是正処置を必要とします。",n:"略語: NC / NCR"},
+{w:"objective evidence",p:"/əbˈdʒektɪv ˈevɪdəns/",g:"iso",pos:"noun",j:"客観的証拠",ex:"Please provide objective evidence of this claim.",ej:"この主張の客観的証拠を提供してください。",n:"ISO定義: data supporting existence or truth"},
+{w:"procedure",p:"/prəˈsiːdʒər/",g:"iso",pos:"noun",j:"手順書 / 手順",ex:"Follow the procedure as documented.",ej:"文書化された手順に従ってください。",n:"SOP = Standard Operating Procedure"},
+{w:"risk assessment",p:"/rɪsk əˈsesmənt/",g:"iso",pos:"noun",j:"リスクアセスメント",ex:"A risk assessment must be performed before process changes.",ej:"プロセス変更前にリスクアセスメントを実施しなければなりません。",n:"ISO 9001 Clause 6.1"},
+{w:"root cause",p:"/ruːt kɔːz/",g:"iso",pos:"noun",j:"根本原因",ex:"What is the root cause of this recurring problem?",ej:"この繰り返し発生している問題の根本原因は何ですか？",n:"RCA = Root Cause Analysis"},
+{w:"scope",p:"/skoʊp/",g:"iso",pos:"noun",j:"適用範囲",ex:"The audit scope includes all production processes.",ej:"監査の適用範囲にはすべての生産プロセスが含まれます。",n:"ISO 9001 Clause 4.3"},
+{w:"traceability",p:"/ˌtreɪsəˈbɪlɪti/",g:"iso",pos:"noun",j:"トレーサビリティ",ex:"Full traceability is required under IATF 16949.",ej:"IATF 16949では完全なトレーサビリティが必要です。",n:"動詞形: trace"},
+{w:"validation",p:"/ˌvælɪˈdeɪʃən/",g:"iso",pos:"noun",j:"妥当性確認 / バリデーション",ex:"Process validation must be completed before launch.",ej:"プロセスバリデーションは立ち上げ前に完了しなければなりません。",n:"≠ verification（検証）"},
+{w:"work instruction",p:"/wɜːrk ɪnˈstrʌkʃən/",g:"iso",pos:"noun",j:"作業指示書",ex:"The work instruction was updated after the process change.",ej:"プロセス変更後に作業指示書が更新されました。",n:"略語: WI"},
+{w:"finding",p:"/ˈfaɪndɪŋ/",g:"iso",pos:"noun",j:"指摘事項 / 監査所見",ex:"There were three findings from the audit.",ej:"監査から3件の指摘事項がありました。",n:"OFI / Minor NC / Major NC の3種類"},
+{w:"OFI",p:"/ˌoʊˌefˈaɪ/",g:"iso",pos:"noun",j:"改善の機会（Opportunity for Improvement）",ex:"The auditor raised two OFIs during the audit.",ej:"監査員は監査中に2件のOFIを指摘しました。",n:"NC より軽微な指摘"},
+{w:"PDCA",p:"/ˌpiːˌdiːˌsiːˈeɪ/",g:"iso",pos:"noun",j:"PDCAサイクル（計画・実行・確認・改善）",ex:"The PDCA cycle is the foundation of continual improvement.",ej:"PDCAサイクルは継続的改善の基盤です。",n:"Plan → Do → Check → Act"},
+{w:"surveillance",p:"/sərˈveɪləns/",g:"iso",pos:"noun",j:"サーベイランス / 定期審査",ex:"The surveillance audit is scheduled for Q2.",ej:"サーベイランス監査はQ2に予定されています。",n:"recertification audit = 再認証審査"},
+,
+{w:"agile",p:"/ˈædʒaɪl/",g:"it",pos:"adj",j:"アジャイル / 機動的な",ex:"Our team follows an agile development methodology.",ej:"私たちのチームはアジャイル開発手法に従っています。",n:"Scrum, Kanban がアジャイルの代表手法"},
+{w:"algorithm",p:"/ˈælɡərɪðəm/",g:"it",pos:"noun",j:"アルゴリズム",ex:"The sorting algorithm was optimized for large datasets.",ej:"ソートアルゴリズムは大規模データセット向けに最適化されました。",n:""},
+{w:"API",p:"/ˌeɪpiːˈaɪ/",g:"it",pos:"noun",j:"API（アプリケーション・プログラミング・インターフェース）",ex:"The system integrates with the ERP via REST API.",ej:"システムはREST API経由でERPと統合されています。",n:"Application Programming Interface"},
+{w:"automate",p:"/ˈɔːtəmeɪt/",g:"it",pos:"verb",j:"自動化する",ex:"We automated the inspection data collection process.",ej:"検査データ収集プロセスを自動化しました。",n:"名詞形: automation"},
+{w:"bug",p:"/bʌɡ/",g:"it",pos:"noun",j:"バグ / 不具合",ex:"The bug was identified in the latest build.",ej:"最新ビルドでバグが確認されました。",n:"bug fix = バグ修正"},
+{w:"configure",p:"/kənˈfɪɡjər/",g:"it",pos:"verb",j:"設定する / 構成する",ex:"Please configure the server settings as specified.",ej:"指定通りにサーバー設定を構成してください。",n:"名詞形: configuration"},
+{w:"dashboard",p:"/ˈdæʃbɔːrd/",g:"it",pos:"noun",j:"ダッシュボード",ex:"The quality dashboard shows real-time KPI data.",ej:"品質ダッシュボードはリアルタイムのKPIデータを表示します。",n:""},
+{w:"database",p:"/ˈdeɪtəbeɪs/",g:"it",pos:"noun",j:"データベース",ex:"All quality records are stored in the central database.",ej:"すべての品質記録は中央データベースに保存されます。",n:"略語: DB"},
+{w:"debug",p:"/diːˈbʌɡ/",g:"it",pos:"verb",j:"デバッグする",ex:"The developer is debugging the integration module.",ej:"開発者は統合モジュールをデバッグしています。",n:""},
+{w:"deploy",p:"/dɪˈplɔɪ/",g:"it",pos:"verb",j:"デプロイする / 展開する",ex:"The new version was deployed to production last night.",ej:"昨夜、新バージョンが本番環境にデプロイされました。",n:"名詞形: deployment"},
+{w:"integrate",p:"/ˈɪntɪɡreɪt/",g:"it",pos:"verb",j:"統合する / 連携させる",ex:"The QMS system is integrated with the ERP.",ej:"QMSシステムはERPと統合されています。",n:"名詞形: integration"},
+{w:"interface",p:"/ˈɪntərfeɪs/",g:"it",pos:"noun",j:"インターフェース / 接続点",ex:"The user interface was redesigned for better usability.",ej:"ユーザビリティ向上のためにUIが再設計されました。",n:"UI = User Interface"},
+{w:"migrate",p:"/ˈmaɪɡreɪt/",g:"it",pos:"verb",j:"移行する / マイグレーションする",ex:"We are migrating the database to the cloud.",ej:"データベースをクラウドに移行中です。",n:"名詞形: migration"},
+{w:"module",p:"/ˈmɒdjuːl/",g:"it",pos:"noun",j:"モジュール / 単位機能",ex:"The inspection module was added to the system.",ej:"検査モジュールがシステムに追加されました。",n:""},
+{w:"prototype",p:"/ˈproʊtətaɪp/",g:"it",pos:"noun",j:"プロトタイプ / 試作品",ex:"A prototype was built for customer evaluation.",ej:"顧客評価のためにプロトタイプが製作されました。",n:""},
+{w:"repository",p:"/rɪˈpɒzɪtri/",g:"it",pos:"noun",j:"リポジトリ / 保管場所",ex:"The code is managed in the GitHub repository.",ej:"コードはGitHubリポジトリで管理されています。",n:"略語: repo"},
+{w:"scalable",p:"/ˈskeɪləbl/",g:"it",pos:"adj",j:"スケーラブルな / 拡張可能な",ex:"The system must be scalable to handle future growth.",ej:"システムは将来の成長に対応できるようスケーラブルでなければなりません。",n:"名詞形: scalability"},
+{w:"sprint",p:"/sprɪnt/",g:"it",pos:"noun",j:"スプリント（短期開発サイクル）",ex:"The current sprint ends on Friday.",ej:"今のスプリントは金曜日に終わります。",n:"スクラムの開発期間単位（通常2週間）"},
+{w:"workflow",p:"/ˈwɜːrkfloʊ/",g:"it",pos:"noun",j:"ワークフロー / 作業の流れ",ex:"The approval workflow was automated to save time.",ej:"承認ワークフローが時間節約のために自動化されました。",n:""},
+{w:"DX",p:"/ˌdiːˈeks/",g:"it",pos:"noun",j:"デジタルトランスフォーメーション（DX）",ex:"The company is driving DX across all departments.",ej:"会社は全部門でDXを推進しています。",n:"Digital Transformation"},
+{w:"log",p:"/lɒɡ/",g:"it",pos:"noun",j:"ログ / 記録する",ex:"Check the error log to identify the issue.",ej:"エラーログを確認して問題を特定してください。",n:"logging = ログ記録"},
+{w:"rollback",p:"/ˈroʊlbæk/",g:"it",pos:"noun",j:"ロールバック / 元に戻す",ex:"We need to rollback the deployment due to the bug.",ej:"バグのためにデプロイをロールバックする必要があります。",n:""},
+{w:"sync",p:"/sɪŋk/",g:"it",pos:"verb",j:"同期する / 同期",ex:"Let's sync the data between both systems.",ej:"両システム間のデータを同期しましょう。",n:"synchronize の略"}
+];
+
+const G_INFO = {
+  g1:  {label:'中1',      cls:'g1b',  color:'var(--g1)',  bc:'var(--g1)'},
+  g2:  {label:'中2',      cls:'g2b',  color:'var(--g2)',  bc:'var(--g2)'},
+  g3:  {label:'中3',      cls:'g3b',  color:'var(--g3)',  bc:'var(--g3)'},
+  biz: {label:'Business', cls:'bizb', color:'var(--biz)', bc:'var(--biz)'},
+  iso: {label:'ISO',      cls:'isob', color:'var(--iso)', bc:'var(--iso)'},
+  it:  {label:'IT/Eng',   cls:'itb',  color:'var(--it)',  bc:'var(--it)'},
+};
+const POS_JP = {verb:'動詞',noun:'名詞',adj:'形容詞',adv:'副詞',prep:'前置詞',conj:'接続詞',modal:'助動詞',pron:'代名詞'};
+let curG='all', curPos='all';
+
+function render(){
+  const q=(document.getElementById('si').value||'').toLowerCase();
+  const list=W.filter(w=>{
+    const gok=curG==='all'||w.g===curG;
+    const pok=curPos==='all'||w.pos===curPos;
+    const qok=!q||w.w.toLowerCase().includes(q)||w.j.includes(q);
+    return gok&&pok&&qok;
+  });
+  document.getElementById('cnt').textContent=list.length+' 語';
+  document.getElementById('wg').innerHTML=list.map(w=>{
+    const gi=G_INFO[w.g];
+    return `<div class="wc" style="--wc-c:${gi.color}" onclick="this.classList.toggle('open')">
+      <div class="wc-top">
+        <span class="wc-word">${w.w}</span>
+        <div class="wc-badges"><span class="gb ${gi.cls}">${gi.label}</span><span class="pos-b">${POS_JP[w.pos]||w.pos}</span></div>
+      </div>
+      <div class="wc-ipa">${w.p}</div>
+      <div class="wc-ja">${w.j}</div>
+      <div class="wc-det">
+        <div class="wc-ex">${w.ex}</div>
+        <div class="wc-exja">${w.ej}</div>
+        ${w.n?`<div class="wc-note">\u{1F4A1} ${w.n}</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setG(btn){
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  curG=btn.dataset.g;
+  render();
+}
+function setPos(btn){
+  document.querySelectorAll('.pfb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  curPos=btn.dataset.p;
+  render();
+}
+
+let fcDeck=[],fcIdx=0,fcFlip=false,fcOkN=0,fcNgN=0;
+function getActiveDeck(){
+  const q=(document.getElementById('si').value||'').toLowerCase();
+  return W.filter(w=>{const gok=curG==='all'||w.g===curG;const pok=curPos==='all'||w.pos===curPos;const qok=!q||w.w.toLowerCase().includes(q)||w.j.includes(q);return gok&&pok&&qok;});
+}
+function openFC(){
+  fcDeck=[...getActiveDeck()];
+  if(!fcDeck.length)return;
+  fcIdx=0;fcOkN=0;fcNgN=0;fcFlip=false;
+  const lbl=curG==='all'?'全レベル':G_INFO[curG]?.label||curG;
+  document.getElementById('fcInfo').textContent=`// ${lbl} — ${fcDeck.length}語`;
+  document.getElementById('fcOv').classList.add('show');
+  document.getElementById('fcBtn').classList.add('on');
+  showFC();
+}
+function closeFC(){document.getElementById('fcOv').classList.remove('show');document.getElementById('fcBtn').classList.remove('on');}
+function showFC(){
+  const w=fcDeck[fcIdx];const gi=G_INFO[w.g];
+  document.getElementById('fcWd').textContent=w.w;
+  document.getElementById('fcIpa2').textContent=w.p;
+  document.getElementById('fcJa2').textContent=w.j;
+  document.getElementById('fcEx2').textContent=w.ex;
+  document.getElementById('fcExja2').textContent=w.ej;
+  const gEl=document.getElementById('fcGrd');
+  gEl.textContent=gi.label;
+  gEl.style.cssText=`background:rgba(100,100,100,.2);color:${gi.color};border:1px solid ${gi.color}`;
+  document.getElementById('fcPos2').textContent=POS_JP[w.pos]||w.pos;
+  document.getElementById('fcNum').textContent=`${fcIdx+1} / ${fcDeck.length}`;
+  document.getElementById('fcCt').textContent=`${fcIdx+1} / ${fcDeck.length}`;
+  document.getElementById('fcPf').style.width=((fcIdx+1)/fcDeck.length*100)+'%';
+  document.getElementById('fcOk').textContent=`\u2713 ${fcOkN}`;
+  document.getElementById('fcNg').textContent=`\u2717 ${fcNgN}`;
+  document.getElementById('fcPrev').disabled=fcIdx===0;
+  document.getElementById('fcNext').disabled=fcIdx===fcDeck.length-1;
+  fcFlip=false;
+  document.getElementById('fcCard').classList.remove('rev');
+  document.getElementById('fcBk').classList.remove('show');
+}
+function flipFC(){fcFlip=!fcFlip;document.getElementById('fcCard').classList.toggle('rev',fcFlip);document.getElementById('fcBk').classList.toggle('show',fcFlip);}
+function markOK(){fcOkN++;fcMv(1);}
+function markNG(){fcNgN++;fcMv(1);}
+function fcMv(d){fcIdx=Math.max(0,Math.min(fcDeck.length-1,fcIdx+d));showFC();}
+function shuffleFC(){for(let i=fcDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcDeck[i],fcDeck[j]]=[fcDeck[j],fcDeck[i]];}fcIdx=0;fcOkN=0;fcNgN=0;showFC();}
+render();
+
+</script>
+</body>
+</html>

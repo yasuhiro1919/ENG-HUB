@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Core 400 × 50 — ENG HUB</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Noto+Sans+JP:wght@300;400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080c14;--bg2:#0d1320;--bg3:#131a2a;
+  --border:#1f2d45;--border2:rgba(255,255,255,0.15);
+  --pink:#e91e8c;--pink-dim:rgba(233,30,140,0.12);
+  --blue:#4fc3f7;--blue-dim:rgba(79,195,247,0.12);
+  --gold:#f4c842;--gold-dim:rgba(244,200,66,0.12);
+  --green:#29d89e;--green-dim:rgba(41,216,158,0.12);
+  --purple:#a78bfa;--purple-dim:rgba(167,139,250,0.12);
+  --red:#ff6b6b;--amber:#f59e0b;
+  --text:#d8e2f0;--text-dim:#6b7f99;--text-bright:#f0f4ff;--faint:#3a4158;
+  --mono:'JetBrains Mono',monospace;--sans:'Noto Sans JP',sans-serif;--display:'Syne',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;min-height:100vh;font-weight:300}
+button{font-family:var(--sans);cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(8,12,20,0.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:0 1.5rem;display:flex;align-items:center;gap:10px;height:52px}
+.nav-logo{font-family:var(--mono);font-size:11px;color:var(--pink);font-weight:600;letter-spacing:0.1em}
+.nav-back{padding:3px 10px;border:1px solid var(--border2);border-radius:4px;font-size:11px;color:var(--text-dim);transition:all .2s}
+.nav-back:hover{color:var(--blue);border-color:var(--blue)}
+.nav-title{font-family:var(--display);font-size:14px;font-weight:700;color:var(--text-bright);flex:1}
+
+/* TABS */
+.tabbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 1.5rem;display:flex;gap:0;overflow-x:auto}
+.tab{padding:11px 20px;font-size:12px;font-weight:500;color:var(--text-dim);border:none;border-bottom:2px solid transparent;background:none;white-space:nowrap;cursor:pointer;transition:all .15s}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--tab-c,var(--blue));border-bottom-color:var(--tab-c,var(--blue))}
+
+/* SECTION */
+.content{padding:20px 1.5rem;max-width:1100px}
+.sec{display:none}.sec.on{display:block}
+
+/* FACT CHECK SECTION */
+.fact-hero{background:linear-gradient(135deg,var(--bg2),var(--bg3));border:1px solid var(--border);border-radius:10px;padding:2rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.fact-hero::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(ellipse,rgba(79,195,247,0.08),transparent 70%);pointer-events:none}
+.fact-verdict{display:inline-block;font-family:var(--mono);font-size:10px;padding:3px 10px;border-radius:2px;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1rem}
+.verdict-true{background:rgba(41,216,158,0.15);color:var(--green);border:1px solid rgba(41,216,158,0.3)}
+.fact-heading{font-family:var(--display);font-size:1.6rem;font-weight:800;color:var(--text-bright);margin-bottom:1rem;line-height:1.2}
+.fact-heading .hl{color:var(--blue)}
+.fact-body{font-size:13px;color:var(--text-dim);line-height:1.9}
+.fact-body strong{color:var(--text)}
+
+.research-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:1.5rem 0}
+.research-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px}
+.rc-num{font-family:var(--mono);font-size:1.8rem;font-weight:600;line-height:1;margin-bottom:4px}
+.rc-label{font-size:11px;color:var(--text-dim);line-height:1.6}
+.rc-src{font-family:var(--mono);font-size:9px;color:var(--faint);margin-top:6px}
+
+.caveat-list{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:14px 16px;margin-bottom:1.5rem}
+.caveat-list ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.caveat-list li{font-size:12px;color:var(--text-dim);display:flex;gap:8px;align-items:flex-start;line-height:1.7}
+.caveat-list li::before{content:'⚠';color:var(--gold);flex-shrink:0;font-size:11px;margin-top:2px}
+.caveat-list strong{color:var(--text)}
+
+/* COVERAGE BAR */
+.coverage-section{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1.2rem;margin-bottom:1.5rem}
+.cov-title{font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem}
+.cov-row{margin-bottom:10px}
+.cov-row-head{display:flex;justify-content:space-between;font-size:11px;color:var(--text-dim);margin-bottom:4px}
+.cov-row-head strong{color:var(--text)}
+.cov-bar-track{height:8px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.cov-bar-fill{height:100%;border-radius:4px;transition:width 1s ease}
+
+/* WORD SECTION */
+.toolbar{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.si{padding:6px 12px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-size:13px;width:180px;outline:none;font-family:var(--mono);transition:border .15s}
+.si:focus{border-color:var(--blue)}
+.si::placeholder{color:var(--faint)}
+.fb{padding:4px 11px;border:1px solid var(--border2);border-radius:20px;background:none;color:var(--text-dim);font-size:11px;font-family:var(--mono);transition:all .15s;white-space:nowrap}
+.fb:hover{color:var(--text)}
+.fb.on{color:var(--on-c,var(--blue));border-color:var(--on-c,var(--blue));background:rgba(79,195,247,.12)}
+.cnt{font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-left:auto}
+
+/* WORD CLOUD-STYLE GRID */
+.word-cloud{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.5rem}
+.wchip{padding:5px 10px;border:1px solid var(--border);border-radius:4px;background:var(--bg2);cursor:pointer;transition:all .15s;position:relative}
+.wchip:hover{border-color:var(--border2);background:var(--bg3)}
+.wchip.open{border-color:var(--chip-c,var(--blue));background:rgba(79,195,247,.06)}
+.chip-word{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--text-bright)}
+.chip-cat{font-size:9px;color:var(--text-dim);margin-top:1px}
+.chip-tooltip{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:10px 12px;min-width:220px;z-index:50;white-space:nowrap}
+.wchip.open .chip-tooltip{display:block}
+.tt-word{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--text-bright);margin-bottom:3px}
+.tt-pos{font-size:10px;color:var(--text-dim);margin-bottom:4px}
+.tt-ja{font-size:12px;color:var(--green);margin-bottom:5px}
+.tt-ex{font-family:var(--mono);font-size:10px;color:var(--blue);line-height:1.7}
+
+/* SIZE variants by frequency rank */
+.freq-1 .chip-word{font-size:16px;color:var(--pink)}
+.freq-2 .chip-word{font-size:14px;color:var(--gold)}
+.freq-3 .chip-word{font-size:12px;color:var(--text-bright)}
+.freq-4 .chip-word{font-size:11px;color:var(--text)}
+
+/* CATEGORY HEADERS */
+.cat-header{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;padding:8px 0 6px;color:var(--text-dim);border-bottom:1px solid var(--border);margin-bottom:10px;margin-top:16px;display:flex;align-items:center;gap:8px;width:100%}
+.cat-header:first-of-type{margin-top:0}
+.cat-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.cat-count{font-family:var(--mono);font-size:9px;padding:1px 6px;border-radius:2px;margin-left:auto}
+
+/* CONSTRUCTION SECTION */
+.constr-list{display:flex;flex-direction:column;gap:8px}
+.cc{background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.cc-head{padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:background .15s}
+.cc-head:hover{background:var(--bg3)}
+.cc.open .cc-head{border-bottom:1px solid var(--border);background:var(--bg3)}
+.cc-num{font-family:var(--mono);font-size:10px;color:var(--text-dim);min-width:28px}
+.cc-pattern{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--blue);flex:1}
+.cc-jp{font-size:12px;color:var(--text-dim)}
+.cc-cat-badge{font-size:9px;padding:2px 7px;border-radius:2px;font-family:var(--mono);flex-shrink:0}
+.cc-arrow{font-size:10px;color:var(--text-dim);transition:transform .2s}
+.cc.open .cc-arrow{transform:rotate(180deg)}
+.cc-body{display:none;padding:14px}
+.cc.open .cc-body{display:block}
+.cc-desc{font-size:12px;color:var(--text-dim);line-height:1.8;margin-bottom:10px}
+.ex-block{margin-bottom:8px;padding:10px 12px;background:var(--bg3);border-radius:6px}
+.ex-en{font-family:var(--mono);font-size:12px;color:var(--text-bright);margin-bottom:3px;line-height:1.7}
+.ex-ja{font-size:11px;color:var(--text-dim)}
+.ex-en .hi{color:var(--blue);font-weight:600}
+
+/* FLASHCARD */
+.fc-ov{display:none;position:fixed;inset:0;background:var(--bg);z-index:300;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem}
+.fc-ov.show{display:flex}
+.fc-close{position:absolute;top:14px;right:14px;padding:5px 12px;border:1px solid var(--border2);border-radius:4px;background:none;color:var(--text-dim);font-size:12px;cursor:pointer}
+.fc-close:hover{color:var(--red);border-color:var(--red)}
+.fc-info{font-family:var(--mono);font-size:10px;color:var(--text-dim);margin-bottom:10px}
+.fc-prog{width:100%;max-width:560px;height:3px;background:var(--border);border-radius:2px;overflow:hidden;margin-bottom:12px}
+.fc-pf{height:100%;background:var(--blue);border-radius:2px;transition:width .3s}
+.fc-card{width:100%;max-width:560px;min-height:200px;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:2rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:all .2s;position:relative;user-select:none}
+.fc-card:hover{border-color:var(--blue);transform:translateY(-1px)}
+.fc-card.rev{border-color:var(--green)}
+.fc-num{position:absolute;top:12px;right:12px;font-family:var(--mono);font-size:10px;color:var(--faint)}
+.fc-cat-tag{position:absolute;top:12px;left:12px;font-family:var(--mono);font-size:9px;padding:2px 6px;border-radius:2px}
+.fc-main{font-family:var(--mono);font-size:20px;font-weight:600;margin-bottom:5px;color:var(--text-bright)}
+.fc-sub{font-size:11px;color:var(--text-dim);margin-top:5px}
+.fc-hint{font-size:10px;color:var(--faint);margin-top:8px}
+.fc-bk{display:none;width:100%;padding-top:12px;border-top:1px solid var(--border);margin-top:12px;text-align:left}
+.fc-bk.show{display:block}
+.fc-ja-lg{font-size:15px;color:var(--green);text-align:center;margin-bottom:6px}
+.fc-ex-sm{font-family:var(--mono);font-size:10px;color:var(--blue);text-align:center;line-height:1.8;margin-bottom:6px}
+.fc-exja-sm{font-size:10px;color:var(--text-dim);text-align:center}
+.fc-rbts{display:flex;gap:8px;margin-top:10px;justify-content:center}
+.rb{padding:5px 14px;border-radius:5px;font-size:12px;border:1px solid;cursor:pointer}
+.rb-ok{border-color:var(--green);color:var(--green);background:var(--green-dim)}
+.rb-ng{border-color:var(--red);color:var(--red);background:rgba(255,107,107,.1)}
+.fc-nav{display:flex;align-items:center;gap:12px;margin-top:12px}
+.nb{padding:6px 16px;border:1px solid var(--border2);border-radius:6px;background:none;color:var(--text);font-size:13px;cursor:pointer;transition:all .15s}
+.nb:hover{background:var(--bg3);border-color:var(--blue)}
+.nb:disabled{opacity:.3;cursor:not-allowed}
+.fc-ct{font-family:var(--mono);font-size:11px;color:var(--text-dim);min-width:60px;text-align:center}
+.fc-sc{font-family:var(--mono);font-size:11px;color:var(--text-dim);display:flex;gap:12px;margin-top:8px}
+.fc-shuf{padding:4px 12px;border:1px solid var(--border2);border-radius:4px;background:none;color:var(--text-dim);font-size:11px;margin-top:10px;cursor:pointer;transition:all .2s}
+.fc-shuf:hover{border-color:var(--purple);color:var(--purple)}
+.fc-filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;justify-content:center}
+.fcfb{padding:4px 10px;border:1px solid var(--border2);border-radius:14px;background:none;color:var(--text-dim);font-size:11px;cursor:pointer;transition:all .15s;font-family:var(--mono)}
+.fcfb:hover{color:var(--text)}
+.fcfb.on{border-color:var(--blue);color:var(--blue);background:var(--blue-dim)}
+
+/* OPEN ALL BUTTON */
+.open-all-btn{padding:5px 14px;border:1px solid var(--border2);border-radius:4px;background:none;color:var(--text-dim);font-size:11px;font-family:var(--mono);transition:all .2s;cursor:pointer}
+.open-all-btn:hover{border-color:var(--gold);color:var(--gold)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-back" href="index.html">← HUB</a>
+  <span class="nav-logo">// ENG-HUB</span>
+  <span class="nav-title">Core 400 × 50 — 最小語彙×構文システム</span>
+</nav>
+
+<div class="tabbar">
+  <button class="tab on" style="--tab-c:var(--blue)" onclick="switchTab('fact',this)">📊 根拠</button>
+  <button class="tab" style="--tab-c:var(--green)" onclick="switchTab('words',this)">📖 Core 400語</button>
+  <button class="tab" style="--tab-c:var(--gold)" onclick="switchTab('constr',this)">🔧 50構文</button>
+  <button class="tab" style="--tab-c:var(--pink)" onclick="switchTab('flash',this)">⊞ フラッシュカード</button>
+</div>
+
+<div class="content">
+
+<!-- ========== FACT TAB ========== -->
+<div class="sec on" id="tab-fact">
+
+  <div class="fact-hero">
+    <div class="fact-verdict verdict-true">Research-Backed ✓ ただし条件付き</div>
+    <div class="fact-heading">「<span class="hl">400語 × 50構文</span>で<br>日常会話の70%をカバー」<br>は本当か？</div>
+    <div class="fact-body">
+      <strong>答え：おおむね正しい。ただし「正しい400語」に限る。</strong><br><br>
+      言語学の頻度研究によると、英語の口語会話では少数の語が圧倒的に繰り返される（ジップの法則）。
+      上位100語だけで会話の約50%を占め、上位300〜400語で65〜70%に達する。
+      そこに50の基本構文（文型・時制・疑問・助動詞）を加えると、
+      日常的な話し言葉の<strong>約70%はカバー可能</strong>という推定は妥当。
+    </div>
+  </div>
+
+  <div class="research-grid">
+    <div class="research-card">
+      <div class="rc-num" style="color:var(--pink)">50%</div>
+      <div class="rc-label">上位<strong>100語</strong>だけで口語会話の約半分を占める（ジップの法則）</div>
+      <div class="rc-src">Zipf, 1935 / BNC Spoken Corpus</div>
+    </div>
+    <div class="research-card">
+      <div class="rc-num" style="color:var(--gold)">~70%</div>
+      <div class="rc-label">上位<strong>300〜400語</strong>で口語会話の65〜70%をカバー（トークン頻度）</div>
+      <div class="rc-src">Nation, 2006 / COCA Spoken</div>
+    </div>
+    <div class="research-card">
+      <div class="rc-num" style="color:var(--blue)">85%</div>
+      <div class="rc-label">上位<strong>1,000語</strong>で口語会話の約85%をカバー</div>
+      <div class="rc-src">StoryLearning / Nation, 2006</div>
+    </div>
+    <div class="research-card">
+      <div class="rc-num" style="color:var(--green)">95%</div>
+      <div class="rc-label">日常会話の95%には<strong>2,000〜3,000語族</strong>が必要（快適な理解レベル）</div>
+      <div class="rc-src">Nation, 2006 / BNC/COCA</div>
+    </div>
+  </div>
+
+  <!-- COVERAGE BAR CHART -->
+  <div class="coverage-section">
+    <div class="cov-title">// 語彙サイズと会話カバー率（口語）</div>
+    <div class="cov-row">
+      <div class="cov-row-head"><span><strong>Top 100語</strong>（the, is, I, you, that...）</span><span style="color:var(--pink)">約50%</span></div>
+      <div class="cov-bar-track"><div class="cov-bar-fill" style="width:50%;background:var(--pink)"></div></div>
+    </div>
+    <div class="cov-row">
+      <div class="cov-row-head"><span><strong>Top 400語</strong>（本コンテンツの対象）</span><span style="color:var(--gold)">約70%</span></div>
+      <div class="cov-bar-track"><div class="cov-bar-fill" style="width:70%;background:var(--gold)"></div></div>
+    </div>
+    <div class="cov-row">
+      <div class="cov-row-head"><span><strong>Top 1,000語</strong></span><span style="color:var(--blue)">約85%</span></div>
+      <div class="cov-bar-track"><div class="cov-bar-fill" style="width:85%;background:var(--blue)"></div></div>
+    </div>
+    <div class="cov-row" style="margin-bottom:0">
+      <div class="cov-row-head"><span><strong>2,000〜3,000語族</strong>（快適な理解ライン）</span><span style="color:var(--green)">約95%</span></div>
+      <div class="cov-bar-track"><div class="cov-bar-fill" style="width:95%;background:var(--green)"></div></div>
+    </div>
+  </div>
+
+  <div class="caveat-list">
+    <div style="font-family:var(--mono);font-size:9px;color:var(--gold);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px">// 重要な条件（これを知らないと誤解する）</div>
+    <ul>
+      <li><strong>「正しい400語」が必須：</strong>高頻度語（the / is / I / have / can / good...）に限る。ランダムな400語では効果は出ない。</li>
+      <li><strong>70%はトークン頻度：</strong>「語数の70%は知っている」という意味。7語に1語はわからない状態で、会話の完全理解には程遠い。</li>
+      <li><strong>話し言葉に限定：</strong>読み書き・学術・ビジネス文書では1,000〜2,000語以上が必要。</li>
+      <li><strong>構文は必須：</strong>単語だけでは文が作れない。50の基本構文とセットで初めて「使える英語」になる。</li>
+      <li><strong>快適な理解には95%が必要：</strong>70%カバーでは毎7語に1語がわからず会話の流れが途切れる。目標は1,000〜2,000語。</li>
+    </ul>
+  </div>
+
+  <div style="background:var(--blue-dim);border:1px solid rgba(79,195,247,0.25);border-radius:8px;padding:14px 16px;font-size:12px;color:var(--blue);line-height:1.9">
+    <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px;opacity:.7">// このコンテンツの活用方法</div>
+    <strong>Core 400 × 50構文は「最小スタート地点」として使う。</strong><br>
+    まずこの400語と50構文をマスターして「英語で何とか意思疎通できる」レベルを最速で達成する。
+    その後 ENG HUB の Vocabulary（454語）・Grammar（26項目）・Phrases（77フレーズ）・Etymology（語根20）
+    と組み合わせて段階的に1,000語レベルへ拡張するのが最も効率的な学習パスである。
+  </div>
+</div>
+
+<!-- ========== WORDS TAB ========== -->
+<div class="sec" id="tab-words">
+  <div class="toolbar">
+    <input class="si" id="wsi" placeholder="単語検索..." oninput="renderWords()">
+    <button class="fb on" style="--on-c:var(--text-dim)" data-cat="all" onclick="setWCat(this)">ALL</button>
+    <button class="fb" style="--on-c:var(--pink)" data-cat="func" onclick="setWCat(this)">機能語</button>
+    <button class="fb" style="--on-c:var(--blue)" data-cat="verb" onclick="setWCat(this)">動詞</button>
+    <button class="fb" style="--on-c:var(--green)" data-cat="noun" onclick="setWCat(this)">名詞</button>
+    <button class="fb" style="--on-c:var(--gold)" data-cat="adj" onclick="setWCat(this)">形容詞</button>
+    <button class="fb" style="--on-c:var(--purple)" data-cat="adv" onclick="setWCat(this)">副詞・他</button>
+    <span class="cnt" id="wcnt"></span>
+  </div>
+  <div id="wordArea"></div>
+</div>
+
+<!-- ========== CONSTRUCTIONS TAB ========== -->
+<div class="sec" id="tab-constr">
+  <div class="toolbar">
+    <button class="fb on" style="--on-c:var(--text-dim)" data-ccat="all" onclick="setCCat(this)">ALL</button>
+    <button class="fb" style="--on-c:var(--green)" data-ccat="basic" onclick="setCCat(this)">基本文型</button>
+    <button class="fb" style="--on-c:var(--blue)" data-ccat="question" onclick="setCCat(this)">疑問文</button>
+    <button class="fb" style="--on-c:var(--gold)" data-ccat="tense" onclick="setCCat(this)">時制</button>
+    <button class="fb" style="--on-c:var(--purple)" data-ccat="modal" onclick="setCCat(this)">助動詞</button>
+    <button class="fb" style="--on-c:var(--pink)" data-ccat="complex" onclick="setCCat(this)">複合文</button>
+    <button class="open-all-btn" onclick="openAllCC()">全展開</button>
+    <span class="cnt" id="ccnt"></span>
+  </div>
+  <div class="constr-list" id="ccList"></div>
+</div>
+
+<!-- ========== FLASHCARD TAB ========== -->
+<div class="sec" id="tab-flash">
+  <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1.5rem;margin-bottom:1rem">
+    <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px">// フラッシュカード設定</div>
+    <div class="fc-filter-row">
+      <button class="fcfb on" data-mode="words" onclick="setFCMode(this)">単語 400語</button>
+      <button class="fcfb" data-mode="constr" onclick="setFCMode(this)">構文 50パターン</button>
+      <button class="fcfb" data-mode="both" onclick="setFCMode(this)">混合</button>
+    </div>
+    <div class="fc-filter-row">
+      <button class="fcfb on" data-fcat="all" onclick="setFCCat(this)">全カテゴリ</button>
+      <button class="fcfb" data-fcat="func" onclick="setFCCat(this)">機能語</button>
+      <button class="fcfb" data-fcat="verb" onclick="setFCCat(this)">動詞</button>
+      <button class="fcfb" data-fcat="noun" onclick="setFCCat(this)">名詞</button>
+      <button class="fcfb" data-fcat="adj" onclick="setFCCat(this)">形容詞</button>
+      <button class="fcfb" data-fcat="adv" onclick="setFCCat(this)">副詞・他</button>
+    </div>
+    <div style="text-align:center;margin-top:12px">
+      <button class="btn-start" onclick="startFC()" style="padding:8px 28px;background:var(--blue);color:var(--bg);border:none;border-radius:5px;font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s">▶ フラッシュカードを開始</button>
+    </div>
+  </div>
+  <div style="font-size:12px;color:var(--text-dim);line-height:1.9;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:6px">
+    💡 <strong style="color:var(--text)">推奨ルーティン：</strong>
+    まず「機能語」100語をマスター → 「動詞」80語 → 「構文 50パターン」の順に進むと会話の骨格が最速で身につく。
+    単語を覚えたら必ず例文の構文パターンも確認すること。
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<!-- FLASHCARD OVERLAY -->
+<div class="fc-ov" id="fcOv">
+  <button class="fc-close" onclick="closeFC()">✕ 閉じる</button>
+  <div class="fc-info" id="fcInfo"></div>
+  <div class="fc-prog"><div class="fc-pf" id="fcPf"></div></div>
+  <div class="fc-card" id="fcCard" onclick="flipFC()">
+    <div class="fc-num" id="fcNum"></div>
+    <div class="fc-cat-tag" id="fcCatTag"></div>
+    <div class="fc-main" id="fcMain">—</div>
+    <div class="fc-sub" id="fcSubt"></div>
+    <div class="fc-hint">タップして答えを確認</div>
+    <div class="fc-bk" id="fcBk">
+      <div class="fc-ja-lg" id="fcJa"></div>
+      <div class="fc-ex-sm" id="fcEx"></div>
+      <div class="fc-exja-sm" id="fcExJa"></div>
+      <div class="fc-rbts">
+        <button class="rb rb-ok" onclick="event.stopPropagation();markOK()">✓ 正解</button>
+        <button class="rb rb-ng" onclick="event.stopPropagation();markNG()">✗ 再学習</button>
+      </div>
+    </div>
+  </div>
+  <div class="fc-nav">
+    <button class="nb" id="fcPrev" onclick="fcMv(-1)">◀</button>
+    <span class="fc-ct" id="fcCt">— / —</span>
+    <button class="nb" id="fcNext" onclick="fcMv(1)">▶</button>
+  </div>
+  <div class="fc-sc"><span id="fcOk" style="color:var(--green)">✓ 0</span><span id="fcNg" style="color:var(--red)">✗ 0</span></div>
+  <button class="fc-shuf" onclick="shuffleFC()">⇄ シャッフル</button>
+</div>
+
+<script>
+// =============================================
+// DATA: CORE 400 WORDS
+// =============================================
+const WORDS = [
+// ─── 機能語（articles/pronouns/prepositions/conjunctions/auxiliaries）───
+{w:'the',cat:'func',freq:1,pos:'article',ja:'その・この（定冠詞）',ex:'The meeting starts now.',exja:'会議が始まります。'},
+{w:'a / an',cat:'func',freq:1,pos:'article',ja:'ひとつの（不定冠詞）',ex:'I have a question.',exja:'質問があります。'},
+{w:'I',cat:'func',freq:1,pos:'pronoun',ja:'私は',ex:'I understand.',exja:'わかりました。'},
+{w:'you',cat:'func',freq:1,pos:'pronoun',ja:'あなたは',ex:'Are you ready?',exja:'準備はいいですか？'},
+{w:'he',cat:'func',freq:1,pos:'pronoun',ja:'彼は',ex:'He will join us.',exja:'彼が加わります。'},
+{w:'she',cat:'func',freq:1,pos:'pronoun',ja:'彼女は',ex:'She knows the answer.',exja:'彼女は答えを知っています。'},
+{w:'it',cat:'func',freq:1,pos:'pronoun',ja:'それは',ex:'It is important.',exja:'それは重要です。'},
+{w:'we',cat:'func',freq:1,pos:'pronoun',ja:'私たちは',ex:'We need to act now.',exja:'今行動する必要があります。'},
+{w:'they',cat:'func',freq:1,pos:'pronoun',ja:'彼らは',ex:'They are waiting.',exja:'彼らは待っています。'},
+{w:'this',cat:'func',freq:2,pos:'pronoun/adj',ja:'これ・この',ex:'This is correct.',exja:'これは正しいです。'},
+{w:'that',cat:'func',freq:1,pos:'pronoun/conj',ja:'あれ・あの・〜ということ',ex:'I think that it works.',exja:'それは機能すると思います。'},
+{w:'these',cat:'func',freq:2,pos:'pronoun/adj',ja:'これらの',ex:'These documents are ready.',exja:'これらの文書は準備できています。'},
+{w:'those',cat:'func',freq:2,pos:'pronoun/adj',ja:'あれらの',ex:'Those are the key points.',exja:'あれらが重要なポイントです。'},
+{w:'my',cat:'func',freq:2,pos:'pronoun',ja:'私の',ex:'Here is my proposal.',exja:'これが私の提案です。'},
+{w:'your',cat:'func',freq:2,pos:'pronoun',ja:'あなたの',ex:'What is your opinion?',exja:'ご意見はいかがですか？'},
+{w:'his',cat:'func',freq:2,pos:'pronoun',ja:'彼の',ex:'His report is ready.',exja:'彼の報告は準備できています。'},
+{w:'her',cat:'func',freq:2,pos:'pronoun',ja:'彼女の・彼女を',ex:'I talked to her.',exja:'彼女に話しました。'},
+{w:'our',cat:'func',freq:2,pos:'pronoun',ja:'私たちの',ex:'Our goal is clear.',exja:'私たちの目標は明確です。'},
+{w:'their',cat:'func',freq:2,pos:'pronoun',ja:'彼らの',ex:'Their system failed.',exja:'彼らのシステムが失敗しました。'},
+{w:'in',cat:'func',freq:1,pos:'prep',ja:'〜の中に・〜に',ex:'Meet me in the office.',exja:'オフィスで会いましょう。'},
+{w:'on',cat:'func',freq:1,pos:'prep',ja:'〜の上に・〜に',ex:'The file is on the desk.',exja:'ファイルは机の上にあります。'},
+{w:'at',cat:'func',freq:1,pos:'prep',ja:'〜に（時刻・場所の点）',ex:'The meeting is at 3 PM.',exja:'会議は午後3時です。'},
+{w:'to',cat:'func',freq:1,pos:'prep',ja:'〜へ・〜に',ex:'Send it to me.',exja:'私に送ってください。'},
+{w:'for',cat:'func',freq:1,pos:'prep',ja:'〜のために・〜の間',ex:'This is for you.',exja:'これはあなたのためです。'},
+{w:'with',cat:'func',freq:1,pos:'prep',ja:'〜と一緒に',ex:'Work with the team.',exja:'チームと協力してください。'},
+{w:'from',cat:'func',freq:1,pos:'prep',ja:'〜から',ex:'I\'m calling from Tokyo.',exja:'東京から電話しています。'},
+{w:'by',cat:'func',freq:1,pos:'prep',ja:'〜によって・〜までに',ex:'Finish it by Friday.',exja:'金曜日までに終わらせてください。'},
+{w:'about',cat:'func',freq:2,pos:'prep',ja:'〜について',ex:'Tell me about the issue.',exja:'問題について教えてください。'},
+{w:'up',cat:'func',freq:2,pos:'prep/adv',ja:'上へ・〜して',ex:'Set it up now.',exja:'今すぐセットアップしてください。'},
+{w:'out',cat:'func',freq:2,pos:'prep/adv',ja:'外へ・外に',ex:'Figure it out.',exja:'解決してください。'},
+{w:'of',cat:'func',freq:1,pos:'prep',ja:'〜の',ex:'Part of the plan.',exja:'計画の一部。'},
+{w:'into',cat:'func',freq:2,pos:'prep',ja:'〜の中へ',ex:'Look into the problem.',exja:'問題を調査してください。'},
+{w:'over',cat:'func',freq:2,pos:'prep/adv',ja:'〜の上に・越えて・終わって',ex:'The meeting is over.',exja:'会議は終わりました。'},
+{w:'after',cat:'func',freq:2,pos:'prep/conj',ja:'〜の後に',ex:'Call me after lunch.',exja:'昼食後に電話してください。'},
+{w:'before',cat:'func',freq:2,pos:'prep/conj',ja:'〜の前に',ex:'Check before you submit.',exja:'提出前に確認してください。'},
+{w:'under',cat:'func',freq:2,pos:'prep',ja:'〜の下に・〜未満',ex:'Under review.',exja:'審査中。'},
+{w:'between',cat:'func',freq:2,pos:'prep',ja:'〜の間に',ex:'Choose between two options.',exja:'2つの選択肢から選んでください。'},
+{w:'through',cat:'func',freq:2,pos:'prep',ja:'〜を通して',ex:'Work through the problem.',exja:'問題を解決してください。'},
+{w:'as',cat:'func',freq:1,pos:'prep/conj',ja:'〜として・〜のように',ex:'As a result, we won.',exja:'その結果、成功しました。'},
+{w:'and',cat:'func',freq:1,pos:'conj',ja:'〜と・そして',ex:'Fast and accurate.',exja:'速くて正確。'},
+{w:'but',cat:'func',freq:1,pos:'conj',ja:'しかし',ex:'Good, but not perfect.',exja:'良いですが、完璧ではありません。'},
+{w:'or',cat:'func',freq:1,pos:'conj',ja:'または',ex:'Yes or no?',exja:'はいかいいえ？'},
+{w:'so',cat:'func',freq:1,pos:'conj/adv',ja:'だから・そのように',ex:'So, what\'s next?',exja:'では、次は何ですか？'},
+{w:'because',cat:'func',freq:2,pos:'conj',ja:'なぜなら',ex:'I\'m late because of traffic.',exja:'渋滞で遅れました。'},
+{w:'if',cat:'func',freq:2,pos:'conj',ja:'もし〜なら',ex:'If you need help, ask.',exja:'助けが必要なら聞いてください。'},
+{w:'when',cat:'func',freq:2,pos:'conj/adv',ja:'〜のとき',ex:'Call me when you arrive.',exja:'着いたら電話してください。'},
+{w:'while',cat:'func',freq:2,pos:'conj',ja:'〜の間に',ex:'Review it while I wait.',exja:'待っている間に確認してください。'},
+{w:'although',cat:'func',freq:3,pos:'conj',ja:'〜にもかかわらず',ex:'Although it\'s hard, keep going.',exja:'難しくても続けてください。'},
+{w:'since',cat:'func',freq:2,pos:'conj/prep',ja:'〜なので・〜以来',ex:'We\'ve worked here since 2020.',exja:'2020年からここで働いています。'},
+{w:'until',cat:'func',freq:2,pos:'conj/prep',ja:'〜まで',ex:'Wait until I return.',exja:'戻るまで待ってください。'},
+{w:'than',cat:'func',freq:2,pos:'conj',ja:'〜より',ex:'Better than expected.',exja:'予想より良いです。'},
+{w:'be',cat:'func',freq:1,pos:'aux/verb',ja:'〜である・〜いる',ex:'I will be there.',exja:'そこに行きます。'},
+{w:'have',cat:'func',freq:1,pos:'aux/verb',ja:'持っている・〜した（完了）',ex:'I have finished it.',exja:'終わりました。'},
+{w:'do',cat:'func',freq:1,pos:'aux/verb',ja:'する・疑問・強調',ex:'Do you agree?',exja:'同意しますか？'},
+{w:'will',cat:'func',freq:1,pos:'aux',ja:'〜するつもり・〜だろう',ex:'I will send it now.',exja:'今すぐ送ります。'},
+{w:'would',cat:'func',freq:2,pos:'aux',ja:'〜でしょう・〜したい（丁寧）',ex:'Would you like to join?',exja:'参加しますか？'},
+{w:'can',cat:'func',freq:1,pos:'aux',ja:'〜できる',ex:'Can you help me?',exja:'手伝ってもらえますか？'},
+{w:'could',cat:'func',freq:2,pos:'aux',ja:'〜できるかも・〜していただけますか',ex:'Could you repeat that?',exja:'もう一度言っていただけますか？'},
+{w:'should',cat:'func',freq:2,pos:'aux',ja:'〜すべきだ',ex:'You should check first.',exja:'まず確認すべきです。'},
+{w:'must',cat:'func',freq:2,pos:'aux',ja:'〜しなければならない',ex:'You must submit today.',exja:'今日提出しなければなりません。'},
+{w:'may',cat:'func',freq:2,pos:'aux',ja:'〜してもよい・〜かもしれない',ex:'May I ask a question?',exja:'質問してもよいですか？'},
+{w:'might',cat:'func',freq:2,pos:'aux',ja:'〜かもしれない',ex:'It might take longer.',exja:'もっとかかるかもしれません。'},
+{w:'not',cat:'func',freq:1,pos:'adv',ja:'〜ない',ex:'I do not understand.',exja:'わかりません。'},
+{w:'no',cat:'func',freq:1,pos:'adv/adj',ja:'いいえ・〜ない',ex:'No problem.',exja:'問題ありません。'},
+{w:'yes',cat:'func',freq:1,pos:'intj',ja:'はい',ex:'Yes, I agree.',exja:'はい、同意します。'},
+{w:'what',cat:'func',freq:1,pos:'pron',ja:'何・なんという',ex:'What do you need?',exja:'何が必要ですか？'},
+{w:'who',cat:'func',freq:1,pos:'pron',ja:'誰',ex:'Who is responsible?',exja:'誰が担当していますか？'},
+{w:'where',cat:'func',freq:2,pos:'adv',ja:'どこ',ex:'Where is the file?',exja:'ファイルはどこですか？'},
+{w:'when',cat:'func',freq:2,pos:'adv',ja:'いつ',ex:'When does it start?',exja:'いつ始まりますか？'},
+{w:'why',cat:'func',freq:2,pos:'adv',ja:'なぜ',ex:'Why did it fail?',exja:'なぜ失敗したのですか？'},
+{w:'how',cat:'func',freq:2,pos:'adv',ja:'どのように・どれくらい',ex:'How can I help?',exja:'どうすれば助けられますか？'},
+{w:'which',cat:'func',freq:2,pos:'pron/adj',ja:'どれ・どちら',ex:'Which option is better?',exja:'どちらの選択肢が良いですか？'},
+{w:'there',cat:'func',freq:1,pos:'adv',ja:'そこに・〜がある',ex:'There is a problem.',exja:'問題があります。'},
+{w:'here',cat:'func',freq:2,pos:'adv',ja:'ここに',ex:'I am here.',exja:'ここにいます。'},
+{w:'now',cat:'func',freq:2,pos:'adv',ja:'今',ex:'Do it now.',exja:'今すぐやってください。'},
+{w:'then',cat:'func',freq:2,pos:'adv',ja:'そのとき・それから',ex:'Finish, then report.',exja:'終わったら、報告してください。'},
+{w:'very',cat:'func',freq:2,pos:'adv',ja:'とても',ex:'Very important.',exja:'とても重要です。'},
+{w:'more',cat:'func',freq:1,pos:'adv/adj',ja:'もっと・より多く',ex:'Need more time.',exja:'もっと時間が必要です。'},
+{w:'most',cat:'func',freq:2,pos:'adv/adj',ja:'最も・ほとんどの',ex:'Most people agree.',exja:'ほとんどの人が同意しています。'},
+{w:'also',cat:'func',freq:2,pos:'adv',ja:'また・〜も',ex:'Also, check the report.',exja:'また、報告書を確認してください。'},
+{w:'just',cat:'func',freq:2,pos:'adv',ja:'ちょうど・ただ',ex:'Just one moment.',exja:'少々お待ちください。'},
+{w:'still',cat:'func',freq:2,pos:'adv',ja:'まだ',ex:'Still waiting.',exja:'まだ待っています。'},
+{w:'already',cat:'func',freq:2,pos:'adv',ja:'すでに',ex:'Already submitted.',exja:'すでに提出しました。'},
+{w:'again',cat:'func',freq:2,pos:'adv',ja:'また・もう一度',ex:'Try again.',exja:'もう一度試してください。'},
+{w:'back',cat:'func',freq:2,pos:'adv/adj',ja:'戻って・後ろに',ex:'I\'ll get back to you.',exja:'後で連絡します。'},
+{w:'even',cat:'func',freq:2,pos:'adv',ja:'〜でさえ・さらに',ex:'Even better.',exja:'さらに良いです。'},
+{w:'only',cat:'func',freq:2,pos:'adv/adj',ja:'ただ〜だけ',ex:'Only one option.',exja:'選択肢は一つだけです。'},
+{w:'too',cat:'func',freq:2,pos:'adv',ja:'〜も・〜すぎる',ex:'Me too. / Too late.',exja:'私も。 / 遅すぎます。'},
+{w:'well',cat:'func',freq:2,pos:'adv/intj',ja:'うまく・さて・ええと',ex:'Well, let me think.',exja:'ええと、考えさせてください。'},
+{w:'so',cat:'func',freq:1,pos:'adv',ja:'そのように・とても',ex:'So glad to hear that.',exja:'それを聞いてとても嬉しいです。'},
+{w:'really',cat:'func',freq:2,pos:'adv',ja:'本当に',ex:'Really important.',exja:'本当に重要です。'},
+{w:'never',cat:'func',freq:2,pos:'adv',ja:'決して〜ない',ex:'Never give up.',exja:'決して諦めないでください。'},
+{w:'always',cat:'func',freq:2,pos:'adv',ja:'いつも',ex:'Always double-check.',exja:'いつも二重確認してください。'},
+{w:'maybe',cat:'func',freq:3,pos:'adv',ja:'たぶん',ex:'Maybe tomorrow.',exja:'たぶん明日。'},
+{w:'please',cat:'func',freq:2,pos:'adv/intj',ja:'どうぞ・〜してください',ex:'Please confirm.',exja:'確認してください。'},
+{w:'OK',cat:'func',freq:1,pos:'intj/adj',ja:'わかった・大丈夫',ex:'OK, let\'s move on.',exja:'わかりました、次に進みましょう。'},
+{w:'yes please',cat:'func',freq:3,pos:'phrase',ja:'はい、ぜひ（申し出を受ける）',ex:'Yes please, I\'d like that.',exja:'はい、ぜひお願いします。'},
+{w:'of course',cat:'func',freq:2,pos:'phrase',ja:'もちろん',ex:'Of course, no problem.',exja:'もちろん、問題ありません。'},
+{w:'I see',cat:'func',freq:2,pos:'phrase',ja:'なるほど・わかりました',ex:'I see, thank you.',exja:'なるほど、ありがとうございます。'},
+{w:'I mean',cat:'func',freq:3,pos:'phrase',ja:'つまり・私が言いたいのは',ex:'I mean, it\'s complicated.',exja:'つまり、複雑なんです。'},
+{w:'you know',cat:'func',freq:3,pos:'phrase',ja:'ご存知のように・ね',ex:'You know what I mean.',exja:'私の言いたいことはわかりますね。'},
+{w:'anyway',cat:'func',freq:3,pos:'adv',ja:'とにかく・いずれにしても',ex:'Anyway, let\'s continue.',exja:'とにかく続けましょう。'},
+{w:'however',cat:'func',freq:3,pos:'adv/conj',ja:'しかしながら',ex:'However, we can try.',exja:'しかしながら、試してみましょう。'},
+{w:'therefore',cat:'func',freq:3,pos:'adv',ja:'したがって',ex:'Therefore, we must act.',exja:'したがって行動しなければなりません。'},
+{w:'for example',cat:'func',freq:3,pos:'phrase',ja:'例えば',ex:'For example, this case.',exja:'例えば、このケースです。'},
+
+// ─── 動詞 ───
+{w:'go',cat:'verb',freq:1,pos:'v.',ja:'行く',ex:'Let\'s go now.',exja:'今すぐ行きましょう。'},
+{w:'come',cat:'verb',freq:1,pos:'v.',ja:'来る',ex:'Come to the meeting.',exja:'会議に来てください。'},
+{w:'get',cat:'verb',freq:1,pos:'v.',ja:'得る・〜になる・受け取る',ex:'Get the data.',exja:'データを取得してください。'},
+{w:'give',cat:'verb',freq:1,pos:'v.',ja:'与える',ex:'Give me a moment.',exja:'少し待ってください。'},
+{w:'take',cat:'verb',freq:1,pos:'v.',ja:'取る・持っていく',ex:'Take notes.',exja:'メモを取ってください。'},
+{w:'make',cat:'verb',freq:1,pos:'v.',ja:'作る・〜にする',ex:'Make a decision.',exja:'決断してください。'},
+{w:'say',cat:'verb',freq:1,pos:'v.',ja:'言う',ex:'What did you say?',exja:'何を言いましたか？'},
+{w:'tell',cat:'verb',freq:1,pos:'v.',ja:'伝える・教える',ex:'Tell me more.',exja:'もっと教えてください。'},
+{w:'know',cat:'verb',freq:1,pos:'v.',ja:'知っている',ex:'Do you know him?',exja:'彼を知っていますか？'},
+{w:'think',cat:'verb',freq:1,pos:'v.',ja:'思う・考える',ex:'I think it\'s good.',exja:'良いと思います。'},
+{w:'see',cat:'verb',freq:1,pos:'v.',ja:'見える・わかる・会う',ex:'I see your point.',exja:'おっしゃることはわかります。'},
+{w:'look',cat:'verb',freq:1,pos:'v.',ja:'見る・〜に見える',ex:'Look at this.',exja:'これを見てください。'},
+{w:'want',cat:'verb',freq:1,pos:'v.',ja:'欲しい・〜したい',ex:'I want to confirm.',exja:'確認したいです。'},
+{w:'use',cat:'verb',freq:1,pos:'v.',ja:'使う',ex:'Use this method.',exja:'この方法を使ってください。'},
+{w:'find',cat:'verb',freq:1,pos:'v.',ja:'見つける・気づく',ex:'Find the error.',exja:'エラーを見つけてください。'},
+{w:'work',cat:'verb',freq:1,pos:'v.',ja:'働く・機能する',ex:'This doesn\'t work.',exja:'これは機能しません。'},
+{w:'call',cat:'verb',freq:2,pos:'v.',ja:'電話する・呼ぶ',ex:'Call me at 3.',exja:'3時に電話してください。'},
+{w:'keep',cat:'verb',freq:2,pos:'v.',ja:'保つ・続ける',ex:'Keep the deadline.',exja:'締め切りを守ってください。'},
+{w:'let',cat:'verb',freq:1,pos:'v.',ja:'させる・許可する',ex:'Let me check.',exja:'確認させてください。'},
+{w:'put',cat:'verb',freq:2,pos:'v.',ja:'置く',ex:'Put it on hold.',exja:'保留にしてください。'},
+{w:'try',cat:'verb',freq:2,pos:'v.',ja:'試みる',ex:'Try again.',exja:'もう一度試してください。'},
+{w:'ask',cat:'verb',freq:2,pos:'v.',ja:'尋ねる・頼む',ex:'Ask if unsure.',exja:'不明なら聞いてください。'},
+{w:'need',cat:'verb',freq:1,pos:'v.',ja:'必要とする',ex:'I need more time.',exja:'もっと時間が必要です。'},
+{w:'seem',cat:'verb',freq:2,pos:'v.',ja:'〜のようだ',ex:'It seems correct.',exja:'正しいようです。'},
+{w:'feel',cat:'verb',freq:2,pos:'v.',ja:'感じる',ex:'I feel confident.',exja:'自信があります。'},
+{w:'become',cat:'verb',freq:2,pos:'v.',ja:'〜になる',ex:'It became a problem.',exja:'問題になりました。'},
+{w:'leave',cat:'verb',freq:2,pos:'v.',ja:'去る・残す',ex:'Leave a message.',exja:'メッセージを残してください。'},
+{w:'show',cat:'verb',freq:2,pos:'v.',ja:'見せる・示す',ex:'Show me the data.',exja:'データを見せてください。'},
+{w:'bring',cat:'verb',freq:2,pos:'v.',ja:'持ってくる',ex:'Bring the report.',exja:'報告書を持ってきてください。'},
+{w:'start / begin',cat:'verb',freq:2,pos:'v.',ja:'始める',ex:'Let\'s start.',exja:'始めましょう。'},
+{w:'stop',cat:'verb',freq:2,pos:'v.',ja:'止まる・やめる',ex:'Stop the process.',exja:'プロセスを止めてください。'},
+{w:'run',cat:'verb',freq:2,pos:'v.',ja:'走る・運営する・実行する',ex:'Run the test.',exja:'テストを実行してください。'},
+{w:'help',cat:'verb',freq:1,pos:'v.',ja:'助ける',ex:'Can you help me?',exja:'手伝ってもらえますか？'},
+{w:'move',cat:'verb',freq:2,pos:'v.',ja:'動かす・移動する',ex:'Move to the next step.',exja:'次のステップに進んでください。'},
+{w:'turn',cat:'verb',freq:2,pos:'v.',ja:'回す・変わる',ex:'Turn off the machine.',exja:'機械を止めてください。'},
+{w:'open',cat:'verb',freq:2,pos:'v.',ja:'開ける',ex:'Open the file.',exja:'ファイルを開いてください。'},
+{w:'close',cat:'verb',freq:2,pos:'v.',ja:'閉める',ex:'Close the issue.',exja:'問題を解決・終了してください。'},
+{w:'wait',cat:'verb',freq:2,pos:'v.',ja:'待つ',ex:'Wait a moment.',exja:'少々お待ちください。'},
+{w:'live',cat:'verb',freq:2,pos:'v.',ja:'住む・生きる',ex:'I live in Bangkok.',exja:'バンコクに住んでいます。'},
+{w:'understand',cat:'verb',freq:2,pos:'v.',ja:'理解する',ex:'I don\'t understand.',exja:'わかりません。'},
+{w:'remember',cat:'verb',freq:2,pos:'v.',ja:'覚えている',ex:'Remember to submit.',exja:'提出することを忘れないでください。'},
+{w:'send',cat:'verb',freq:2,pos:'v.',ja:'送る',ex:'Send the file.',exja:'ファイルを送ってください。'},
+{w:'check',cat:'verb',freq:2,pos:'v.',ja:'確認する',ex:'Check the data.',exja:'データを確認してください。'},
+{w:'change',cat:'verb',freq:2,pos:'v.',ja:'変える・変わる',ex:'Change the plan.',exja:'計画を変えてください。'},
+{w:'follow',cat:'verb',freq:2,pos:'v.',ja:'従う・追う',ex:'Follow the procedure.',exja:'手順に従ってください。'},
+{w:'create',cat:'verb',freq:2,pos:'v.',ja:'作る・創造する',ex:'Create a report.',exja:'報告書を作成してください。'},
+{w:'meet',cat:'verb',freq:2,pos:'v.',ja:'会う・満たす',ex:'Meet the deadline.',exja:'締め切りを守ってください。'},
+{w:'set',cat:'verb',freq:2,pos:'v.',ja:'設定する',ex:'Set the goal.',exja:'目標を設定してください。'},
+{w:'read',cat:'verb',freq:2,pos:'v.',ja:'読む',ex:'Read the manual.',exja:'マニュアルを読んでください。'},
+{w:'write',cat:'verb',freq:2,pos:'v.',ja:'書く',ex:'Write the summary.',exja:'要約を書いてください。'},
+{w:'happen',cat:'verb',freq:2,pos:'v.',ja:'起こる',ex:'What happened?',exja:'何が起きましたか？'},
+{w:'expect',cat:'verb',freq:2,pos:'v.',ja:'期待する・予想する',ex:'I expect good results.',exja:'良い結果を期待しています。'},
+{w:'include',cat:'verb',freq:2,pos:'v.',ja:'含む',ex:'Include all details.',exja:'すべての詳細を含めてください。'},
+{w:'report',cat:'verb',freq:2,pos:'v.',ja:'報告する',ex:'Report the issue.',exja:'問題を報告してください。'},
+{w:'confirm',cat:'verb',freq:2,pos:'v.',ja:'確認する',ex:'Please confirm receipt.',exja:'受信を確認してください。'},
+{w:'agree',cat:'verb',freq:2,pos:'v.',ja:'同意する',ex:'I agree with you.',exja:'同意します。'},
+{w:'decide',cat:'verb',freq:2,pos:'v.',ja:'決める',ex:'We must decide now.',exja:'今すぐ決めなければなりません。'},
+{w:'explain',cat:'verb',freq:2,pos:'v.',ja:'説明する',ex:'Please explain this.',exja:'これを説明してください。'},
+{w:'prepare',cat:'verb',freq:2,pos:'v.',ja:'準備する',ex:'Prepare the documents.',exja:'文書を準備してください。'},
+{w:'provide',cat:'verb',freq:2,pos:'v.',ja:'提供する',ex:'Provide evidence.',exja:'証拠を提供してください。'},
+{w:'review',cat:'verb',freq:2,pos:'v.',ja:'見直す・レビューする',ex:'Review before sending.',exja:'送る前にレビューしてください。'},
+{w:'submit',cat:'verb',freq:2,pos:'v.',ja:'提出する',ex:'Submit by Friday.',exja:'金曜日までに提出してください。'},
+{w:'update',cat:'verb',freq:2,pos:'v.',ja:'更新する',ex:'Update the record.',exja:'記録を更新してください。'},
+
+// ─── 名詞 ───
+{w:'time',cat:'noun',freq:1,pos:'n.',ja:'時間・時刻',ex:'No time to waste.',exja:'無駄にする時間はありません。'},
+{w:'day',cat:'noun',freq:1,pos:'n.',ja:'日・昼間',ex:'See you next day.',exja:'次回また。'},
+{w:'year',cat:'noun',freq:1,pos:'n.',ja:'年',ex:'Last year\'s data.',exja:'昨年のデータ。'},
+{w:'week',cat:'noun',freq:1,pos:'n.',ja:'週',ex:'Due this week.',exja:'今週が期限です。'},
+{w:'month',cat:'noun',freq:2,pos:'n.',ja:'月',ex:'Monthly report.',exja:'月次報告。'},
+{w:'way',cat:'noun',freq:1,pos:'n.',ja:'方法・道',ex:'There\'s a better way.',exja:'より良い方法があります。'},
+{w:'people',cat:'noun',freq:1,pos:'n.',ja:'人々',ex:'More people are needed.',exja:'より多くの人が必要です。'},
+{w:'thing',cat:'noun',freq:1,pos:'n.',ja:'もの・こと',ex:'One more thing.',exja:'もう一つ。'},
+{w:'work',cat:'noun',freq:1,pos:'n.',ja:'仕事・作業',ex:'Good work.',exja:'よくできました。'},
+{w:'problem',cat:'noun',freq:1,pos:'n.',ja:'問題',ex:'Solve the problem.',exja:'問題を解決してください。'},
+{w:'place',cat:'noun',freq:2,pos:'n.',ja:'場所',ex:'Take place tomorrow.',exja:'明日行われます。'},
+{w:'point',cat:'noun',freq:2,pos:'n.',ja:'点・要点',ex:'That\'s a good point.',exja:'良い指摘です。'},
+{w:'fact',cat:'noun',freq:2,pos:'n.',ja:'事実',ex:'In fact, it\'s true.',exja:'実際、それは本当です。'},
+{w:'part',cat:'noun',freq:1,pos:'n.',ja:'部分・部品',ex:'Part of the plan.',exja:'計画の一部です。'},
+{w:'world',cat:'noun',freq:2,pos:'n.',ja:'世界',ex:'World-class quality.',exja:'世界クラスの品質。'},
+{w:'case',cat:'noun',freq:2,pos:'n.',ja:'ケース・場合',ex:'In that case, OK.',exja:'その場合、大丈夫です。'},
+{w:'idea',cat:'noun',freq:2,pos:'n.',ja:'アイデア・考え',ex:'Great idea.',exja:'素晴らしいアイデアです。'},
+{w:'question',cat:'noun',freq:2,pos:'n.',ja:'質問',ex:'Any questions?',exja:'何か質問はありますか？'},
+{w:'answer',cat:'noun',freq:2,pos:'n.',ja:'答え',ex:'The answer is clear.',exja:'答えは明確です。'},
+{w:'result',cat:'noun',freq:2,pos:'n.',ja:'結果',ex:'Good results.',exja:'良い結果です。'},
+{w:'number',cat:'noun',freq:2,pos:'n.',ja:'数・番号',ex:'Large number.',exja:'大きな数。'},
+{w:'group',cat:'noun',freq:2,pos:'n.',ja:'グループ',ex:'Work in groups.',exja:'グループで作業してください。'},
+{w:'team',cat:'noun',freq:2,pos:'n.',ja:'チーム',ex:'Team meeting.',exja:'チーム会議。'},
+{w:'information',cat:'noun',freq:2,pos:'n.',ja:'情報',ex:'Need more information.',exja:'もっと情報が必要です。'},
+{w:'report',cat:'noun',freq:2,pos:'n.',ja:'報告書',ex:'Submit the report.',exja:'報告書を提出してください。'},
+{w:'meeting',cat:'noun',freq:2,pos:'n.',ja:'会議',ex:'The meeting is at 3.',exja:'会議は3時です。'},
+{w:'plan',cat:'noun',freq:2,pos:'n.',ja:'計画',ex:'Follow the plan.',exja:'計画に従ってください。'},
+{w:'issue',cat:'noun',freq:2,pos:'n.',ja:'問題・課題',ex:'Resolve the issue.',exja:'問題を解決してください。'},
+{w:'process',cat:'noun',freq:2,pos:'n.',ja:'プロセス・手順',ex:'Follow the process.',exja:'プロセスに従ってください。'},
+{w:'system',cat:'noun',freq:2,pos:'n.',ja:'システム',ex:'Update the system.',exja:'システムを更新してください。'},
+{w:'data',cat:'noun',freq:2,pos:'n.',ja:'データ',ex:'Check the data.',exja:'データを確認してください。'},
+{w:'reason',cat:'noun',freq:2,pos:'n.',ja:'理由',ex:'For this reason.',exja:'この理由のために。'},
+{w:'example',cat:'noun',freq:2,pos:'n.',ja:'例',ex:'Give an example.',exja:'例を挙げてください。'},
+{w:'step',cat:'noun',freq:2,pos:'n.',ja:'ステップ・手順',ex:'Next step.',exja:'次のステップ。'},
+{w:'level',cat:'noun',freq:2,pos:'n.',ja:'レベル・水準',ex:'Quality level.',exja:'品質レベル。'},
+{w:'person',cat:'noun',freq:2,pos:'n.',ja:'人',ex:'One person per team.',exja:'チームに一人。'},
+{w:'hour',cat:'noun',freq:2,pos:'n.',ja:'時間（1時間）',ex:'In two hours.',exja:'2時間後に。'},
+{w:'company',cat:'noun',freq:2,pos:'n.',ja:'会社',ex:'Our company policy.',exja:'会社の方針。'},
+{w:'name',cat:'noun',freq:2,pos:'n.',ja:'名前',ex:'What\'s your name?',exja:'お名前は？'},
+{w:'side',cat:'noun',freq:3,pos:'n.',ja:'側・面',ex:'Both sides agree.',exja:'双方が同意しています。'},
+{w:'end',cat:'noun',freq:2,pos:'n.',ja:'終わり・端',ex:'By the end of day.',exja:'今日の終わりまでに。'},
+{w:'job',cat:'noun',freq:2,pos:'n.',ja:'仕事・職',ex:'Good job.',exja:'よくできました。'},
+{w:'change',cat:'noun',freq:2,pos:'n.',ja:'変更・変化',ex:'Major change.',exja:'大きな変更。'},
+{w:'action',cat:'noun',freq:2,pos:'n.',ja:'行動・処置',ex:'Take action now.',exja:'今すぐ行動してください。'},
+{w:'goal',cat:'noun',freq:2,pos:'n.',ja:'目標',ex:'Clear goal.',exja:'明確な目標。'},
+{w:'deadline',cat:'noun',freq:2,pos:'n.',ja:'締め切り',ex:'Meet the deadline.',exja:'締め切りを守ってください。'},
+{w:'schedule',cat:'noun',freq:2,pos:'n.',ja:'スケジュール',ex:'On schedule.',exja:'スケジュール通りです。'},
+
+// ─── 形容詞 ───
+{w:'good',cat:'adj',freq:1,pos:'adj.',ja:'良い・上手な',ex:'Good work.',exja:'よくできました。'},
+{w:'bad',cat:'adj',freq:1,pos:'adj.',ja:'悪い',ex:'Bad result.',exja:'悪い結果です。'},
+{w:'new',cat:'adj',freq:1,pos:'adj.',ja:'新しい',ex:'New approach.',exja:'新しいアプローチ。'},
+{w:'old',cat:'adj',freq:2,pos:'adj.',ja:'古い・以前の',ex:'Old method.',exja:'古い方法。'},
+{w:'first',cat:'adj',freq:1,pos:'adj.',ja:'最初の',ex:'First step.',exja:'最初のステップ。'},
+{w:'last',cat:'adj',freq:1,pos:'adj.',ja:'最後の・この前の',ex:'Last meeting.',exja:'前回の会議。'},
+{w:'next',cat:'adj',freq:1,pos:'adj.',ja:'次の',ex:'Next step.',exja:'次のステップ。'},
+{w:'other',cat:'adj',freq:1,pos:'adj.',ja:'他の',ex:'Other options?',exja:'他の選択肢は？'},
+{w:'same',cat:'adj',freq:2,pos:'adj.',ja:'同じ',ex:'Same issue.',exja:'同じ問題です。'},
+{w:'different',cat:'adj',freq:2,pos:'adj.',ja:'異なる',ex:'Different approach.',exja:'異なるアプローチ。'},
+{w:'important',cat:'adj',freq:2,pos:'adj.',ja:'重要な',ex:'Very important.',exja:'とても重要です。'},
+{w:'big',cat:'adj',freq:1,pos:'adj.',ja:'大きい',ex:'Big problem.',exja:'大きな問題。'},
+{w:'small',cat:'adj',freq:2,pos:'adj.',ja:'小さい',ex:'Small change.',exja:'小さな変更。'},
+{w:'long',cat:'adj',freq:2,pos:'adj.',ja:'長い',ex:'Long meeting.',exja:'長い会議。'},
+{w:'high',cat:'adj',freq:2,pos:'adj.',ja:'高い',ex:'High priority.',exja:'高い優先度。'},
+{w:'low',cat:'adj',freq:2,pos:'adj.',ja:'低い',ex:'Low risk.',exja:'低リスク。'},
+{w:'right',cat:'adj',freq:1,pos:'adj.',ja:'正しい・右の',ex:'That\'s right.',exja:'そうです。'},
+{w:'wrong',cat:'adj',freq:2,pos:'adj.',ja:'間違った',ex:'Wrong data.',exja:'間違ったデータ。'},
+{w:'ready',cat:'adj',freq:2,pos:'adj.',ja:'準備ができた',ex:'Are you ready?',exja:'準備はいいですか？'},
+{w:'able',cat:'adj',freq:2,pos:'adj.',ja:'〜できる',ex:'Are you able to join?',exja:'参加できますか？'},
+{w:'clear',cat:'adj',freq:2,pos:'adj.',ja:'明確な・はっきりした',ex:'Clear instructions.',exja:'明確な指示。'},
+{w:'open',cat:'adj',freq:2,pos:'adj.',ja:'開いている・オープンな',ex:'Open to ideas.',exja:'アイデアには開放的です。'},
+{w:'full',cat:'adj',freq:2,pos:'adj.',ja:'完全な・いっぱいの',ex:'Full report.',exja:'完全な報告書。'},
+{w:'sure',cat:'adj',freq:2,pos:'adj.',ja:'確かな',ex:'Make sure.',exja:'確認してください。'},
+{w:'free',cat:'adj',freq:2,pos:'adj.',ja:'自由な・無料の・空いている',ex:'Are you free at 3?',exja:'3時は空いていますか？'},
+{w:'hard',cat:'adj',freq:2,pos:'adj.',ja:'難しい・一生懸命',ex:'Hard to say.',exja:'言いにくいです。'},
+{w:'easy',cat:'adj',freq:2,pos:'adj.',ja:'簡単な',ex:'Easy to follow.',exja:'わかりやすいです。'},
+{w:'late',cat:'adj',freq:2,pos:'adj.',ja:'遅い・後の',ex:'Running late.',exja:'遅れています。'},
+{w:'early',cat:'adj',freq:2,pos:'adj.',ja:'早い・初期の',ex:'Early stage.',exja:'初期段階。'},
+{w:'possible',cat:'adj',freq:2,pos:'adj.',ja:'可能な',ex:'Is it possible?',exja:'可能ですか？'},
+{w:'available',cat:'adj',freq:2,pos:'adj.',ja:'利用可能な・空いている',ex:'Is this available?',exja:'これは利用可能ですか？'},
+{w:'necessary',cat:'adj',freq:2,pos:'adj.',ja:'必要な',ex:'Is it necessary?',exja:'必要ですか？'},
+{w:'current',cat:'adj',freq:2,pos:'adj.',ja:'現在の',ex:'Current status.',exja:'現在の状況。'},
+{w:'main / key',cat:'adj',freq:2,pos:'adj.',ja:'主な・重要な',ex:'Key point.',exja:'重要なポイント。'},
+{w:'several',cat:'adj',freq:2,pos:'adj.',ja:'いくつかの',ex:'Several issues.',exja:'いくつかの問題。'},
+{w:'every',cat:'adj',freq:2,pos:'adj.',ja:'すべての・毎〜',ex:'Every day.',exja:'毎日。'},
+{w:'each',cat:'adj',freq:2,pos:'adj.',ja:'それぞれの',ex:'Each step.',exja:'各ステップ。'},
+{w:'many',cat:'adj',freq:1,pos:'adj.',ja:'多くの',ex:'Many options.',exja:'多くの選択肢。'},
+{w:'much',cat:'adj',freq:1,pos:'adj.',ja:'多くの（量）',ex:'Much better.',exja:'ずっと良いです。'},
+{w:'few',cat:'adj',freq:2,pos:'adj.',ja:'少しの・ほとんどない',ex:'A few minutes.',exja:'数分。'},
+{w:'own',cat:'adj',freq:2,pos:'adj.',ja:'自分自身の',ex:'Your own choice.',exja:'自分自身の選択。'},
+{w:'whole',cat:'adj',freq:2,pos:'adj.',ja:'全体の',ex:'Whole process.',exja:'プロセス全体。'},
+
+// ─── 副詞・数・その他 ───
+{w:'one',cat:'adv',freq:1,pos:'num.',ja:'1・ひとつ',ex:'One more.',exja:'もう一つ。'},
+{w:'two',cat:'adv',freq:1,pos:'num.',ja:'2・ふたつ',ex:'Two options.',exja:'2つの選択肢。'},
+{w:'three',cat:'adv',freq:2,pos:'num.',ja:'3',ex:'Three days.',exja:'3日。'},
+{w:'first',cat:'adv',freq:1,pos:'adv.',ja:'まず・最初に',ex:'First, check the data.',exja:'まず、データを確認してください。'},
+{w:'second',cat:'adv',freq:2,pos:'adv.',ja:'次に・2番目に',ex:'Second, update it.',exja:'次に、更新してください。'},
+{w:'finally',cat:'adv',freq:2,pos:'adv.',ja:'最後に・ついに',ex:'Finally, submit.',exja:'最後に、提出してください。'},
+{w:'quickly',cat:'adv',freq:2,pos:'adv.',ja:'素早く',ex:'Do it quickly.',exja:'素早くやってください。'},
+{w:'carefully',cat:'adv',freq:2,pos:'adv.',ja:'注意深く',ex:'Read carefully.',exja:'注意深く読んでください。'},
+{w:'together',cat:'adv',freq:2,pos:'adv.',ja:'一緒に',ex:'Work together.',exja:'一緒に働いてください。'},
+{w:'exactly',cat:'adv',freq:2,pos:'adv.',ja:'まさに・正確に',ex:'Exactly right.',exja:'まさにその通りです。'},
+{w:'almost',cat:'adv',freq:2,pos:'adv.',ja:'ほとんど',ex:'Almost finished.',exja:'ほぼ完了です。'},
+{w:'enough',cat:'adv',freq:2,pos:'adv.',ja:'十分に',ex:'Good enough.',exja:'十分です。'},
+{w:'especially',cat:'adv',freq:3,pos:'adv.',ja:'特に',ex:'Especially this part.',exja:'特にこの部分。'},
+{w:'generally',cat:'adv',freq:3,pos:'adv.',ja:'一般的に',ex:'Generally speaking.',exja:'一般的に言えば。'},
+{w:'recently',cat:'adv',freq:3,pos:'adv.',ja:'最近',ex:'Recently updated.',exja:'最近更新されました。'},
+{w:'soon',cat:'adv',freq:2,pos:'adv.',ja:'すぐに',ex:'Do it soon.',exja:'すぐにやってください。'},
+{w:'today',cat:'adv',freq:1,pos:'adv.',ja:'今日',ex:'Do it today.',exja:'今日やってください。'},
+{w:'tomorrow',cat:'adv',freq:2,pos:'adv.',ja:'明日',ex:'Send it tomorrow.',exja:'明日送ってください。'},
+{w:'yesterday',cat:'adv',freq:2,pos:'adv.',ja:'昨日',ex:'Yesterday\'s meeting.',exja:'昨日の会議。'},
+{w:'morning',cat:'adv',freq:2,pos:'n./adv.',ja:'朝・午前',ex:'Morning briefing.',exja:'朝のブリーフィング。'},
+{w:'afternoon',cat:'adv',freq:2,pos:'n./adv.',ja:'午後',ex:'This afternoon.',exja:'今日の午後。'},
+{w:'evening',cat:'adv',freq:2,pos:'n./adv.',ja:'夕方・夜',ex:'This evening.',exja:'今夜。'},
+];
+
+// =============================================
+// DATA: 50 CORE CONSTRUCTIONS
+// =============================================
+const CONSTRUCTIONS = [
+// BASIC (1-10)
+{n:1,cat:'basic',pattern:'S + be + N/Adj',jp:'〜は〜だ（基本の文）',
+ desc:'最も基本的な文型。主語の状態・性質・職業などを述べる。be動詞は主語に合わせて変化（am/is/are）。',
+ examples:[
+   {en:'<hi>I am</hi> ready.',ja:'準備できています。'},
+   {en:'<hi>This is</hi> a problem.',ja:'これは問題です。'},
+   {en:'<hi>The report is</hi> complete.',ja:'報告書は完成しています。'},
+ ]},
+{n:2,cat:'basic',pattern:'S + V',jp:'〜する（自動詞文）',
+ desc:'目的語を取らない動詞の文。状態・動作を述べる。',
+ examples:[
+   {en:'<hi>She arrived</hi>.',ja:'彼女が到着しました。'},
+   {en:'<hi>The system crashed</hi>.',ja:'システムがクラッシュしました。'},
+   {en:'<hi>Please wait</hi>.',ja:'お待ちください。'},
+ ]},
+{n:3,cat:'basic',pattern:'S + V + O',jp:'〜を〜する（最重要文型）',
+ desc:'英語の文の中心。主語が動詞の動作をOに対して行う。この文型だけで基本会話の大部分をカバーできる。',
+ examples:[
+   {en:'<hi>I need</hi> more time.',ja:'もっと時間が必要です。'},
+   {en:'<hi>She sent</hi> the report.',ja:'彼女は報告書を送りました。'},
+   {en:'<hi>We found</hi> an error.',ja:'エラーを見つけました。'},
+ ]},
+{n:4,cat:'basic',pattern:'S + V + IO + DO',jp:'〜に〜を与える（4文型）',
+ desc:'「人に何かをする」という文型。IOは間接目的語（人）、DOは直接目的語（もの）。',
+ examples:[
+   {en:'<hi>Give me</hi> a moment.',ja:'少し待ってください。'},
+   {en:'<hi>Send her</hi> the file.',ja:'彼女にファイルを送ってください。'},
+   {en:'<hi>Tell me</hi> the reason.',ja:'理由を教えてください。'},
+ ]},
+{n:5,cat:'basic',pattern:'S + V + O + C',jp:'〜を〜にする（5文型）',
+ desc:'目的語の状態を補語で説明する文型。makeやcallとよく使う。',
+ examples:[
+   {en:'<hi>That makes it</hi> clear.',ja:'それが明確にします。'},
+   {en:'<hi>We call it</hi> PDCA.',ja:'それをPDCAと呼びます。'},
+   {en:'<hi>Keep the door</hi> open.',ja:'ドアを開けておいてください。'},
+ ]},
+{n:6,cat:'basic',pattern:'There + be + N',jp:'〜がある・いる',
+ desc:'存在を示す構文。There is + 単数名詞 / There are + 複数名詞。主語ではなくThereで始まる点に注意。',
+ examples:[
+   {en:'<hi>There is</hi> a problem.',ja:'問題があります。'},
+   {en:'<hi>There are</hi> three options.',ja:'3つの選択肢があります。'},
+   {en:'<hi>Is there</hi> a better way?',ja:'より良い方法はありますか？'},
+ ]},
+{n:7,cat:'basic',pattern:'It + be + Adj + to V',jp:'〜することは〜だ（形式主語）',
+ desc:'「It」を形式主語にして、真の主語（to〜）を後ろに置く。長い主語を扱いやすくする。',
+ examples:[
+   {en:'<hi>It is important</hi> to check.',ja:'確認することが重要です。'},
+   {en:'<hi>It is difficult</hi> to change.',ja:'変えることは難しいです。'},
+   {en:'<hi>It is possible</hi> to extend.',ja:'延長することは可能です。'},
+ ]},
+{n:8,cat:'basic',pattern:'S + look / seem / feel + Adj',jp:'〜のように見える・感じる',
+ desc:'感覚動詞の後に形容詞を置く文型。状態を柔らかく表現できる。',
+ examples:[
+   {en:'<hi>That sounds</hi> good.',ja:'それは良さそうです。'},
+   {en:'<hi>You look</hi> busy.',ja:'お忙しそうですね。'},
+   {en:'<hi>It seems</hi> correct.',ja:'正しいようです。'},
+ ]},
+{n:9,cat:'basic',pattern:'S + have + N',jp:'〜を持っている・〜がある',
+ desc:'所有・存在を示す基本構文。have a question / have a problemなどの定型表現として活用する。',
+ examples:[
+   {en:'<hi>I have</hi> a question.',ja:'質問があります。'},
+   {en:'<hi>We have</hi> an issue.',ja:'問題があります。'},
+   {en:'<hi>Do you have</hi> time?',ja:'時間はありますか？'},
+ ]},
+{n:10,cat:'basic',pattern:"Let's + V / Let me + V",jp:'〜しましょう / 〜させてください',
+ desc:'提案・申し出の定番構文。会話・会議で非常に頻繁に使われる。',
+ examples:[
+   {en:"<hi>Let's</hi> start.",ja:'始めましょう。'},
+   {en:"<hi>Let me</hi> explain.",ja:'説明させてください。'},
+   {en:"<hi>Let's</hi> move on.",ja:'次に進みましょう。'},
+ ]},
+
+// QUESTIONS (11-18)
+{n:11,cat:'question',pattern:'Be + S + ...?',jp:'〜ですか？（be動詞疑問文）',
+ desc:'be動詞を主語の前に置くだけで疑問文になる。',
+ examples:[
+   {en:'<hi>Is that</hi> correct?',ja:'それは正しいですか？'},
+   {en:'<hi>Are you</hi> available?',ja:'空いていますか？'},
+   {en:'<hi>Was it</hi> fixed?',ja:'修正されましたか？'},
+ ]},
+{n:12,cat:'question',pattern:'Do / Does + S + V?',jp:'〜しますか？（一般動詞疑問文）',
+ desc:'一般動詞の疑問文はdo/doesを使う。Does は三人称単数（he/she/it）に使う。',
+ examples:[
+   {en:'<hi>Do you</hi> agree?',ja:'同意しますか？'},
+   {en:'<hi>Does it</hi> work?',ja:'それは機能しますか？'},
+   {en:'<hi>Do we</hi> need more?',ja:'もっと必要ですか？'},
+ ]},
+{n:13,cat:'question',pattern:'Did + S + V?',jp:'〜しましたか？（過去疑問文）',
+ desc:'過去の疑問文はdidを使い、動詞は原形に戻す。',
+ examples:[
+   {en:'<hi>Did you</hi> receive it?',ja:'受け取りましたか？'},
+   {en:'<hi>Did it</hi> happen again?',ja:'また起きましたか？'},
+   {en:'<hi>Did they</hi> approve?',ja:'彼らは承認しましたか？'},
+ ]},
+{n:14,cat:'question',pattern:'WH + be / do + S + V?',jp:'WH疑問文（内容を問う）',
+ desc:'疑問詞（what/who/where/when/why/how）を文頭に置く。最もよく使われる疑問文の形。',
+ examples:[
+   {en:'<hi>What happened</hi>?',ja:'何が起きましたか？'},
+   {en:'<hi>Why did it</hi> fail?',ja:'なぜ失敗しましたか？'},
+   {en:'<hi>How can I</hi> help?',ja:'どのようにお手伝いできますか？'},
+ ]},
+{n:15,cat:'question',pattern:'Can / Could you + V?',jp:'〜してもらえますか？（依頼）',
+ desc:'依頼の最重要構文。Canはカジュアル、Couldはより丁寧。ビジネスではCould youが標準。',
+ examples:[
+   {en:'<hi>Can you</hi> check this?',ja:'これを確認できますか？'},
+   {en:'<hi>Could you</hi> send me the file?',ja:'ファイルを送っていただけますか？'},
+   {en:'<hi>Could you</hi> repeat that?',ja:'繰り返していただけますか？'},
+ ]},
+{n:16,cat:'question',pattern:'Would you like + N / to V?',jp:'〜はいかがですか？（提案・申し出）',
+ desc:'相手に何かを提案・申し出るときの丁寧な表現。Do you want〜より格式的。',
+ examples:[
+   {en:'<hi>Would you like</hi> some coffee?',ja:'コーヒーはいかがですか？'},
+   {en:'<hi>Would you like</hi> to join?',ja:'参加しますか？'},
+   {en:'<hi>Would you like</hi> more time?',ja:'もっと時間が必要ですか？'},
+ ]},
+{n:17,cat:'question',pattern:'May I / Can I + V?',jp:'〜してもよいですか？（許可）',
+ desc:'許可を求める表現。May Iはフォーマル、Can Iはカジュアル。',
+ examples:[
+   {en:'<hi>May I</hi> ask a question?',ja:'質問してもよいですか？'},
+   {en:'<hi>Can I</hi> see the report?',ja:'報告書を見てもよいですか？'},
+   {en:'<hi>May I</hi> help you?',ja:'お手伝いできますか？'},
+ ]},
+{n:18,cat:'question',pattern:'How + Adj / Adv + ...?',jp:'どれくらい〜？（程度・数量）',
+ desc:'How many（数）/ How much（量）/ How long（時間・長さ）/ How often（頻度）など。',
+ examples:[
+   {en:'<hi>How long</hi> will it take?',ja:'どれくらいかかりますか？'},
+   {en:'<hi>How many</hi> people?',ja:'何人ですか？'},
+   {en:'<hi>How often</hi> does it happen?',ja:'どのくらいの頻度で起きますか？'},
+ ]},
+
+// TENSES (19-26)
+{n:19,cat:'tense',pattern:'S + V-ed',jp:'〜した（過去形）',
+ desc:'過去の出来事を述べる。規則動詞は-ed、不規則動詞は個別変化。',
+ examples:[
+   {en:'<hi>We fixed</hi> the issue.',ja:'問題を修正しました。'},
+   {en:'<hi>She sent</hi> the email.',ja:'彼女はメールを送りました。'},
+   {en:'<hi>It happened</hi> yesterday.',ja:'昨日起きました。'},
+ ]},
+{n:20,cat:'tense',pattern:'S + am/is/are + V-ing',jp:'〜している（現在進行形）',
+ desc:'今まさに進行中の動作。be動詞＋V-ingで作る。',
+ examples:[
+   {en:'<hi>I am working</hi> on it.',ja:'今取り組んでいます。'},
+   {en:'<hi>We are waiting</hi> for approval.',ja:'承認を待っています。'},
+   {en:'<hi>The system is running</hi>.',ja:'システムは稼働中です。'},
+ ]},
+{n:21,cat:'tense',pattern:'S + will + V',jp:'〜するつもり・〜だろう（未来）',
+ desc:'その場で決めた意志・予測・未来の事実を表す。',
+ examples:[
+   {en:'<hi>I will</hi> send it now.',ja:'今すぐ送ります。'},
+   {en:'<hi>It will</hi> take two days.',ja:'2日かかります。'},
+   {en:'<hi>We will</hi> meet tomorrow.',ja:'明日会います。'},
+ ]},
+{n:22,cat:'tense',pattern:"S + be going to + V",jp:'〜するつもり（計画済みの未来）',
+ desc:'前から計画・決定していた未来を表す。willより「前から決まっていた」ニュアンスが強い。',
+ examples:[
+   {en:'<hi>I am going to</hi> submit it today.',ja:'今日提出するつもりです。'},
+   {en:'<hi>We are going to</hi> review the plan.',ja:'計画を見直す予定です。'},
+   {en:'<hi>It is going to</hi> rain.',ja:'雨が降りそうです。'},
+ ]},
+{n:23,cat:'tense',pattern:'S + have / has + V-pp',jp:'〜した・〜したことがある（現在完了）',
+ desc:'過去の動作が現在に関係するとき。「just/already/yet/ever/never/since/for」とよく使う。',
+ examples:[
+   {en:'<hi>I have finished</hi> the report.',ja:'報告書を書き終えました。'},
+   {en:'<hi>We have already</hi> sent it.',ja:'すでに送りました。'},
+   {en:'<hi>Have you seen</hi> this?',ja:'これを見ましたか？'},
+ ]},
+{n:24,cat:'tense',pattern:'S + was/were + V-ing',jp:'〜していた（過去進行形）',
+ desc:'過去のある時点で進行していた動作。',
+ examples:[
+   {en:'<hi>I was working</hi> late.',ja:'遅くまで働いていました。'},
+   {en:'<hi>It was running</hi> slowly.',ja:'遅く動いていました。'},
+   {en:'<hi>We were waiting</hi> for you.',ja:'あなたを待っていました。'},
+ ]},
+{n:25,cat:'tense',pattern:'S + had + V-pp',jp:'〜していた（過去完了）',
+ desc:'過去のある時点よりも前に起きたことを表す。',
+ examples:[
+   {en:'<hi>I had finished</hi> before the meeting.',ja:'会議前に終わっていました。'},
+   {en:'<hi>It had already</hi> happened.',ja:'すでに起きていました。'},
+   {en:'<hi>She had told</hi> me.',ja:'彼女はすでに話してくれていました。'},
+ ]},
+{n:26,cat:'tense',pattern:'S + will have + V-pp',jp:'〜しているだろう（未来完了）',
+ desc:'未来のある時点で完了している動作。ビジネスの期限設定でよく使う。',
+ examples:[
+   {en:'<hi>I will have finished</hi> by noon.',ja:'正午までに終わっているでしょう。'},
+   {en:'<hi>We will have submitted</hi> it by Friday.',ja:'金曜日までに提出しているでしょう。'},
+   {en:'<hi>It will have been</hi> two weeks.',ja:'2週間になっているでしょう。'},
+ ]},
+
+// MODALS (27-34)
+{n:27,cat:'modal',pattern:'S + can / cannot + V',jp:'〜できる / できない',
+ desc:'能力・可能性を表す基本助動詞。',
+ examples:[
+   {en:'<hi>I can</hi> attend.',ja:'参加できます。'},
+   {en:'<hi>We cannot</hi> extend the deadline.',ja:'期限を延長できません。'},
+   {en:'<hi>Can you</hi> handle it?',ja:'対応できますか？'},
+ ]},
+{n:28,cat:'modal',pattern:'S + must / have to + V',jp:'〜しなければならない（義務）',
+ desc:'mustは内的な義務感、have toは外的な必要性。mustは強制・必然性が強い。',
+ examples:[
+   {en:'<hi>You must</hi> submit by today.',ja:'今日提出しなければなりません。'},
+   {en:'<hi>We have to</hi> check again.',ja:'もう一度確認しなければなりません。'},
+   {en:'<hi>It must</hi> be done now.',ja:'今すぐやらなければなりません。'},
+ ]},
+{n:29,cat:'modal',pattern:'S + should + V',jp:'〜すべきだ（推奨・アドバイス）',
+ desc:'義務より弱い推奨・アドバイスを表す。must notほど強くはないが、do not shoulderより強い。',
+ examples:[
+   {en:'<hi>You should</hi> check first.',ja:'まず確認すべきです。'},
+   {en:'<hi>We should</hi> meet soon.',ja:'すぐに会うべきです。'},
+   {en:'<hi>It should</hi> work now.',ja:'今は動くはずです。'},
+ ]},
+{n:30,cat:'modal',pattern:'S + would like to + V / would like + N',jp:'〜したい（丁寧な希望）',
+ desc:'I want toの丁寧版。ビジネスでは want toより would like toを使うのが標準。',
+ examples:[
+   {en:'<hi>I would like to</hi> confirm.',ja:'確認したいのですが。'},
+   {en:'<hi>We would like</hi> a proposal.',ja:'提案書をいただきたいです。'},
+   {en:'<hi>I would like</hi> your feedback.',ja:'フィードバックをいただきたいです。'},
+ ]},
+{n:31,cat:'modal',pattern:'S + may / might + V',jp:'〜かもしれない（可能性・不確か）',
+ desc:'不確かな可能性を表す。mayはやや確信が高く（50%）、mightはより低い（30%）。',
+ examples:[
+   {en:'<hi>It may</hi> take longer.',ja:'もっとかかるかもしれません。'},
+   {en:'<hi>It might</hi> be a bug.',ja:'バグかもしれません。'},
+   {en:'<hi>May I</hi> ask?',ja:'お聞きしてもよいですか？'},
+ ]},
+{n:32,cat:'modal',pattern:"S + had better + V",jp:'〜した方がよい（強い忠告）',
+ desc:'shouldより強い勧告。状況が悪くなる可能性を示唆するときに使う。',
+ examples:[
+   {en:'<hi>You\'d better</hi> hurry.',ja:'急いだ方がいいですよ。'},
+   {en:'<hi>We\'d better</hi> check it.',ja:'確認した方がいいですよ。'},
+   {en:'<hi>You\'d better not</hi> delay.',ja:'遅らせない方がいいですよ。'},
+ ]},
+{n:33,cat:'modal',pattern:'S + need to + V',jp:'〜する必要がある',
+ desc:'必要性を表す。have toより少し柔らかいニュアンス。',
+ examples:[
+   {en:'<hi>I need to</hi> go.',ja:'行かなければなりません。'},
+   {en:'<hi>We need to</hi> fix this.',ja:'これを修正する必要があります。'},
+   {en:'<hi>Do you need to</hi> leave?',ja:'出なければなりませんか？'},
+ ]},
+{n:34,cat:'modal',pattern:'S + used to + V',jp:'以前は〜していた',
+ desc:'過去の習慣・状態を表す。今はもうそうではないというニュアンスが含まれる。',
+ examples:[
+   {en:'<hi>I used to</hi> work there.',ja:'以前はそこで働いていました。'},
+   {en:'<hi>It used to</hi> work fine.',ja:'以前はちゃんと動いていました。'},
+   {en:'<hi>We used to</hi> meet weekly.',ja:'以前は週次で会っていました。'},
+ ]},
+
+// COMPLEX (35-50)
+{n:35,cat:'complex',pattern:'If + S + V, S + will + V',jp:'もし〜なら〜する（現実的な条件）',
+ desc:'第1条件文。起こりうる現実的な条件を表す。IFのあとは現在形を使う（willは不可）。',
+ examples:[
+   {en:'<hi>If it rains</hi>, we will cancel.',ja:'雨なら中止します。'},
+   {en:'<hi>If you need help</hi>, call me.',ja:'助けが必要なら電話してください。'},
+   {en:'<hi>If it works</hi>, great.',ja:'うまくいけば、素晴らしい。'},
+ ]},
+{n:36,cat:'complex',pattern:'If + S + V-past, S + would + V',jp:'もし〜なら〜なのに（非現実の仮定）',
+ desc:'仮定法過去。現実と違う仮定を表す。beはwereを使う（If I were you）。',
+ examples:[
+   {en:'<hi>If I had time</hi>, I would join.',ja:'時間があれば、参加するのに。'},
+   {en:'<hi>If I were you</hi>, I would check.',ja:'あなたの立場なら確認するでしょう。'},
+   {en:'<hi>If we knew</hi>, we would tell you.',ja:'知っていれば、伝えるのに。'},
+ ]},
+{n:37,cat:'complex',pattern:'S + V because + S + V',jp:'〜だから〜する（理由）',
+ desc:'理由・原因を示す接続詞。becauseは強い因果関係、sinceは「〜なので」と少し柔らかい。',
+ examples:[
+   {en:'<hi>I\'m late because</hi> of traffic.',ja:'渋滞で遅れました。'},
+   {en:'<hi>We stopped because</hi> it failed.',ja:'失敗したので止めました。'},
+   {en:'<hi>Since we know</hi>, we can fix it.',ja:'わかっているので修正できます。'},
+ ]},
+{n:38,cat:'complex',pattern:'S + V when + S + V',jp:'〜のとき〜する',
+ desc:'時を示す接続詞。when節では未来のことも現在形を使う（whenのあとにwillは使えない）。',
+ examples:[
+   {en:'<hi>Call me when</hi> you arrive.',ja:'着いたら電話してください。'},
+   {en:'<hi>Check when</hi> it happens.',ja:'起きたら確認してください。'},
+   {en:'<hi>When I finish</hi>, I\'ll send it.',ja:'終わったら送ります。'},
+ ]},
+{n:39,cat:'complex',pattern:'N + who / which / that + V',jp:'〜する〜（関係代名詞）',
+ desc:'名詞を後ろから修飾する。who=人、which=物・事、that=人・物どちらでも可。',
+ examples:[
+   {en:'The person <hi>who handles</hi> this.',ja:'これを担当する人。'},
+   {en:'The data <hi>that we need</hi>.',ja:'私たちが必要なデータ。'},
+   {en:'The method <hi>which works best</hi>.',ja:'最もうまくいく方法。'},
+ ]},
+{n:40,cat:'complex',pattern:'S + V + that + S + V',jp:'〜だということを〜する',
+ desc:'think/know/say/believe/findなどの後にthat節を置く。thatは省略可能。',
+ examples:[
+   {en:'<hi>I think that</hi> it\'s correct.',ja:'正しいと思います。'},
+   {en:'<hi>I know that</hi> you\'re busy.',ja:'忙しいのはわかっています。'},
+   {en:'<hi>She said that</hi> it worked.',ja:'うまくいったと彼女は言いました。'},
+ ]},
+{n:41,cat:'complex',pattern:'S + V + O + to V',jp:'〜に〜してもらいたい',
+ desc:'want/ask/tell/need/expect + O + to Vの形。Oに動作をさせる・依頼する。',
+ examples:[
+   {en:'<hi>I want you to</hi> check it.',ja:'確認してほしいです。'},
+   {en:'<hi>Please ask her to</hi> call me.',ja:'彼女に電話するよう伝えてください。'},
+   {en:'<hi>We need you to</hi> confirm.',ja:'確認していただく必要があります。'},
+ ]},
+{n:42,cat:'complex',pattern:'S + V + O + V-ing',jp:'〜が〜しているのを〜する',
+ desc:'知覚動詞（see/hear/feel）＋O＋V-ingで「Oが〜しているのを知覚する」。',
+ examples:[
+   {en:'<hi>I heard him saying</hi> that.',ja:'彼がそう言っているのを聞きました。'},
+   {en:'<hi>I saw the system crashing</hi>.',ja:'システムがクラッシュするのを見ました。'},
+   {en:'<hi>I found it running</hi> slowly.',ja:'それが遅く動いているのに気づきました。'},
+ ]},
+{n:43,cat:'complex',pattern:'S + be + pp (+ by ...)',jp:'〜される（受動態）',
+ desc:'be動詞＋過去分詞で受動態を作る。手順書・ISO文書・報告書で多用される。',
+ examples:[
+   {en:'<hi>It was fixed</hi> yesterday.',ja:'昨日修正されました。'},
+   {en:'<hi>Records must be kept</hi> for 3 years.',ja:'記録は3年間保存されなければなりません。'},
+   {en:'<hi>It is being reviewed</hi> now.',ja:'今レビューされています。'},
+ ]},
+{n:44,cat:'complex',pattern:'S + be + Adj + enough to V',jp:'〜するのに十分〜だ',
+ desc:'程度が十分であることを示す。enough toは「〜できるくらい」というニュアンス。',
+ examples:[
+   {en:'<hi>It\'s clear enough to</hi> understand.',ja:'理解できるくらい明確です。'},
+   {en:'<hi>Is it good enough to</hi> submit?',ja:'提出できるくらい良いですか？'},
+   {en:'<hi>We have enough time to</hi> fix it.',ja:'修正する時間は十分あります。'},
+ ]},
+{n:45,cat:'complex',pattern:'S + be too + Adj to V',jp:'〜すぎて〜できない',
+ desc:'程度が過ぎて不可能であることを示す。too〜to〜は否定的な結果を表す。',
+ examples:[
+   {en:'<hi>It\'s too late to</hi> change.',ja:'変えるには遅すぎます。'},
+   {en:'<hi>It\'s too complex to</hi> explain quickly.',ja:'すぐに説明するには複雑すぎます。'},
+   {en:'<hi>I\'m too busy to</hi> join.',ja:'忙しすぎて参加できません。'},
+ ]},
+{n:46,cat:'complex',pattern:'Not only ... but also ...',jp:'〜だけでなく〜も',
+ desc:'二つの事柄を強調して並べる表現。but alsoはalsoだけでも可。',
+ examples:[
+   {en:'<hi>Not only fast but also</hi> accurate.',ja:'速いだけでなく正確でもあります。'},
+   {en:'<hi>Not only did we find</hi> it <hi>but also</hi> fixed it.',ja:'見つけただけでなく修正もしました。'},
+   {en:'<hi>Not only the process but also</hi> the team.',ja:'プロセスだけでなくチームも。'},
+ ]},
+{n:47,cat:'complex',pattern:'The more ... , the more ...',jp:'〜すればするほど〜',
+ desc:'比例関係を表す比較構文。「練習すればするほど上手くなる」のような表現。',
+ examples:[
+   {en:'<hi>The more</hi> you practice, <hi>the better</hi>.',ja:'練習すればするほど上手くなります。'},
+   {en:'<hi>The more data</hi> we have, <hi>the clearer</hi>.',ja:'データが多いほど明確です。'},
+   {en:'<hi>The earlier</hi> we start, <hi>the better</hi>.',ja:'早く始めるほど良いです。'},
+ ]},
+{n:48,cat:'complex',pattern:'S + be supposed to + V',jp:'〜することになっている',
+ desc:'ルール・予定・期待を表す。実際には守られていない場合に使われることも多い。',
+ examples:[
+   {en:'<hi>It\'s supposed to</hi> work.',ja:'動くはずなのに。'},
+   {en:'<hi>You\'re supposed to</hi> submit today.',ja:'今日提出することになっています。'},
+   {en:'<hi>We\'re supposed to</hi> meet at 3.',ja:'3時に会うことになっています。'},
+ ]},
+{n:49,cat:'complex',pattern:'S + make + O + V',jp:'〜に〜させる（使役）',
+ desc:'makeは強制的・必然的に〜させる。letは許可、haveは手配・依頼、getは何とかして〜させる。',
+ examples:[
+   {en:'<hi>That makes it</hi> complicated.',ja:'それが複雑にしています。'},
+   {en:'<hi>Let me</hi> handle it.',ja:'私が対応します。'},
+   {en:'<hi>We got the system to</hi> work.',ja:'システムを動かすことができました。'},
+ ]},
+{n:50,cat:'complex',pattern:'Either ... or ... / Neither ... nor ...',jp:'〜か〜か / 〜も〜もない',
+ desc:'二択・両方否定を表す接続詞。選択肢の提示や否定に使う。',
+ examples:[
+   {en:'<hi>Either</hi> option works.',ja:'どちらの選択肢でも大丈夫です。'},
+   {en:'<hi>Neither</hi> option is good.',ja:'どちらの選択肢も良くありません。'},
+   {en:'<hi>Either</hi> call or email me.',ja:'電話かメールをしてください。'},
+ ]},
+];
+
+// =============================================
+// STATE
+// =============================================
+let wCat='all', cCat='all', fcMode='words', fcFCat='all';
+let fcDeck=[], fcIdx=0, fcFlip=false, fcOkN=0, fcNgN=0;
+
+const CAT_INFO = {
+  func: {label:'機能語', color:'var(--pink)', dotcls:'#e91e8c'},
+  verb: {label:'動詞',   color:'var(--blue)', dotcls:'#4fc3f7'},
+  noun: {label:'名詞',   color:'var(--green)',dotcls:'#29d89e'},
+  adj:  {label:'形容詞', color:'var(--gold)', dotcls:'#f4c842'},
+  adv:  {label:'副詞・他',color:'var(--purple)',dotcls:'#a78bfa'},
+};
+const CC_CAT_INFO = {
+  basic:   {label:'基本文型', color:'var(--green)'},
+  question:{label:'疑問文',   color:'var(--blue)'},
+  tense:   {label:'時制',     color:'var(--gold)'},
+  modal:   {label:'助動詞',   color:'var(--purple)'},
+  complex: {label:'複合文',   color:'var(--pink)'},
+};
+
+// =============================================
+// TAB SWITCH
+// =============================================
+function switchTab(id, btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// =============================================
+// WORDS
+// =============================================
+function setWCat(btn){
+  document.querySelectorAll('.toolbar .fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  wCat = btn.dataset.cat;
+  renderWords();
+}
+
+function renderWords(){
+  const q = (document.getElementById('wsi')?.value||'').toLowerCase();
+  const filtered = WORDS.filter(w=>{
+    const cok = wCat==='all'||w.cat===wCat;
+    const qok = !q||w.w.toLowerCase().includes(q)||w.ja.includes(q);
+    return cok&&qok;
+  });
+  document.getElementById('wcnt').textContent = filtered.length+' 語';
+
+  // Group by category
+  const cats = wCat==='all'
+    ? ['func','verb','noun','adj','adv']
+    : [wCat];
+
+  const catLabels={func:'機能語（代名詞・前置詞・接続詞・助動詞・副詞）',verb:'動詞',noun:'名詞',adj:'形容詞',adv:'副詞・数・その他'};
+  const catColors={func:'var(--pink)',verb:'var(--blue)',noun:'var(--green)',adj:'var(--gold)',adv:'var(--purple)'};
+
+  let html = '';
+  cats.forEach(cat=>{
+    const grp = filtered.filter(w=>w.cat===cat);
+    if(!grp.length)return;
+    const ci=CAT_INFO[cat];
+    html+=`<div class="cat-header" style="color:${ci.color}">
+      <div class="cat-dot" style="background:${ci.color}"></div>
+      ${catLabels[cat]}
+      <span class="cat-count" style="background:rgba(128,128,128,.15);color:${ci.color}">${grp.length}語</span>
+    </div>
+    <div class="word-cloud">`;
+    grp.forEach(w=>{
+      const fc=w.freq||3;
+      const chipC = ci.color;
+      html+=`<div class="wchip freq-${fc}" style="--chip-c:${chipC}" onclick="toggleChip(this)">
+        <div class="chip-word">${w.w}</div>
+        <div class="chip-cat">${w.pos}</div>
+        <div class="chip-tooltip">
+          <div class="tt-word">${w.w}</div>
+          <div class="tt-pos">${w.pos} — ${CAT_INFO[w.cat]?.label||w.cat}</div>
+          <div class="tt-ja">${w.ja}</div>
+          <div class="tt-ex">${w.ex}<br><span style="color:var(--text-dim)">${w.exja}</span></div>
+        </div>
+      </div>`;
+    });
+    html+='</div>';
+  });
+  document.getElementById('wordArea').innerHTML=html;
+}
+
+function toggleChip(el){
+  document.querySelectorAll('.wchip.open').forEach(c=>{if(c!==el)c.classList.remove('open')});
+  el.classList.toggle('open');
+  // adjust tooltip position to avoid overflow
+  const tt=el.querySelector('.chip-tooltip');
+  if(tt){
+    const rect=el.getBoundingClientRect();
+    if(rect.left<120){tt.style.left='0';tt.style.transform='none';}
+    else if(rect.right>window.innerWidth-120){tt.style.left='auto';tt.style.right='0';tt.style.transform='none';}
+    else{tt.style.left='50%';tt.style.right='auto';tt.style.transform='translateX(-50%)';}
+  }
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.wchip'))document.querySelectorAll('.wchip.open').forEach(c=>c.classList.remove('open'))});
+
+// =============================================
+// CONSTRUCTIONS
+// =============================================
+function setCCat(btn){
+  document.querySelectorAll('#tab-constr .fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  cCat=btn.dataset.ccat;
+  renderCC();
+}
+function openAllCC(){
+  document.querySelectorAll('.cc').forEach(c=>c.classList.add('open'));
+}
+
+function renderCC(){
+  const filtered=CONSTRUCTIONS.filter(c=>cCat==='all'||c.cat===cCat);
+  document.getElementById('ccnt').textContent=filtered.length+' 構文';
+  document.getElementById('ccList').innerHTML=filtered.map(c=>{
+    const ci=CC_CAT_INFO[c.cat];
+    const exHtml=c.examples.map(e=>`
+      <div class="ex-block">
+        <div class="ex-en">${e.en.replace(/<hi>/g,'<span class="hi">').replace(/<\/hi>/g,'</span>')}</div>
+        <div class="ex-ja">${e.ja}</div>
+      </div>`).join('');
+    return`<div class="cc" id="cc${c.n}">
+      <div class="cc-head" onclick="toggleCC(${c.n})">
+        <span class="cc-num">${String(c.n).padStart(2,'0')}</span>
+        <span class="cc-pattern">${c.pattern}</span>
+        <span class="cc-jp">${c.jp}</span>
+        <span class="cc-cat-badge" style="background:${ci.color}22;color:${ci.color};border:1px solid ${ci.color}44">${ci.label}</span>
+        <span class="cc-arrow">▾</span>
+      </div>
+      <div class="cc-body">
+        <div class="cc-desc">${c.desc}</div>
+        ${exHtml}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleCC(n){document.getElementById('cc'+n).classList.toggle('open')}
+
+// =============================================
+// FLASHCARD
+// =============================================
+function setFCMode(btn){
+  document.querySelectorAll('.fcfb[data-mode]').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  fcMode=btn.dataset.mode;
+}
+function setFCCat(btn){
+  document.querySelectorAll('.fcfb[data-fcat]').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  fcFCat=btn.dataset.fcat;
+}
+
+function buildFCDeck(){
+  let deck=[];
+  if(fcMode==='words'||fcMode==='both'){
+    let ws=WORDS;
+    if(fcFCat!=='all')ws=ws.filter(w=>w.cat===fcFCat);
+    ws.forEach(w=>deck.push({type:'word',w}));
+  }
+  if(fcMode==='constr'||fcMode==='both'){
+    CONSTRUCTIONS.forEach(c=>deck.push({type:'constr',c}));
+  }
+  return deck.sort(()=>Math.random()-0.5);
+}
+
+function startFC(){
+  fcDeck=buildFCDeck();
+  if(!fcDeck.length)return;
+  fcIdx=0;fcOkN=0;fcNgN=0;fcFlip=false;
+  const modeLabel={words:'単語 400語',constr:'構文 50パターン',both:'単語＋構文 混合'}[fcMode];
+  document.getElementById('fcInfo').textContent=`// ${modeLabel} — ${fcDeck.length}枚`;
+  document.getElementById('fcOv').classList.add('show');
+  showFC();
+}
+function closeFC(){document.getElementById('fcOv').classList.remove('show');}
+
+function showFC(){
+  const item=fcDeck[fcIdx];
+  const isWord=item.type==='word';
+  document.getElementById('fcPf').style.width=((fcIdx+1)/fcDeck.length*100)+'%';
+  document.getElementById('fcNum').textContent=`${fcIdx+1} / ${fcDeck.length}`;
+  document.getElementById('fcOk').textContent=`✓ ${fcOkN}`;
+  document.getElementById('fcNg').textContent=`✗ ${fcNgN}`;
+  document.getElementById('fcPrev').disabled=fcIdx===0;
+  document.getElementById('fcNext').disabled=fcIdx===fcDeck.length-1;
+  document.getElementById('fcCt').textContent=`${fcIdx+1} / ${fcDeck.length}`;
+
+  if(isWord){
+    const w=item.w;
+    const ci=CAT_INFO[w.cat];
+    const tag=document.getElementById('fcCatTag');
+    tag.textContent=ci.label;
+    tag.style.cssText=`background:${ci.color}22;color:${ci.color};border:1px solid ${ci.color}44`;
+    document.getElementById('fcMain').textContent=w.w;
+    document.getElementById('fcSubt').textContent=w.pos;
+    document.getElementById('fcJa').textContent=w.ja;
+    document.getElementById('fcEx').textContent=w.ex;
+    document.getElementById('fcExJa').textContent=w.exja;
+  } else {
+    const c=item.c;
+    const ci=CC_CAT_INFO[c.cat];
+    const tag=document.getElementById('fcCatTag');
+    tag.textContent=ci.label;
+    tag.style.cssText=`background:${ci.color}22;color:${ci.color};border:1px solid ${ci.color}44`;
+    document.getElementById('fcMain').textContent=c.pattern;
+    document.getElementById('fcSubt').textContent='構文 #'+c.n;
+    document.getElementById('fcJa').textContent=c.jp;
+    document.getElementById('fcEx').textContent=c.examples[0].en.replace(/<\/?hi>/g,'');
+    document.getElementById('fcExJa').textContent=c.examples[0].ja;
+  }
+
+  fcFlip=false;
+  document.getElementById('fcCard').classList.remove('rev');
+  document.getElementById('fcBk').classList.remove('show');
+}
+
+function flipFC(){
+  fcFlip=!fcFlip;
+  document.getElementById('fcCard').classList.toggle('rev',fcFlip);
+  document.getElementById('fcBk').classList.toggle('show',fcFlip);
+}
+function markOK(){fcOkN++;fcMv(1);}
+function markNG(){fcNgN++;fcMv(1);}
+function fcMv(d){fcIdx=Math.max(0,Math.min(fcDeck.length-1,fcIdx+d));showFC();}
+function shuffleFC(){fcDeck=fcDeck.sort(()=>Math.random()-0.5);fcIdx=0;fcOkN=0;fcNgN=0;showFC();}
+
+// =============================================
+// INIT
+// =============================================
+renderWords();
+renderCC();
+</script>
+</body>
+</html>

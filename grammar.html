@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammar — ENG HUB</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Noto+Sans+JP:wght@300;400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1117;--bg2:#181c27;--bg3:#1e2335;--bg4:#252a3d;
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.16);
+  --g1:#3ecf8e;--g2:#5b8af0;--g3:#f5a623;--biz:#a78bfa;--iso:#f4c842;
+  --red:#ff6b6b;--text:#e2e4ed;--muted:#7b8099;--faint:#4a4f6a;
+  --cs:#7ba5f5;--cv:#ff8a8a;--co:#5dd6a0;--cm:#f5b84a;--cc:#c4b5fd;
+  --mono:'JetBrains Mono',monospace;--sans:'Noto Sans JP',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;min-height:100vh;display:flex;flex-direction:column}
+button{font-family:var(--sans);cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(15,17,23,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 18px;display:flex;align-items:center;gap:10px;height:50px}
+.nav-logo{font-family:var(--mono);font-size:11px;color:var(--g1);font-weight:600}
+.nav-back{padding:3px 10px;border:1px solid var(--border2);border-radius:5px;font-size:11px;color:var(--muted);transition:all .2s}
+.nav-back:hover{color:var(--g2);border-color:var(--g2)}
+.nav-title{font-size:14px;font-weight:500;flex:1}
+
+/* LAYOUT */
+.layout{display:flex;flex:1;min-height:0}
+aside{width:220px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);overflow-y:auto;position:sticky;top:50px;height:calc(100vh - 50px)}
+main{flex:1;overflow-y:auto;padding:20px 24px;max-width:860px}
+
+/* SIDEBAR */
+.sb-sec{padding:10px 0 4px}
+.sb-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--muted);padding:0 14px 5px;text-transform:uppercase}
+.sb-btn{display:flex;align-items:center;gap:8px;padding:8px 14px;border:none;background:none;color:var(--muted);width:100%;text-align:left;font-family:var(--sans);font-size:12px;cursor:pointer;transition:all .15s;border-left:2px solid transparent}
+.sb-btn:hover{color:var(--text);background:var(--bg3)}
+.sb-btn.on{border-left-color:var(--sbc,var(--g2));background:rgba(91,138,240,.08);color:var(--text)}
+.sb-btn.on .sb-num{color:var(--sbc,var(--g2))}
+.sb-num{font-family:var(--mono);font-size:10px;min-width:30px}
+
+/* PANELS */
+.panel{display:none}.panel.on{display:block}
+
+/* GRAMMAR CARD HEADER */
+.gc-header{margin-bottom:1.2rem}
+.gc-num-tag{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.1em;margin-bottom:4px}
+.gc-title-lg{font-size:1.4rem;font-weight:700;color:var(--text);margin-bottom:4px}
+.gc-subtitle{font-size:12px;color:var(--muted);margin-bottom:.8rem}
+.gc-lv{display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 8px;border-radius:3px;margin-right:4px}
+.lv-g1{background:rgba(62,207,142,.15);color:var(--g1)}
+.lv-g2{background:rgba(91,138,240,.15);color:var(--g2)}
+.lv-g3{background:rgba(245,166,35,.15);color:var(--g3)}
+.lv-biz{background:rgba(167,139,250,.15);color:var(--biz)}
+.lv-iso{background:rgba(244,200,66,.15);color:var(--iso)}
+
+/* PATTERN BOX */
+.pattern-box{background:var(--bg3);border-left:3px solid var(--g2);border-radius:0 6px 6px 0;padding:10px 14px;margin-bottom:1.2rem;font-family:var(--mono);font-size:12px;color:var(--g1);line-height:1.9}
+.pattern-note{font-size:11px;color:var(--muted);margin-top:4px;font-family:var(--sans)}
+
+/* EXPLANATION */
+.explanation{font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:1.2rem;padding:10px 14px;background:var(--bg2);border-radius:6px;border:1px solid var(--border)}
+.explanation strong{color:var(--text)}
+
+/* LEGEND */
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.leg-item{font-size:10px;display:flex;align-items:center;gap:3px;font-family:var(--mono)}
+.leg-dot{width:8px;height:8px;border-radius:2px}
+
+/* SENTENCE ANALYSIS */
+.sent-block{margin-bottom:1.2rem}
+.sent-block-title{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.sent-row{background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:12px;margin-bottom:7px}
+.sent-en{font-family:var(--mono);font-size:13px;line-height:2.4;margin-bottom:5px}
+.sent-ipa{font-family:var(--mono);font-size:10px;color:var(--g1);margin-bottom:4px}
+.sent-ja{font-size:12px;color:var(--muted);line-height:1.6}
+.s{color:var(--cs);border-bottom:2px solid var(--cs)}
+.v{color:var(--cv);border-bottom:2px solid var(--cv)}
+.o{color:var(--co);border-bottom:2px solid var(--co)}
+.m{color:var(--cm);border-bottom:2px solid var(--cm)}
+.c{color:var(--cc);border-bottom:2px solid var(--cc)}
+
+/* CAUTION */
+.caution{font-size:12px;color:var(--g3);padding:8px 10px;background:rgba(245,166,35,.08);border-radius:6px;margin-top:10px;line-height:1.8}
+
+/* CONTEXT BOX */
+.ctx-box{padding:10px 14px;border-radius:6px;margin-bottom:1rem;font-size:12px;line-height:1.8}
+.ctx-iso{background:rgba(244,200,66,.1);border:1px solid rgba(244,200,66,.25);color:var(--iso)}
+.ctx-biz{background:rgba(91,138,240,.1);border:1px solid rgba(91,138,240,.25);color:var(--g2)}
+.ctx-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px;opacity:.8}
+
+/* COMPARE TABLE */
+.cmp-table{width:100%;border-collapse:collapse;margin-bottom:1.2rem;font-size:12px}
+.cmp-table th{background:var(--bg3);padding:7px 10px;text-align:left;color:var(--muted);font-weight:400;font-family:var(--mono);font-size:9px;letter-spacing:.08em;border:1px solid var(--border)}
+.cmp-table td{padding:8px 10px;border:1px solid var(--border);color:var(--text);background:var(--bg2);vertical-align:top;line-height:1.7}
+.cmp-table tr:hover td{background:var(--bg3)}
+
+hr{border:none;border-top:1px solid var(--border);margin:1.2rem 0}
+@media(max-width:700px){aside{display:none}main{padding:14px}}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <a class="nav-back" href="index.html">&larr; HUB</a>
+  <span class="nav-logo">// ENG-HUB</span>
+  <span class="nav-title">Grammar &mdash; 文法解説</span>
+</div>
+
+<div class="layout">
+<aside>
+  <div class="sb-sec">
+    <div class="sb-lbl">&#x4E2D;1 Foundation</div>
+    <button class="sb-btn on" style="--sbc:var(--g1)" onclick="show('g01',this)"><span class="sb-num">G01</span>be&#x52D5;&#x8A5E;</button>
+    <button class="sb-btn" style="--sbc:var(--g1)" onclick="show('g02',this)"><span class="sb-num">G02</span>&#x4E00;&#x822C;&#x52D5;&#x8A5E;</button>
+    <button class="sb-btn" style="--sbc:var(--g1)" onclick="show('g03',this)"><span class="sb-num">G03</span>3&#x5358;&#x73FE;-s</button>
+    <button class="sb-btn" style="--sbc:var(--g1)" onclick="show('g04',this)"><span class="sb-num">G04</span>&#x52A9;&#x52D5;&#x8A5E; can</button>
+    <button class="sb-btn" style="--sbc:var(--g1)" onclick="show('g05',this)"><span class="sb-num">G05</span>&#x547D;&#x4EE4;&#x6587;</button>
+    <button class="sb-btn" style="--sbc:var(--g1)" onclick="show('g06',this)"><span class="sb-num">G06</span>&#x758F;&#x554F;&#x8A5E;</button>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-lbl">&#x4E2D;2 Intermediate</div>
+    <button class="sb-btn" style="--sbc:var(--g2)" onclick="show('g07',this)"><span class="sb-num">G07</span>&#x904E;&#x53BB;&#x5F62;</button>
+    <button class="sb-btn" style="--sbc:var(--g2)" onclick="show('g08',this)"><span class="sb-num">G08</span>&#x73FE;&#x5728;&#x9032;&#x884C;&#x5F62;</button>
+    <button class="sb-btn" style="--sbc:var(--g2)" onclick="show('g09',this)"><span class="sb-num">G09</span>&#x672A;&#x6765;&#x5F62;</button>
+    <button class="sb-btn" style="--sbc:var(--g2)" onclick="show('g10',this)"><span class="sb-num">G10</span>must/should</button>
+    <button class="sb-btn" style="--sbc:var(--g2)" onclick="show('g11',this)"><span class="sb-num">G11</span>&#x4E0D;&#x5B9A;&#x8A5E;</button>
+    <button class="sb-btn" style="--sbc:var(--g2)" onclick="show('g12',this)"><span class="sb-num">G12</span>&#x52D5;&#x540D;&#x8A5E;</button>
+    <button class="sb-btn" style="--sbc:var(--g2)" onclick="show('g13',this)"><span class="sb-num">G13</span>&#x6BD4;&#x8F03;&#x8868;&#x73FE;</button>
+    <button class="sb-btn" style="--sbc:var(--g2)" onclick="show('g14',this)"><span class="sb-num">G14</span>There is/are</button>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-lbl">&#x4E2D;3 Advanced</div>
+    <button class="sb-btn" style="--sbc:var(--g3)" onclick="show('g15',this)"><span class="sb-num">G15</span>&#x73FE;&#x5728;&#x5B8C;&#x4E86;&#x5F62;</button>
+    <button class="sb-btn" style="--sbc:var(--g3)" onclick="show('g16',this)"><span class="sb-num">G16</span>&#x53D7;&#x52D5;&#x614B;</button>
+    <button class="sb-btn" style="--sbc:var(--g3)" onclick="show('g17',this)"><span class="sb-num">G17</span>&#x95A2;&#x4FC2;&#x4EE3;&#x540D;&#x8A5E;</button>
+    <button class="sb-btn" style="--sbc:var(--g3)" onclick="show('g18',this)"><span class="sb-num">G18</span>&#x5206;&#x8A5E;&#x4FEE;&#x98FE;</button>
+    <button class="sb-btn" style="--sbc:var(--g3)" onclick="show('g19',this)"><span class="sb-num">G19</span>&#x9593;&#x63A5;&#x7591;&#x554F;&#x6587;</button>
+    <button class="sb-btn" style="--sbc:var(--g3)" onclick="show('g20',this)"><span class="sb-num">G20</span>&#x4EEE;&#x5B9A;&#x6CD5;</button>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-lbl">Business / ISO</div>
+    <button class="sb-btn" style="--sbc:var(--biz)" onclick="show('gb01',this)"><span class="sb-num">B01</span>&#x52A9;&#x52D5;&#x8A5E;&#x5B8C;&#x5168;&#x7248;</button>
+    <button class="sb-btn" style="--sbc:var(--biz)" onclick="show('gb02',this)"><span class="sb-num">B02</span>&#x53D7;&#x52D5;&#x614B;&#x5FDC;&#x7528;</button>
+    <button class="sb-btn" style="--sbc:var(--biz)" onclick="show('gb03',this)"><span class="sb-num">B03</span>&#x4E01;&#x5BE7;&#x306A;&#x4F9D;&#x983C;</button>
+    <button class="sb-btn" style="--sbc:var(--iso)" onclick="show('gb04',this)"><span class="sb-num">B04</span>ISO shall/must</button>
+    <button class="sb-btn" style="--sbc:var(--biz)" onclick="show('gb05',this)"><span class="sb-num">B05</span>&#x6761;&#x4EF6;&#x6587;</button>
+    <button class="sb-btn" style="--sbc:var(--biz)" onclick="show('gb06',this)"><span class="sb-num">B06</span>&#x30E1;&#x30FC;&#x30EB;&#x6587;&#x578B;</button>
+  </div>
+</aside>
+
+<main>
+
+<!-- LEGEND (always visible) -->
+<div class="legend" style="margin-bottom:16px">
+  <div class="leg-item"><div class="leg-dot" style="background:var(--cs)"></div><span style="color:var(--cs)">S &#x4E3B;&#x8A9E;</span></div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--cv)"></div><span style="color:var(--cv)">V &#x52D5;&#x8A5E;</span></div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--co)"></div><span style="color:var(--co)">O &#x76EE;&#x7684;&#x8A9E;/&#x88DC;&#x8A9E;</span></div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--cm)"></div><span style="color:var(--cm)">M &#x4FEE;&#x98FE;&#x8A9E;</span></div>
+  <div class="leg-item"><div class="leg-dot" style="background:var(--cc)"></div><span style="color:var(--cc)">C &#x63A5;&#x7D9A;&#x8A5E;&#x7BC0;</span></div>
+</div>
+
+<!-- ===== G01 ===== -->
+<div class="panel on" id="g01">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 01</div>
+    <div class="gc-title-lg">be&#x52D5;&#x8A5E; &mdash; am / is / are</div>
+    <span class="gc-lv lv-g1">&#x4E2D;1</span>
+  </div>
+  <div class="explanation">&#x82F1;&#x8A9E;&#x306E;&#x6587;&#x306E;&#x57FA;&#x672C;&#x3002;&#x300C;&#x301C;&#x3067;&#x3059;&#x300D;&#x300C;&#x301C;&#x306B;&#x3044;&#x308B;&#x30FB;&#x3042;&#x308B;&#x300D;&#x3092;&#x8868;&#x3059;&#x3002;&#x4E3B;&#x8A9E;&#x306B;&#x3088;&#x3063;&#x3066;&#x5F62;&#x304C;&#x5909;&#x308F;&#x308B;&#x3002;<br><strong>I &rarr; am &#x3000;He/She/It &rarr; is &#x3000;You/We/They/&#x8907;&#x6570; &rarr; are</strong></div>
+  <div class="pattern-box">&#x4E3B;&#x8A9E; + be&#x52D5;&#x8A5E; + &#xFF5E;<div class="pattern-note">&#x5426;&#x5B9A;&#x6587;&#xFF1A;am/is/are + not &#x3000;&#x7591;&#x554F;&#x6587;&#xFF1A;be&#x52D5;&#x8A5E; + &#x4E3B;&#x8A9E; + &#xFF5E;?</div></div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="s">I</span> <span class="v">am</span> <span class="o">a student</span>.</div><div class="sent-ipa">/a&#x26A1; &aelig;m &schwa; &#x2C8;stju&#x2D0;d&schwa;nt/</div><div class="sent-ja">&#x79C1;&#x306F;&#x5B66;&#x751F;&#x3067;&#x3059;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">She</span> <span class="v">is</span> <span class="o">kind</span>.</div><div class="sent-ipa">/&#x283;i&#x2D0; &#x26A1;z ka&#x26A1;nd/</div><div class="sent-ja">&#x5F7C;&#x5973;&#x306F;&#x89AA;&#x5207;&#x3067;&#x3059;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">They</span> <span class="v">are</span> <span class="o">friends</span>.</div><div class="sent-ipa">/&#xF0;e&#x26A1; &#x251;&#x2D0;r frendz/</div><div class="sent-ja">&#x5F7C;&#x3089;&#x306F;&#x53CB;&#x9054;&#x3067;&#x3059;&#x3002;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; &#x5426;&#x5B9A;&#x6587;&#xFF1A;I am not / She is not (isn&#x2019;t) / They are not (aren&#x2019;t)&#x3000;&#x7591;&#x554F;&#x6587;&#xFF1A;Are you&#xFF5E;? / Is she&#xFF5E;?</div>
+</div>
+
+<!-- ===== G02 ===== -->
+<div class="panel" id="g02">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 02</div>
+    <div class="gc-title-lg">&#x4E00;&#x822C;&#x52D5;&#x8A5E;&#x306E;&#x6587;</div>
+    <span class="gc-lv lv-g1">&#x4E2D;1</span>
+  </div>
+  <div class="explanation">be&#x52D5;&#x8A5E;&#x4EE5;&#x5916;&#x306E;&#x52D5;&#x8A5E;&#x3092;&#x300C;&#x4E00;&#x822C;&#x52D5;&#x8A5E;&#x300D;&#x3068;&#x3044;&#x3046;&#x3002;&#x300C;&#x3059;&#x308B;&#x30FB;&#x98DF;&#x3079;&#x308B;&#x30FB;&#x884C;&#x304F;&#x300D;&#x306A;&#x3069;&#x52D5;&#x4F5C;&#x3084;&#x72B6;&#x614B;&#x3092;&#x8868;&#x3059;&#x3002;<br><strong>&#x7591;&#x554F;&#x6587;&#xFF1A;Do/Does&#xFF5E;? &#x3000;&#x5426;&#x5B9A;&#x6587;&#xFF1A;do not / does not</strong></div>
+  <div class="pattern-box">&#x4E3B;&#x8A9E; + &#x52D5;&#x8A5E;&#xFF08;&#x539F;&#x5F62;&#xFF09; + &#xFF5E;</div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="s">I</span> <span class="v">play</span> <span class="o">soccer</span> <span class="m">every day</span>.</div><div class="sent-ipa">/a&#x26A1; ple&#x26A1; &#x2C8;s&#x252;k&schwa;r &#x2C8;evri de&#x26A1;/</div><div class="sent-ja">&#x6BCE;&#x65E5;&#x30B5;&#x30C3;&#x30AB;&#x30FC;&#x3092;&#x3057;&#x307E;&#x3059;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="v">Do</span> <span class="s">you</span> <span class="v">like</span> <span class="o">music</span>?</div><div class="sent-ipa">/du&#x2D0; ju&#x2D0; la&#x26A1;k &#x2C8;mju&#x2D0;z&#x26A1;k/</div><div class="sent-ja">&#x97F3;&#x697D;&#x306F;&#x597D;&#x304D;&#x3067;&#x3059;&#x304B;&#xFF1F;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; &#x4E09;&#x4EBA;&#x79F0;&#x5358;&#x6570;&#xFF08;he/she/it&#xFF09;&#x306E;&#x73FE;&#x5728;&#x5F62;&#x306B;&#x306F;&#x52D5;&#x8A5E;&#x306B;-s&#x3092;&#x3064;&#x3051;&#x308B;&#xFF08;G03&#x53C2;&#x7167;&#xFF09;</div>
+</div>
+
+<!-- ===== G03 ===== -->
+<div class="panel" id="g03">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 03</div>
+    <div class="gc-title-lg">&#x4E09;&#x4EBA;&#x79F0;&#x5358;&#x6570;&#x73FE;&#x5728;&#xFF083&#x5358;&#x73FE;&#x306E;-s&#xFF09;</div>
+    <span class="gc-lv lv-g1">&#x4E2D;1</span>
+  </div>
+  <div class="explanation">&#x4E3B;&#x8A9E;&#x304C;he/she/it&#xFF08;&#x307E;&#x305F;&#x306F;&#x5358;&#x6570;&#x540D;&#x8A5E;&#xFF09;&#x306E;&#x3068;&#x304D;&#x3001;&#x4E00;&#x822C;&#x52D5;&#x8A5E;&#x306B;-s&#x307E;&#x305F;&#x306F;-es&#x3092;&#x3064;&#x3051;&#x308B;&#x3002;<br><strong>play&rarr;plays &#x3000;go&rarr;goes &#x3000;study&rarr;studies&#xFF08;y&rarr;ies&#xFF09; &#x3000;have&rarr;has</strong></div>
+  <div class="pattern-box">He/She/It + &#x52D5;&#x8A5E;-s/es + &#xFF5E;</div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="s">She</span> <span class="v">plays</span> <span class="o">the piano</span>.</div><div class="sent-ipa">/&#x283;i&#x2D0; ple&#x26A1;z &#xF0;&schwa; pi&#x2C8;&aelig;n&schwa;&#x28A;/</div><div class="sent-ja">&#x5F7C;&#x5973;&#x306F;&#x30D4;&#x30A2;&#x30CE;&#x3092;&#x5F3E;&#x304D;&#x307E;&#x3059;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="v">Does</span> <span class="s">he</span> <span class="v">study</span> <span class="o">English</span>?</div><div class="sent-ipa">/d&#x28C;z hi&#x2D0; &#x2C8;st&#x28C;di &#x2C8;&#x26A1;&#x14B;&#x261;l&#x26A1;&#x283;/</div><div class="sent-ja">&#x5F7C;&#x306F;&#x82F1;&#x8A9E;&#x3092;&#x52C9;&#x5F37;&#x3057;&#x307E;&#x3059;&#x304B;&#xFF1F;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; &#x5426;&#x5B9A;&#x6587;&#x306F;does not&#xFF08;doesn&#x2019;t&#xFF09;+ &#x52D5;&#x8A5E;&#x306E;&#x539F;&#x5F62;&#x3002;does&#x3092;&#x4F7F;&#x3063;&#x305F;&#x3089;&#x52D5;&#x8A5E;&#x306F;&#x5FC5;&#x305A;&#x539F;&#x5F62;&#x306B;&#x623B;&#x308B;&#xFF01;</div>
+</div>
+
+<!-- ===== G04 ===== -->
+<div class="panel" id="g04">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 04</div>
+    <div class="gc-title-lg">&#x52A9;&#x52D5;&#x8A5E; can&#xFF08;&#xFF5E;&#x3067;&#x304D;&#x308B;&#xFF09;</div>
+    <span class="gc-lv lv-g1">&#x4E2D;1</span>
+  </div>
+  <div class="explanation">&#x300C;&#xFF5E;&#x3067;&#x304D;&#x308B;&#x300D;&#x3068;&#x3044;&#x3046;&#x80FD;&#x529B;&#x3092;&#x8868;&#x3059;&#x3002;can&#x306E;&#x5F8C;&#x306F;&#x5FC5;&#x305A;&#x52D5;&#x8A5E;&#x306E;&#x539F;&#x5F62;&#x3002;&#x4E3B;&#x8A9E;&#x304C;&#x4F55;&#x3067;&#x3082;&#x5F62;&#x306F;&#x5909;&#x308F;&#x3089;&#x306A;&#x3044;&#x3002;</div>
+  <div class="pattern-box">&#x4E3B;&#x8A9E; + can + &#x52D5;&#x8A5E;&#x306E;&#x539F;&#x5F62;</div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="s">I</span> <span class="v">can swim</span> <span class="m">fast</span>.</div><div class="sent-ipa">/a&#x26A1; k&aelig;n sw&#x26A1;m f&#x251;&#x2D0;st/</div><div class="sent-ja">&#x901F;&#x304F;&#x6CF3;&#x3052;&#x307E;&#x3059;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="v">Can</span> <span class="s">you</span> <span class="v">speak</span> <span class="o">Japanese</span>?</div><div class="sent-ipa">/k&aelig;n ju&#x2D0; spi&#x2D0;k &#x2CC;d&#x292;&aelig;p&schwa;&#x2C8;ni&#x2D0;z/</div><div class="sent-ja">&#x65E5;&#x672C;&#x8A9E;&#x304C;&#x8A71;&#x305B;&#x307E;&#x3059;&#x304B;&#xFF1F;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; &#x5426;&#x5B9A;&#x306F;cannot&#xFF08;can&#x2019;t&#xFF09;&#x3002;&#x300C;&#x3057;&#x3066;&#x3082;&#x3044;&#x3044;&#x300D;&#xFF08;&#x8A31;&#x53EF;&#xFF09;&#x306E;&#x610F;&#x5473;&#x3067;&#x3082;&#x4F7F;&#x3046;&#xFF1A;You can go now.</div>
+</div>
+
+<!-- ===== G05 ===== -->
+<div class="panel" id="g05">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 05</div>
+    <div class="gc-title-lg">&#x547D;&#x4EE4;&#x6587;</div>
+    <span class="gc-lv lv-g1">&#x4E2D;1</span>
+  </div>
+  <div class="explanation">&#x300C;&#xFF5E;&#x3057;&#x306A;&#x3055;&#x3044;&#x30FB;&#xFF5E;&#x3057;&#x3066;&#x304F;&#x3060;&#x3055;&#x3044;&#x300D;&#x3068;&#x3044;&#x3046;&#x547D;&#x4EE4;&#x30FB;&#x4F9D;&#x983C;&#x3092;&#x8868;&#x3059;&#x3002;&#x4E3B;&#x8A9E;&#xFF08;You&#xFF09;&#x3092;&#x7701;&#x304D;&#x3001;&#x52D5;&#x8A5E;&#x306E;&#x539F;&#x5F62;&#x3067;&#x59CB;&#x3081;&#x308B;&#x3002;<br><strong>&#x5426;&#x5B9A;&#x547D;&#x4EE4;&#x6587;&#xFF1A;Don&#x2019;t + &#x52D5;&#x8A5E;&#x306E;&#x539F;&#x5F62;</strong></div>
+  <div class="pattern-box">&#x52D5;&#x8A5E;&#x306E;&#x539F;&#x5F62; + &#xFF5E;</div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="v">Open</span> <span class="o">your book</span>.</div><div class="sent-ipa">/&#x2C8;&schwa;&#x28A;p&schwa;n j&#x254;&#x2D0;r b&#x28A;k/</div><div class="sent-ja">&#x672C;&#x3092;&#x958B;&#x3051;&#x306A;&#x3055;&#x3044;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="v">Don&#x2019;t run</span> <span class="m">in the hallway</span>.</div><div class="sent-ipa">/d&schwa;&#x28A;nt r&#x28C;n &#x26A1;n &#xF0;&schwa; &#x2C8;h&#x254;&#x2D0;lwe&#x26A1;/</div><div class="sent-ja">&#x5ECA;&#x4E0B;&#x3092;&#x8D70;&#x3063;&#x3066;&#x306F;&#x3044;&#x3051;&#x307E;&#x305B;&#x3093;&#x3002;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; Please&#xFF5E;&#x3067;&#x4E01;&#x5BE7;&#x306A;&#x4F9D;&#x983C;&#xFF1A;Please sit down. &#x3000;Let&#x2019;s&#xFF5E;&#x3067;&#x300C;&#xFF5E;&#x3057;&#x307E;&#x3057;&#x3087;&#x3046;&#x300D;</div>
+</div>
+
+<!-- ===== G06 ===== -->
+<div class="panel" id="g06">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 06</div>
+    <div class="gc-title-lg">&#x758F;&#x554F;&#x8A5E;&#xFF08;What / Who / Where / When / Why / How&#xFF09;</div>
+    <span class="gc-lv lv-g1">&#x4E2D;1</span>
+  </div>
+  <div class="explanation">&#x300C;&#x4F55;&#x30FB;&#x8AB0;&#x30FB;&#x3069;&#x3053;&#x30FB;&#x3044;&#x3064;&#x30FB;&#x306A;&#x305C;&#x30FB;&#x3069;&#x306E;&#x3088;&#x3046;&#x306B;&#x300D;&#x3092;&#x5C0B;&#x306D;&#x308B;&#x8A00;&#x8449;&#x3002;&#x6587;&#x306E;&#x6700;&#x521D;&#x306B;&#x7F6E;&#x304F;&#x3002;</div>
+  <div class="pattern-box">&#x758F;&#x554F;&#x8A5E; + do/does/be&#x52D5;&#x8A5E; + &#x4E3B;&#x8A9E; + &#x52D5;&#x8A5E;&#xFF5E;?</div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="c">What</span> <span class="v">do</span> <span class="s">you</span> <span class="v">want</span>?</div><div class="sent-ipa">/w&#x252;t du&#x2D0; ju&#x2D0; w&#x252;nt/</div><div class="sent-ja">&#x4F55;&#x304C;&#x6B32;&#x3057;&#x3044;&#x3067;&#x3059;&#x304B;&#xFF1F;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="c">Where</span> <span class="v">does</span> <span class="s">she</span> <span class="v">live</span>?</div><div class="sent-ipa">/we&schwa;r d&#x28C;z &#x283;i&#x2D0; l&#x26A1;v/</div><div class="sent-ja">&#x5F7C;&#x5973;&#x306F;&#x3069;&#x3053;&#x306B;&#x4F4F;&#x3093;&#x3067;&#x3044;&#x307E;&#x3059;&#x304B;&#xFF1F;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="c">How</span> <span class="v">do</span> <span class="s">you</span> <span class="v">go</span> <span class="m">to school</span>?</div><div class="sent-ipa">/ha&#x28A; du&#x2D0; ju&#x2D0; g&schwa;&#x28A; tu&#x2D0; sku&#x2D0;l/</div><div class="sent-ja">&#x3069;&#x3084;&#x3063;&#x3066;&#x5B66;&#x6821;&#x306B;&#x884C;&#x304D;&#x307E;&#x3059;&#x304B;&#xFF1F;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; How many&#xFF08;&#x3044;&#x304F;&#x3064;&#xFF09;/ How much&#xFF08;&#x3044;&#x304F;&#x3089;&#xFF09;/ How old&#xFF08;&#x4F55;&#x6B73;&#xFF09;/ How long&#xFF08;&#x3069;&#x306E;&#x304F;&#x3089;&#x3044;&#xFF09;&#x306A;&#x3069;&#x3082;&#x91CD;&#x8981;</div>
+</div>
+
+<!-- ===== G07 ===== -->
+<div class="panel" id="g07">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 07</div>
+    <div class="gc-title-lg">&#x904E;&#x53BB;&#x5F62;&#xFF08;&#x4E00;&#x822C;&#x52D5;&#x8A5E;&#xFF09;</div>
+    <span class="gc-lv lv-g2">&#x4E2D;2</span>
+  </div>
+  <div class="explanation">&#x904E;&#x53BB;&#x306E;&#x51FA;&#x6765;&#x4E8B;&#x3092;&#x8868;&#x3059;&#x3002;&#x898F;&#x5247;&#x52D5;&#x8A5E;&#x306F;-ed&#x3092;&#x3064;&#x3051;&#x308B;&#x3002;&#x4E0D;&#x898F;&#x5247;&#x52D5;&#x8A5E;&#x306F;&#x500B;&#x5225;&#x306B;&#x6697;&#x8A18;&#x3002;<br><strong>&#x7591;&#x554F;&#x6587;&#xFF1A;Did&#xFF5E;? &#x3000;&#x5426;&#x5B9A;&#x6587;&#xFF1A;did not&#xFF08;didn&#x2019;t&#xFF09;+ &#x52D5;&#x8A5E;&#x539F;&#x5F62;</strong></div>
+  <div class="pattern-box">&#x4E3B;&#x8A9E; + &#x52D5;&#x8A5E;&#x306E;&#x904E;&#x53BB;&#x5F62; + &#xFF5E;</div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="s">I</span> <span class="v">visited</span> <span class="o">Kyoto</span> <span class="m">last year</span>.</div><div class="sent-ipa">/a&#x26A1; &#x2C8;v&#x26A1;z&#x26A1;t&#x26A1;d ki&#x2C8;&schwa;&#x28A;t&schwa;&#x28A; l&#x251;&#x2D0;st j&#x26A1;&schwa;r/</div><div class="sent-ja">&#x53BB;&#x5E74;&#x4EAC;&#x90FD;&#x3092;&#x8A2A;&#x308C;&#x307E;&#x3057;&#x305F;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">She</span> <span class="v">went</span> <span class="m">to the library</span>.</div><div class="sent-ipa">/&#x283;i&#x2D0; went tu&#x2D0; &#xF0;&schwa; &#x2C8;la&#x26A1;br&schwa;ri/</div><div class="sent-ja">&#x56F3;&#x66F8;&#x9928;&#x306B;&#x884C;&#x304D;&#x307E;&#x3057;&#x305F;&#x3002;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; &#x91CD;&#x8981;&#x306A;&#x4E0D;&#x898F;&#x5247;&#x5909;&#x5316;&#xFF1A;go&rarr;went / see&rarr;saw / take&rarr;took / eat&rarr;ate / write&rarr;wrote / have&rarr;had / come&rarr;came / make&rarr;made</div>
+</div>
+
+<!-- ===== G08 ===== -->
+<div class="panel" id="g08">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 08</div>
+    <div class="gc-title-lg">&#x73FE;&#x5728;&#x9032;&#x884C;&#x5F62;</div>
+    <span class="gc-lv lv-g2">&#x4E2D;2</span>
+  </div>
+  <div class="explanation">&#x300C;&#x4ECA;&#xFF5E;&#x3057;&#x3066;&#x3044;&#x308B;&#x300D;&#x3068;&#x3044;&#x3046;&#x3001;&#x4ECA;&#x307E;&#x3055;&#x306B;&#x9032;&#x884C;&#x4E2D;&#x306E;&#x52D5;&#x4F5C;&#x3092;&#x8868;&#x3059;&#x3002;be&#x52D5;&#x8A5E; + &#x52D5;&#x8A5E;-ing&#x306E;&#x5F62;&#x3002;</div>
+  <div class="pattern-box">&#x4E3B;&#x8A9E; + be&#x52D5;&#x8A5E; + &#x52D5;&#x8A5E;-ing<div class="pattern-note">-ing&#x306E;&#x4F5C;&#x308A;&#x65B9;&#xFF1A;run&rarr;running&#xFF08;&#x8A9E;&#x672B;&#x5B50;&#x97F3;&#x91CD;&#x306D;&#xFF09;/ make&rarr;making&#xFF08;e&#x8131;&#x843D;&#xFF09;/ study&rarr;studying</div></div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="s">I</span> <span class="v">am studying</span> <span class="m">now</span>.</div><div class="sent-ipa">/a&#x26A1; &aelig;m &#x2C8;st&#x28C;di&#x26A1;&#x14B; na&#x28A;/</div><div class="sent-ja">&#x4ECA;&#x52C9;&#x5F37;&#x3057;&#x3066;&#x3044;&#x307E;&#x3059;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">They</span> <span class="v">are playing</span> <span class="o">soccer</span>.</div><div class="sent-ipa">/&#xF0;e&#x26A1; &#x251;&#x2D0;r &#x2C8;ple&#x26A1;&#x26A1;&#x14B; &#x2C8;s&#x252;k&schwa;r/</div><div class="sent-ja">&#x30B5;&#x30C3;&#x30AB;&#x30FC;&#x3092;&#x3057;&#x3066;&#x3044;&#x307E;&#x3059;&#x3002;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; &#x72B6;&#x614B;&#x52D5;&#x8A5E;&#xFF08;know / have / need / like&#xFF09;&#x306F;&#x901A;&#x5E38;&#x9032;&#x884C;&#x5F62;&#x306B;&#x3057;&#x306A;&#x3044;&#x3002;</div>
+</div>
+
+<!-- ===== G09 ===== -->
+<div class="panel" id="g09">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 09</div>
+    <div class="gc-title-lg">&#x672A;&#x6765;&#x5F62;&#xFF08;will / be going to&#xFF09;</div>
+    <span class="gc-lv lv-g2">&#x4E2D;2</span>
+  </div>
+  <div class="explanation">&#x3053;&#x308C;&#x304B;&#x3089;&#x306E;&#x3053;&#x3068;&#x3092;&#x8868;&#x3059;&#x3002;<br><strong>will</strong>&#xFF1A;&#x305D;&#x306E;&#x5834;&#x3067;&#x6C7A;&#x3081;&#x305F;&#x610F;&#x5FD7;&#x30FB;&#x4E88;&#x6E2C;<br><strong>be going to</strong>&#xFF1A;&#x524D;&#x304B;&#x3089;&#x8A08;&#x753B;&#x3057;&#x3066;&#x3044;&#x305F;&#x3053;&#x3068;</div>
+  <div class="pattern-box">&#x4E3B;&#x8A9E; + will + &#x52D5;&#x8A5E;&#x539F;&#x5F62;<br>&#x4E3B;&#x8A9E; + be going to + &#x52D5;&#x8A5E;&#x539F;&#x5F62;</div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="s">I</span> <span class="v">will help</span> <span class="s">you</span>.</div><div class="sent-ipa">/a&#x26A1; w&#x26A1;l help ju&#x2D0;/</div><div class="sent-ja">&#xFF08;&#x4ECA;&#x6C7A;&#x3081;&#x305F;&#xFF09;&#x624B;&#x4F1D;&#x3044;&#x307E;&#x3059;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">We</span> <span class="v">are going to visit</span> <span class="o">Nara</span> <span class="m">tomorrow</span>.</div><div class="sent-ipa">/wi&#x2D0; &#x251;&#x2D0;r &#x2C8;g&schwa;&#x28A;&#x26A1;&#x14B; tu&#x2D0; &#x2C8;v&#x26A1;z&#x26A1;t &#x2C8;n&#x251;&#x2D0;r&schwa;/</div><div class="sent-ja">&#xFF08;&#x8A08;&#x753B;&#x901A;&#x308A;&#xFF09;&#x660E;&#x65E5;&#x5948;&#x826F;&#x3092;&#x8A2A;&#x308C;&#x307E;&#x3059;&#x3002;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; Will you&#xFF5E;?&#x3067;&#x4F9D;&#x983C;&#x3092;&#x8868;&#x305B;&#x308B;&#x3002;&#x5426;&#x5B9A;&#x306F;will not&#xFF08;won&#x2019;t&#xFF09;</div>
+</div>
+
+<!-- ===== G10 ===== -->
+<div class="panel" id="g10">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 10</div>
+    <div class="gc-title-lg">&#x52A9;&#x52D5;&#x8A5E; must / have to / should</div>
+    <span class="gc-lv lv-g2">&#x4E2D;2</span>
+  </div>
+  <div class="explanation"><strong>must</strong>&#xFF1A;&#x5F37;&#x3044;&#x7FA9;&#x52D9;&#x300C;&#xFF5E;&#x3057;&#x306A;&#x3051;&#x308C;&#x3070;&#x306A;&#x3089;&#x306A;&#x3044;&#x300D;<br><strong>have to</strong>&#xFF1A;&#x5FC5;&#x8981;&#x300C;&#xFF5E;&#x3057;&#x306A;&#x3051;&#x308C;&#x3070;&#x306A;&#x3089;&#x306A;&#x3044;&#x300D;&#xFF08;&#x5916;&#x7684;&#x8981;&#x56E0;&#xFF09;<br><strong>should</strong>&#xFF1A;&#x30A2;&#x30C9;&#x30D0;&#x30A4;&#x30B9;&#x300C;&#xFF5E;&#x3059;&#x3079;&#x304D;&#x3060;&#x300D;</div>
+  <div class="pattern-box">&#x4E3B;&#x8A9E; + must/have to/should + &#x52D5;&#x8A5E;&#x539F;&#x5F62;</div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="s">You</span> <span class="v">must wear</span> <span class="o">a seatbelt</span>.</div><div class="sent-ipa">/ju&#x2D0; m&#x28C;st we&schwa;r &schwa; &#x2C8;si&#x2D0;tbelt/</div><div class="sent-ja">&#x30B7;&#x30FC;&#x30C8;&#x30D9;&#x30EB;&#x30C8;&#x3092;&#x7740;&#x7528;&#x3057;&#x306A;&#x3051;&#x308C;&#x3070;&#x306A;&#x308A;&#x307E;&#x305B;&#x3093;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">You</span> <span class="v">should get</span> <span class="m">enough sleep</span>.</div><div class="sent-ipa">/ju&#x2D0; &#x283;&#x28A;d &#x261;et &#x26A1;&#x2C8;n&#x28C;f sli&#x2D0;p/</div><div class="sent-ja">&#x5341;&#x5206;&#x306A;&#x7761;&#x7720;&#x3092;&#x3068;&#x308B;&#x3079;&#x304D;&#x3067;&#x3059;&#x3002;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; must not&#xFF08;&#x7981;&#x6B62;&#xFF09;&#x2260; don&#x2019;t have to&#xFF08;&#x3057;&#x306A;&#x304F;&#x3066;&#x3044;&#x3044;&#xFF09;&#x3002;&#x5927;&#x304D;&#x306A;&#x9055;&#x3044;&#xFF01;</div>
+</div>
+
+<!-- ===== G11 ===== -->
+<div class="panel" id="g11">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 11</div>
+    <div class="gc-title-lg">&#x4E0D;&#x5B9A;&#x8A5E; to + &#x52D5;&#x8A5E;&#x539F;&#x5F62;</div>
+    <span class="gc-lv lv-g2">&#x4E2D;2</span>
+  </div>
+  <div class="explanation">to&#x306E;&#x5F8C;&#x306B;&#x52D5;&#x8A5E;&#x306E;&#x539F;&#x5F62;&#x3092;&#x7F6E;&#x3044;&#x305F;&#x5F62;&#x3002;3&#x3064;&#x306E;&#x4F7F;&#x3044;&#x65B9;&#x304C;&#x3042;&#x308B;&#x3002;<br><strong>&#x2460;&#x540D;&#x8A5E;&#x7684;&#x7528;&#x6CD5;&#x300C;&#xFF5E;&#x3059;&#x308B;&#x3053;&#x3068;&#x300D;</strong> &#x3000;<strong>&#x2461;&#x5F62;&#x5BB9;&#x8A5E;&#x7684;&#x7528;&#x6CD5;&#x300C;&#xFF5E;&#x3059;&#x308B;&#x305F;&#x3081;&#x306E;&#x300D;</strong> &#x3000;<strong>&#x2462;&#x526F;&#x8A5E;&#x7684;&#x7528;&#x6CD5;&#x300C;&#xFF5E;&#x3059;&#x308B;&#x305F;&#x3081;&#x306B;&#x300D;</strong></div>
+  <div class="pattern-box">to + &#x52D5;&#x8A5E;&#x306E;&#x539F;&#x5F62;</div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="s">I</span> <span class="v">want</span> <span class="c">to be</span> <span class="o">a doctor</span>. <span style="color:var(--muted);font-size:11px">&#xFF08;&#x540D;&#x8A5E;&#x7684;&#xFF09;</span></div><div class="sent-ipa">/a&#x26A1; w&#x252;nt tu&#x2D0; bi&#x2D0; &schwa; &#x2C8;d&#x252;kt&schwa;r/</div><div class="sent-ja">&#x533B;&#x8005;&#x306B;&#x306A;&#x308B;&#x3053;&#x3068;&#x3092;&#x671B;&#x307F;&#x307E;&#x3059;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">I</span> <span class="v">went</span> <span class="m">to the library</span> <span class="c">to study</span>. <span style="color:var(--muted);font-size:11px">&#xFF08;&#x526F;&#x8A5E;&#x7684;&#xFF09;</span></div><div class="sent-ipa">/a&#x26A1; went tu&#x2D0; &#xF0;&schwa; &#x2C8;la&#x26A1;br&schwa;ri tu&#x2D0; &#x2C8;st&#x28C;di/</div><div class="sent-ja">&#x52C9;&#x5F37;&#x3059;&#x308B;&#x305F;&#x3081;&#x306B;&#x56F3;&#x66F8;&#x9928;&#x306B;&#x884C;&#x304D;&#x307E;&#x3057;&#x305F;&#x3002;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; It is ... to&#xFF5E;&#x300C;&#xFF5E;&#x3059;&#x308B;&#x3053;&#x3068;&#x306F;...&#x3060;&#x300D;&#x306E;&#x69CB;&#x6587;&#x3082;&#x983B;&#x51FA;&#xFF1A;It is fun to play soccer.</div>
+</div>
+
+<!-- ===== G12 ===== -->
+<div class="panel" id="g12">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 12</div>
+    <div class="gc-title-lg">&#x52D5;&#x540D;&#x8A5E;&#xFF08;&#x52D5;&#x8A5E;-ing&#xFF09;</div>
+    <span class="gc-lv lv-g2">&#x4E2D;2</span>
+  </div>
+  <div class="explanation">&#x52D5;&#x8A5E;&#x306B;-ing&#x3092;&#x3064;&#x3051;&#x3066;&#x540D;&#x8A5E;&#x306E;&#x3088;&#x3046;&#x306B;&#x4F7F;&#x3046;&#x5F62;&#x3002;&#x300C;&#xFF5E;&#x3059;&#x308B;&#x3053;&#x3068;&#x300D;&#x3002;<br><strong>enjoy / like / finish / stop &#x306A;&#x3069;&#x306E;&#x5F8C;&#x306F;&#x52D5;&#x540D;&#x8A5E;&#xFF08;&#x4E0D;&#x5B9A;&#x8A5E;&#x306F;&#x4F7F;&#x3048;&#x306A;&#x3044;&#xFF09;</strong></div>
+  <div class="pattern-box">&#x52D5;&#x8A5E;-ing&#xFF08;&#x6587;&#x4E2D;&#x3067;&#x540D;&#x8A5E;&#x3068;&#x3057;&#x3066;&#x4F7F;&#x3046;&#xFF09;</div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="s">Swimming</span> <span class="v">is</span> <span class="o">fun</span>.</div><div class="sent-ipa">/&#x2C8;sw&#x26A1;m&#x26A1;&#x14B; &#x26A1;z f&#x28C;n/</div><div class="sent-ja">&#x6CF3;&#x3050;&#x3053;&#x3068;&#x306F;&#x697D;&#x3057;&#x3044;&#x3067;&#x3059;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">I</span> <span class="v">enjoy</span> <span class="o">listening to music</span>.</div><div class="sent-ipa">/a&#x26A1; &#x26A1;n&#x2C8;d&#x292;&#x254;&#x26A1; &#x2C8;l&#x26A1;s&schwa;n&#x26A1;&#x14B; tu&#x2D0; &#x2C8;mju&#x2D0;z&#x26A1;k/</div><div class="sent-ja">&#x97F3;&#x697D;&#x3092;&#x8074;&#x304F;&#x3053;&#x3068;&#x3092;&#x697D;&#x3057;&#x307F;&#x307E;&#x3059;&#x3002;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; finish/stop/enjoy + -ing&#xFF08;to&#x306F;&#x4E0D;&#x53EF;&#xFF09;&#x3002;like + &#x3069;&#x3061;&#x3089;&#x3082;&#x53EF;&#x3002;</div>
+</div>
+
+<!-- ===== G13 ===== -->
+<div class="panel" id="g13">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 13</div>
+    <div class="gc-title-lg">&#x6BD4;&#x8F03;&#x8868;&#x73FE;&#xFF08;&#x6BD4;&#x8F03;&#x7D1A;&#x30FB;&#x6700;&#x4E0A;&#x7D1A;&#xFF09;</div>
+    <span class="gc-lv lv-g2">&#x4E2D;2</span>
+  </div>
+  <div class="explanation"><strong>&#x6BD4;&#x8F03;&#x7D1A;&#xFF082&#x3064;&#x3092;&#x6BD4;&#x3079;&#x308B;&#xFF09;</strong>&#xFF1A;&#x5F62;&#x5BB9;&#x8A5E;-er / more + &#x5F62;&#x5BB9;&#x8A5E; + than<br><strong>&#x6700;&#x4E0A;&#x7D1A;&#xFF083&#x3064;&#x4EE5;&#x4E0A;&#xFF09;</strong>&#xFF1A;the + &#x5F62;&#x5BB9;&#x8A5E;-est / the most + &#x5F62;&#x5BB9;&#x8A5E;</div>
+  <div class="pattern-box">A is + &#x6BD4;&#x8F03;&#x7D1A; + than B<br>A is the + &#x6700;&#x4E0A;&#x7D1A; + in/of&#xFF5E;</div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="s">Ken</span> <span class="v">is</span> <span class="o">taller</span> <span class="m">than Tom</span>.</div><div class="sent-ipa">/ken &#x26A1;z &#x2C8;t&#x254;&#x2D0;l&schwa;r &#xF0;&schwa;n t&#x252;m/</div><div class="sent-ja">&#x30B1;&#x30F3;&#x306F;&#x30C8;&#x30E0;&#x3088;&#x308A;&#x80CC;&#x304C;&#x9AD8;&#x3044;&#x3067;&#x3059;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">Mt. Fuji</span> <span class="v">is</span> <span class="o">the highest</span> <span class="m">in Japan</span>.</div><div class="sent-ipa">/ma&#x28A;nt &#x2C8;fu&#x2D0;d&#x292;i &#x26A1;z &#xF0;&schwa; &#x2C8;ha&#x26A1;&#x26A1;st &#x26A1;n d&#x292;&schwa;&#x2C8;p&aelig;n/</div><div class="sent-ja">&#x5BCC;&#x58EB;&#x5C71;&#x306F;&#x65E5;&#x672C;&#x3067;&#x6700;&#x3082;&#x9AD8;&#x3044;&#x3067;&#x3059;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">English</span> <span class="v">is</span> <span class="o">as important as</span> <span class="m">math</span>.</div><div class="sent-ipa">/&#x2C8;&#x26A1;&#x14B;&#x261;l&#x26A1;&#x283; &#x26A1;z &#xE6;z &#x26A1;m&#x2C8;p&#x254;&#x2D0;rt&schwa;nt &#xE6;z m&aelig;&#x3B8;/</div><div class="sent-ja">&#x82F1;&#x8A9E;&#x306F;&#x6570;&#x5B66;&#x3068;&#x540C;&#x3058;&#x304F;&#x3089;&#x3044;&#x91CD;&#x8981;&#x3067;&#x3059;&#x3002;&#xFF08;&#x540C;&#x7B49;&#x6BD4;&#x8F03;&#xFF09;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; &#x4E0D;&#x898F;&#x5247;&#x5909;&#x5316;&#xFF1A;good&rarr;better&rarr;best / bad&rarr;worse&rarr;worst / many&#x30FB;much&rarr;more&rarr;most</div>
+</div>
+
+<!-- ===== G14 ===== -->
+<div class="panel" id="g14">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 14</div>
+    <div class="gc-title-lg">There is / There are&#xFF08;&#xFF5E;&#x304C;&#x3042;&#x308B;&#x30FB;&#x3044;&#x308B;&#xFF09;</div>
+    <span class="gc-lv lv-g2">&#x4E2D;2</span>
+  </div>
+  <div class="explanation">&#x4F55;&#x304B;&#x304C;&#x300C;&#x3042;&#x308B;&#x30FB;&#x3044;&#x308B;&#x300D;&#x3053;&#x3068;&#x3092;&#x793A;&#x3059;&#x69CB;&#x6587;&#x3002;<br><strong>There is + &#x5358;&#x6570;&#x540D;&#x8A5E; &#x3000;There are + &#x8907;&#x6570;&#x540D;&#x8A5E;</strong></div>
+  <div class="pattern-box">There is/are + &#x540D;&#x8A5E; + &#x5834;&#x6240;</div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="v">There is</span> <span class="s">a cat</span> <span class="m">on the chair</span>.</div><div class="sent-ipa">/&#xF0;e&schwa;r &#x26A1;z &schwa; k&aelig;t &#x252;n &#xF0;&schwa; t&#x283;e&schwa;r/</div><div class="sent-ja">&#x6905;&#x5B50;&#x306E;&#x4E0A;&#x306B;&#x732B;&#x304C;&#x3044;&#x307E;&#x3059;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="v">There are</span> <span class="s">many students</span> <span class="m">in the gym</span>.</div><div class="sent-ipa">/&#xF0;e&schwa;r &#x251;&#x2D0;r &#x2C8;meni &#x2C8;stju&#x2D0;d&schwa;nts &#x26A1;n &#xF0;&schwa; d&#x292;&#x26A1;m/</div><div class="sent-ja">&#x4F53;&#x80B2;&#x9928;&#x306B;&#x305F;&#x304F;&#x3055;&#x3093;&#x306E;&#x751F;&#x5F92;&#x304C;&#x3044;&#x307E;&#x3059;&#x3002;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; &#x7591;&#x554F;&#xFF1A;Is there&#xFF5E;? / Are there&#xFF5E;? &#x3000;&#x5426;&#x5B9A;&#xFF1A;There is no&#xFF5E; / There isn&#x2019;t&#xFF5E;</div>
+</div>
+
+<!-- ===== G15 ===== -->
+<div class="panel" id="g15">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 15</div>
+    <div class="gc-title-lg">&#x73FE;&#x5728;&#x5B8C;&#x4E86;&#x5F62;</div>
+    <span class="gc-lv lv-g3">&#x4E2D;3</span>
+  </div>
+  <div class="explanation">&#x300C;have/has + &#x904E;&#x53BB;&#x5206;&#x8A5E;&#x300D;&#x306E;&#x5F62;&#x3002;&#x904E;&#x53BB;&#x304B;&#x3089;&#x73FE;&#x5728;&#x307E;&#x3067;&#x7D9A;&#x304F;&#x6642;&#x9593;&#x3092;&#x307E;&#x305F;&#x3050;&#x3068;&#x304D;&#x306B;&#x4F7F;&#x3046;&#x3002;<br><strong>&#x2460;&#x5B8C;&#x4E86;&#x300C;&#x3061;&#x3087;&#x3046;&#x3069;&#xFF5E;&#x3057;&#x305F;&#x300D; &#x2461;&#x7D4C;&#x9A13;&#x300C;&#xFF5E;&#x3057;&#x305F;&#x3053;&#x3068;&#x304C;&#x3042;&#x308B;&#x300D; &#x2462;&#x7D99;&#x7D9A;&#x300C;&#x305A;&#x3063;&#x3068;&#xFF5E;&#x3057;&#x3066;&#x3044;&#x308B;&#x300D;</strong></div>
+  <div class="pattern-box">&#x4E3B;&#x8A9E; + have/has + &#x904E;&#x53BB;&#x5206;&#x8A5E;</div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="s">I</span> <span class="v">have just finished</span> <span class="o">my homework</span>.</div><div class="sent-ipa">/a&#x26A1; h&schwa;v d&#x292;&#x28C;st &#x2C8;f&#x26A1;n&#x26A1;&#x283;t ma&#x26A1; &#x2C8;h&schwa;&#x28A;mw&#x25C;&#x2D0;rk/</div><div class="sent-ja">&#x3061;&#x3087;&#x3046;&#x3069;&#x5B ff&#x984C;&#x304C;&#x7D42;&#x308F;&#x308A;&#x307E;&#x3057;&#x305F;&#x3002;&#xFF08;&#x5B8C;&#x4E86;&#xFF09;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">I</span> <span class="v">have never eaten</span> <span class="o">sushi</span>.</div><div class="sent-ipa">/a&#x26A1; h&schwa;v &#x2C8;nev&schwa;r &#x2C8;i&#x2D0;t&schwa;n &#x2C8;su&#x2D0;&#x283;i/</div><div class="sent-ja">&#x5BFF;&#x53F8;&#x3092;&#x98DF;&#x3079;&#x305F;&#x3053;&#x3068;&#x304C;&#x3042;&#x308A;&#x307E;&#x305B;&#x3093;&#x3002;&#xFF08;&#x7D4C;&#x9A13;&#xFF09;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">I</span> <span class="v">have lived</span> <span class="m">here</span> <span class="m">for five years</span>.</div><div class="sent-ipa">/a&#x26A1; h&schwa;v l&#x26A1;vd h&#x26A1;&schwa;r f&#x254;&#x2D0;r fa&#x26A1;v j&#x26A1;&schwa;rz/</div><div class="sent-ja">5&#x5E74;&#x9593;&#x3053;&#x3053;&#x306B;&#x4F4F;&#x3093;&#x3067;&#x3044;&#x307E;&#x3059;&#x3002;&#xFF08;&#x7D99;&#x7D9A;&#xFF09;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; just / ever / never / already / yet / since / for&#x3068;&#x7D44;&#x307F;&#x5408;&#x308F;&#x305B;&#x308B;&#x3002;yesterday&#x306A;&#x3069;&#x660E;&#x78BA;&#x306A;&#x904E;&#x53BB;&#x306E;&#x6642;&#x70B9;&#x3068;&#x4E00;&#x7DD2;&#x306B;&#x306F;&#x4F7F;&#x3048;&#x306A;&#x3044;</div>
+</div>
+
+<!-- ===== G16 ===== -->
+<div class="panel" id="g16">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 16</div>
+    <div class="gc-title-lg">&#x53D7;&#x52D5;&#x614B;&#xFF08;&#x53D7;&#x3051;&#x8EAB;&#xFF09;</div>
+    <span class="gc-lv lv-g3">&#x4E2D;3</span>
+  </div>
+  <div class="explanation">&#x300C;&#xFF5E;&#x3055;&#x308C;&#x308B;&#x300D;&#x3068;&#x3044;&#x3046;&#x8868;&#x73FE;&#x3002;be&#x52D5;&#x8A5E; + &#x904E;&#x53BB;&#x5206;&#x8A5E;&#x3067;&#x4F5C;&#x308B;&#x3002;&#x4E3B;&#x8A9E;&#x304C;&#x52D5;&#x4F5C;&#x3092;&#x53D7;&#x3051;&#x308B;&#x5074;&#x306B;&#x306A;&#x308B;&#x3002;</div>
+  <div class="pattern-box">&#x4E3B;&#x8A9E; + be&#x52D5;&#x8A5E; + &#x904E;&#x53BB;&#x5206;&#x8A5E; (+ by + &#x52D5;&#x4F5C;&#x4E3B;)</div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="s">English</span> <span class="v">is spoken</span> <span class="m">in many countries</span>.</div><div class="sent-ipa">/&#x2C8;&#x26A1;&#x14B;&#x261;l&#x26A1;&#x283; &#x26A1;z &#x2C8;sp&schwa;&#x28A;k&schwa;n &#x26A1;n &#x2C8;meni &#x2C8;k&#x28C;ntriz/</div><div class="sent-ja">&#x82F1;&#x8A9E;&#x306F;&#x591A;&#x304F;&#x306E;&#x56FD;&#x3067;&#x8A71;&#x3055;&#x308C;&#x3066;&#x3044;&#x307E;&#x3059;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">This letter</span> <span class="v">was written</span> <span class="m">by my grandmother</span>.</div><div class="sent-ipa">/&#xF0;&#x26A1;s &#x2C8;let&schwa;r w&#x252;z &#x2C8;r&#x26A1;t&schwa;n ba&#x26A1; ma&#x26A1; &#x2C8;&#x261;r&aelig;nm&#x28C;&#xF0;&schwa;r/</div><div class="sent-ja">&#x3053;&#x306E;&#x624B;&#x7D19;&#x306F;&#x7956;&#x6BCD;&#x306B;&#x3088;&#x3063;&#x3066;&#x66F8;&#x304B;&#x308C;&#x307E;&#x3057;&#x305F;&#x3002;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; by&#xFF5E;&#x306F;&#x7701;&#x7565;&#x3067;&#x304D;&#x308B;&#x3002;&#x904E;&#x53BB;&#x5206;&#x8A5E;&#x306E;&#x5909;&#x5316;&#xFF1A;write&rarr;written / break&rarr;broken / make&rarr;made / speak&rarr;spoken</div>
+</div>
+
+<!-- ===== G17 ===== -->
+<div class="panel" id="g17">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 17</div>
+    <div class="gc-title-lg">&#x95A2;&#x4FC2;&#x4EE3;&#x540D;&#x8A5E; who / which / that</div>
+    <span class="gc-lv lv-g3">&#x4E2D;3</span>
+  </div>
+  <div class="explanation">&#x540D;&#x8A5E;&#x3092;&#x5F8C;&#x308D;&#x304B;&#x3089;&#x8AAC;&#x660E;&#xFF08;&#x4FEE;&#x98FE;&#xFF09;&#x3059;&#x308B;&#x305F;&#x3081;&#x306E;&#x63A5;&#x7D9A;&#x8A5E;&#x306E;&#x3088;&#x3046;&#x306A;&#x5104;&#x304D;&#x3092;&#x3059;&#x308B;&#x3002;<br><strong>who&#xFF1A;&#x4EBA;&#x3092;&#x4FEE;&#x98FE; &#x3000;which&#xFF1A;&#x7269;&#x30FB;&#x4E8B;&#x3092;&#x4FEE;&#x98FE; &#x3000;that&#xFF1A;&#x4EBA;&#x30FB;&#x7269;&#x3069;&#x3061;&#x3089;&#x3067;&#x3082;</strong></div>
+  <div class="pattern-box">&#x540D;&#x8A5E; + who/which/that + &#x52D5;&#x8A5E;&#xFF5E;</div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="s">I have a friend</span> <span class="c">who lives in London</span>.</div><div class="sent-ipa">/a&#x26A1; h&schwa;v &schwa; frend hu&#x2D0; l&#x26A1;vz &#x26A1;n &#x2C8;l&#x28C;nd&schwa;n/</div><div class="sent-ja">&#x30ED;&#x30F3;&#x30C9;&#x30F3;&#x306B;&#x4F4F;&#x3080;&#x53CB;&#x9054;&#x304C;&#x3044;&#x307E;&#x3059;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">This is the book</span> <span class="c">that I bought yesterday</span>.</div><div class="sent-ipa">/&#xF0;&#x26A1;s &#x26A1;z &#xF0;&schwa; b&#x28A;k &#xF0;&aelig;t a&#x26A1; b&#x254;&#x2D0;t &#x2C8;jest&schwa;rde&#x26A1;/</div><div class="sent-ja">&#x3053;&#x308C;&#x306F;&#x6628;&#x65E5;&#x8CB7;&#x3063;&#x305F;&#x672C;&#x3067;&#x3059;&#x3002;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; &#x95A2;&#x4FC2;&#x4EE3;&#x540D;&#x8A5E;&#x304C;&#x76EE;&#x7684;&#x8A9E;&#x306E;&#x5834;&#x5408;&#x306F;&#x7701;&#x7565;&#x53EF;&#x80FD;&#xFF1A;the book (that) I bought</div>
+</div>
+
+<!-- ===== G18 ===== -->
+<div class="panel" id="g18">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 18</div>
+    <div class="gc-title-lg">&#x5206;&#x8A5E;&#x4FEE;&#x98FE;&#xFF08;-ing&#x5F62;&#x30FB;&#x904E;&#x53BB;&#x5206;&#x8A5E;&#xFF09;</div>
+    <span class="gc-lv lv-g3">&#x4E2D;3</span>
+  </div>
+  <div class="explanation">&#x52D5;&#x8A5E;&#x306E;-ing&#x5F62;&#xFF08;&#x73FE;&#x5728;&#x5206;&#x8A5E;&#xFF09;&#x3084;&#x904E;&#x53BB;&#x5206;&#x8A5E;&#x3092;&#x5F62;&#x5BB9;&#x8A5E;&#x306E;&#x3088;&#x3046;&#x306B;&#x540D;&#x8A5E;&#x306E;&#x524D;&#x5F8C;&#x306B;&#x7F6E;&#x3044;&#x3066;&#x4FEE;&#x98FE;&#x3059;&#x308B;&#x3002;<br><strong>-ing&#xFF08;&#xFF5E;&#x3057;&#x3066;&#x3044;&#x308B;&#xFF09;&#xFF1D;&#x80FD;&#x52D5; &#x3000;&#x904E;&#x53BB;&#x5206;&#x8A5E;&#xFF08;&#xFF5E;&#x3055;&#x308C;&#x305F;&#xFF09;&#xFF1D;&#x53D7;&#x52D5;</strong></div>
+  <div class="pattern-box">&#x540D;&#x8A5E; + -ing/&#x904E;&#x53BB;&#x5206;&#x8A5E; + &#xFF5E;</div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="s">The girl</span> <span class="c">playing the piano</span> <span class="v">is</span> <span class="o">my sister</span>.</div><div class="sent-ipa">/&#xF0;&schwa; &#x261;&#x25C4;&#x2D0;rl &#x2C8;ple&#x26A1;&#x26A1;&#x14B; &#xF0;&schwa; pi&#x2C8;&aelig;n&schwa;&#x28A; &#x26A1;z ma&#x26A1; &#x2C8;s&#x26A1;st&schwa;r/</div><div class="sent-ja">&#x30D4;&#x30A2;&#x30CE;&#x3092;&#x5F3E;&#x3044;&#x3066;&#x3044;&#x308B;&#x5973;&#x306E;&#x5B50;&#x306F;&#x59B9;&#x3067;&#x3059;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">The language</span> <span class="c">spoken in Brazil</span> <span class="v">is</span> <span class="o">Portuguese</span>.</div><div class="sent-ipa">/&#xF0;&schwa; &#x2C8;l&aelig;&#x14B;&#x261;w&#x26A1;d&#x292; &#x2C8;sp&schwa;&#x28A;k&schwa;n &#x26A1;n br&schwa;&#x2C8;z&#x26A1;l &#x26A1;z &#x2C8;p&#x254;&#x2D0;t&#x283;&#x26A1;&#x261;i&#x2D0;z/</div><div class="sent-ja">&#x30D6;&#x30E9;&#x30B8;&#x30EB;&#x3067;&#x8A71;&#x3055;&#x308C;&#x3066;&#x3044;&#x308B;&#x8A00;&#x8A9E;&#x306F;&#x30DD;&#x30EB;&#x30C8;&#x30AC;&#x30EB;&#x8A9E;&#x3067;&#x3059;&#x3002;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; &#x95A2;&#x4FC2;&#x4EE3;&#x540D;&#x8A5E;&#x7BC0;&#x3092;&#x5206;&#x8A5E;&#x3067;&#x77ED;&#x7E2E;&#x3057;&#x305F;&#x5F62;&#x3002;&#x9577;&#x3044;&#x6587;&#x3067;&#x4F7F;&#x308F;&#x308C;&#x308B;&#x3053;&#x3068;&#x304C;&#x591A;&#x3044;</div>
+</div>
+
+<!-- ===== G19 ===== -->
+<div class="panel" id="g19">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 19</div>
+    <div class="gc-title-lg">&#x9593;&#x63A5;&#x7591;&#x554F;&#x6587;</div>
+    <span class="gc-lv lv-g3">&#x4E2D;3</span>
+  </div>
+  <div class="explanation">&#x7591;&#x554F;&#x6587;&#x3092;&#x6587;&#x306E;&#x4E2D;&#x306B;&#x7D44;&#x307F;&#x8FBC;&#x3093;&#x3060;&#x5F62;&#x3002;&#x300C;<strong>&#x758F;&#x554F;&#x8A5E; + &#x4E3B;&#x8A9E; + &#x52D5;&#x8A5E;</strong>&#x300D;&#x306E;&#x8A9E;&#x9806;&#x306B;&#x306A;&#x308B;&#xFF08;&#x7591;&#x554F;&#x6587;&#x306E;&#x8A9E;&#x9806;&#x3067;&#x306F;&#x306A;&#x3044;&#xFF09;&#x3002;</div>
+  <div class="pattern-box">I know/wonder + &#x758F;&#x554F;&#x8A5E; + &#x4E3B;&#x8A9E; + &#x52D5;&#x8A5E;</div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="s">I</span> <span class="v">don&#x2019;t know</span> <span class="c">where she lives</span>.</div><div class="sent-ipa">/a&#x26A1; d&schwa;&#x28A;nt n&schwa;&#x28A; we&schwa;r &#x283;i&#x2D0; l&#x26A1;vz/</div><div class="sent-ja">&#x5F7C;&#x5973;&#x304C;&#x3069;&#x3053;&#x306B;&#x4F4F;&#x3093;&#x3067;&#x3044;&#x308B;&#x304B;&#x77E5;&#x308A;&#x307E;&#x305B;&#x3093;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="v">Do you know</span> <span class="c">what time it is</span>?</div><div class="sent-ipa">/du&#x2D0; ju&#x2D0; n&schwa;&#x28A; w&#x252;t ta&#x26A1;m &#x26A1;t &#x26A1;z/</div><div class="sent-ja">&#x4F55;&#x6642;&#x304B;&#x77E5;&#x3063;&#x3066;&#x3044;&#x307E;&#x3059;&#x304B;&#xFF1F;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; &#x9593;&#x63A5;&#x7591;&#x554F;&#x306F;&#x7591;&#x554F;&#x6587;&#x306E;&#x8A9E;&#x9806;&#xFF08;Does she&#xFF5E;?&#xFF09;&#x3092;&#x5E73;&#x53D9;&#x6587;&#x306E;&#x8A9E;&#x9806;&#xFF08;she lives&#xFF09;&#x306B;&#x623B;&#x3059;</div>
+</div>
+
+<!-- ===== G20 ===== -->
+<div class="panel" id="g20">
+  <div class="gc-header">
+    <div class="gc-num-tag">GRAMMAR 20</div>
+    <div class="gc-title-lg">&#x4EEE;&#x5B9A;&#x6CD5;&#x904E;&#x53BB;&#xFF08;&#x3082;&#x3057;&#xFF5E;&#x306A;&#x3089;&#xFF5E;&#x306A;&#x306E;&#x306B;&#xFF09;</div>
+    <span class="gc-lv lv-g3">&#x4E2D;3</span>
+  </div>
+  <div class="explanation">&#x73FE;&#x5B9F;&#x3067;&#x306F;&#x306A;&#x3044;&#x3053;&#x3068;&#x3092;&#x300C;&#x3082;&#x3057;&#xFF5E;&#x306A;&#x3089;&#xFF5E;&#x306A;&#x306E;&#x306B;&#x300D;&#x3068;&#x60F3;&#x50CF;&#x3059;&#x308B;&#x3068;&#x304D;&#x306B;&#x4F7F;&#x3046;&#x3002;<br>if&#x7BC0;&#x306B;&#x904E;&#x53BB;&#x5F62;&#x3001;&#x4E3B;&#x7BC0;&#x306Bwould + &#x52D5;&#x8A5E;&#x539F;&#x5F62;&#x3092;&#x4F7F;&#x3046;&#x3002;</div>
+  <div class="pattern-box">If + &#x4E3B;&#x8A9E; + &#x52D5;&#x8A5E;&#x306E;&#x904E;&#x53BB;&#x5F62;, &#x4E3B;&#x8A9E; + would + &#x52D5;&#x8A5E;&#x539F;&#x5F62;</div>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="c">If</span> <span class="s">I</span> <span class="v">had</span> <span class="m">more time</span>, <span class="s">I</span> <span class="v">would study</span> <span class="m">more</span>.</div><div class="sent-ipa">/&#x26A1;f a&#x26A1; h&aelig;d m&#x254;&#x2D0;r ta&#x26A1;m a&#x26A1; w&#x28A;d &#x2C8;st&#x28C;di m&#x254;&#x2D0;r/</div><div class="sent-ja">&#x3082;&#x3063;&#x3068;&#x6642;&#x9593;&#x304C;&#x3042;&#x308C;&#x3070;&#x3001;&#x3082;&#x3063;&#x3068;&#x52C9;&#x5F37;&#x3059;&#x308B;&#x306E;&#x306B;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="c">If</span> <span class="s">I</span> <span class="v">were</span> <span class="o">a bird</span>, <span class="s">I</span> <span class="v">could fly</span>.</div><div class="sent-ipa">/&#x26A1;f a&#x26A1; w&#x25C4;&#x2D0;r &schwa; b&#x25C4;&#x2D0;rd a&#x26A1; k&#x28A;d fla&#x26A1;/</div><div class="sent-ja">&#x3082;&#x3057;&#x9CE5;&#x3060;&#x3063;&#x305F;&#x3089;&#x3001;&#x98DB;&#x3079;&#x308B;&#x306E;&#x306B;&#x3002;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; &#x4EEE;&#x5B9A;&#x6CD5;&#x3067;&#x306FI&#x3067;&#x3082;were&#x3092;&#x4F7F;&#x3046;&#xFF08;be&#x52D5;&#x8A5E;&#x306F;were&#x7D71;&#x4E00;&#xFF09;&#x3002;&#x73FE;&#x5B9F;&#x3068;&#x53CD;&#x5BFE;&#x306E;&#x3053;&#x3068;&#x3092;&#x8868;&#x3059;</div>
+</div>
+
+<!-- ===== GB01 ===== -->
+<div class="panel" id="gb01">
+  <div class="gc-header">
+    <div class="gc-num-tag">BUSINESS 01</div>
+    <div class="gc-title-lg">&#x52A9;&#x52D5;&#x8A5E;&#x5B8C;&#x5168;&#x7248;</div>
+    <span class="gc-lv lv-biz">Business</span><span class="gc-lv lv-iso">ISO</span>
+  </div>
+  <div class="explanation">&#x52A9;&#x52D5;&#x8A5E;&#x306F;&#x52D5;&#x8A5E;&#x306E;&#x524D;&#x306B;&#x7F6E;&#x304D;&#x3001;&#x5F37;&#x5F31;&#x30FB;&#x53EF;&#x80FD;&#x6027;&#x30FB;&#x7FA9;&#x52D9;&#x30FB;&#x8A31;&#x53EF;&#x306E;&#x30CB;&#x30E5;&#x30A2;&#x30F3;&#x30B9;&#x3092;&#x52A0;&#x3048;&#x308B;&#x3002;&#x30D3;&#x30B8;&#x30CD;&#x30B9;&#x30FB;ISO&#x6587;&#x66F8;&#x3067;&#x306F;&#x52A9;&#x52D5;&#x8A5E;&#x306E;&#x6B63;&#x78BA;&#x306A;&#x9078;&#x629E;&#x304C;&#x91CD;&#x8981;&#x3002;</div>
+  <table class="cmp-table">
+    <tr><th>&#x52A9;&#x52D5;&#x8A5E;</th><th>&#x610F;&#x5473;</th><th>&#x5F37;&#x3055;</th><th>&#x4F8B;&#x6587;</th></tr>
+    <tr><td><strong>must</strong></td><td>&#xFF5E;&#x3057;&#x306A;&#x3051;&#x308C;&#x3070;&#x306A;&#x3089;&#x306A;&#x3044;&#xFF08;&#x7FA9;&#x52D9;&#xFF09;</td><td>&#x2605;&#x2605;&#x2605;</td><td>Records must be retained for 3 years.</td></tr>
+    <tr><td><strong>shall</strong></td><td>&#xFF5E;&#x3059;&#x308B;&#x3082;&#x306E;&#x3068;&#x3059;&#x308B;&#xFF08;ISO&#x898F;&#x683C;&#x8981;&#x6C42;&#xFF09;</td><td>&#x2605;&#x2605;&#x2605;</td><td>The organization shall determine the scope.</td></tr>
+    <tr><td><strong>should</strong></td><td>&#xFF5E;&#x3059;&#x3079;&#x304D;&#x3060;&#xFF08;&#x5F37;&#x3044;&#x63A8;&#x5968;&#xFF09;</td><td>&#x2605;&#x2605;</td><td>The report should be submitted by Friday.</td></tr>
+    <tr><td><strong>can</strong></td><td>&#xFF5E;&#x3067;&#x304D;&#x308B;&#xFF08;&#x80FD;&#x529B;&#x30FB;&#x53EF;&#x80FD;&#x6027;&#xFF09;</td><td>&#x2605;</td><td>We can reduce the defect rate by 30%.</td></tr>
+    <tr><td><strong>could</strong></td><td>&#xFF5E;&#x3067;&#x304D;&#x308B;&#x304B;&#x3082;&#x3057;&#x308C;&#x306A;&#x3044;&#xFF08;&#x4E01;&#x5BE7;&#x30FB;&#x63D0;&#x6848;&#xFF09;</td><td>&#x2605;</td><td>Could you share the objective evidence?</td></tr>
+    <tr><td><strong>may</strong></td><td>&#xFF5E;&#x3057;&#x3066;&#x3082;&#x3088;&#x3044;&#xFF08;&#x8A31;&#x53EF;&#xFF09;</td><td>&#x2605;</td><td>The auditor may request additional records.</td></tr>
+    <tr><td><strong>would</strong></td><td>&#xFF5E;&#x3067;&#x3057;&#x3087;&#x3046;&#xFF08;&#x4EEE;&#x5B9A;&#x30FB;&#x4E01;&#x5BE7;&#x306A;&#x4F9D;&#x983C;&#xFF09;</td><td>&#x2605;</td><td>Would you be available for a meeting?</td></tr>
+  </table>
+  <div class="ctx-box ctx-iso"><div class="ctx-lbl">ISO / IATF &#x3067;&#x306E; shall &#x3068; must &#x306E;&#x9055;&#x3044;</div>
+  ISO&#x898F;&#x683C;&#x3067;&#x306F; <strong>shall</strong> = &#x8981;&#x6C42;&#x4E8B;&#x9805;&#xFF08;mandatory requirement&#xFF09;&#x3068;&#x5B9A;&#x7FA9;&#x3055;&#x308C;&#x308B;&#x3002;&#x793E;&#x5185;&#x624B;&#x9806;&#x66F8;&#x30FB;&#x662F;&#x6B63;&#x51E6;&#x7F6E;&#x5831;&#x544A;&#x3067;&#x306F;<strong>must</strong>&#x3092;&#x4F7F;&#x3046;&#x3002;</div>
+</div>
+
+<!-- ===== GB02 ===== -->
+<div class="panel" id="gb02">
+  <div class="gc-header">
+    <div class="gc-num-tag">BUSINESS 02</div>
+    <div class="gc-title-lg">&#x53D7;&#x52D5;&#x614B;&#x5FDC;&#x7528;&#xFF08;&#x6280;&#x8853;&#x6587;&#x66F8;&#x30FB;ISO&#x5831;&#x544A;&#xFF09;</div>
+    <span class="gc-lv lv-biz">Business</span><span class="gc-lv lv-iso">ISO</span>
+  </div>
+  <div class="explanation">&#x6280;&#x8853;&#x6587;&#x66F8;&#x30FB;&#x624B;&#x9806;&#x66F8;&#x30FB;ISO&#x5831;&#x544A;&#x3067;&#x306F;&#x53D7;&#x52D5;&#x614B;&#x304C;&#x983B;&#x7E41;&#x306B;&#x4F7F;&#x308F;&#x308C;&#x308B;&#x3002;&#x300C;&#x8AB0;&#x304C;&#x300D;&#x3088;&#x308A;&#x300C;&#x4F55;&#x304C;&#x884C;&#x308F;&#x308C;&#x308B;&#x304B;&#x300D;&#x306B;&#x7126;&#x70B9;&#x3092;&#x5F53;&#x3066;&#x308B;&#x305F;&#x3081;&#x3002;</div>
+  <div class="sent-block">
+    <div class="sent-block-title">&#x753B;&#x671F;&#x5225;&#x53D7;&#x52D5;&#x614B;</div>
+    <div class="sent-row"><div class="sent-en"><span class="s">Nonconforming products</span> <span class="v">must be identified</span> and <span class="v">segregated</span>.</div><div class="sent-ja">&#x4E0D;&#x9069;&#x5408;&#x54C1;&#x306F;&#x8B58;&#x5225;&#x30FB;&#x9694;&#x96E2;&#x3055;&#x308C;&#x306A;&#x3051;&#x308C;&#x3070;&#x306A;&#x3089;&#x306A;&#x3044;&#x3002;&#xFF08;&#x73FE;&#x5728;&#xFF09;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">The corrective action</span> <span class="v">was implemented</span> <span class="m">within 30 days</span>.</div><div class="sent-ja">&#x662F;&#x6B63;&#x51E6;&#x7F6E;&#x306F;30&#x65E5;&#x4EE5;&#x5185;&#x306B;&#x5B9F;&#x65BD;&#x3055;&#x308C;&#x305F;&#x3002;&#xFF08;&#x904E;&#x53BB;&#xFF09;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">Records</span> <span class="v">shall be maintained</span> <span class="m">for a minimum of 3 years</span>.</div><div class="sent-ja">&#x8A18;&#x9332;&#x306F;&#x6700;&#x4F4E;3&#x5E74;&#x9593;&#x4FDD;&#x6301;&#x3055;&#x308C;&#x306A;&#x3051;&#x308C;&#x3070;&#x306A;&#x3089;&#x306A;&#x3044;&#x3002;&#xFF08;ISO&#x8981;&#x6C42;&#xFF09;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">The audit</span> <span class="v">will be conducted</span> <span class="m">next week</span>.</div><div class="sent-ja">&#x6765;&#x9031;&#x3001;&#x76E3;&#x67FB;&#x304C;&#x5B9F;&#x65BD;&#x3055;&#x308C;&#x308B;&#x4E88;&#x5B9A;&#x3067;&#x3059;&#x3002;&#xFF08;&#x672A;&#x6765;&#xFF09;</div></div>
+  </div>
+  <div class="caution">&#x26A0;&#xFE0F; &#x5831;&#x544A;&#x66F8;&#x3067;&#x53D7;&#x52D5;&#x614B;&#x3092;&#x4F7F;&#x3046;&#x3053;&#x3068;&#x3067;&#x5BA2;&#x89B3;&#x7684;&#x304B;&#x3064;formal&#x306A;&#x5370;&#x8C61;&#x306B;&#x306A;&#x308B;&#x3002;</div>
+</div>
+
+<!-- ===== GB03 ===== -->
+<div class="panel" id="gb03">
+  <div class="gc-header">
+    <div class="gc-num-tag">BUSINESS 03</div>
+    <div class="gc-title-lg">&#x4E01;&#x5BE7;&#x306A;&#x4F9D;&#x983C;&#x30FB;&#x63D0;&#x6848;</div>
+    <span class="gc-lv lv-biz">Business</span>
+  </div>
+  <div class="explanation">&#x30D3;&#x30B8;&#x30CD;&#x30B9;&#x30E1;&#x30FC;&#x30EB;&#x30FB;&#x4F1A;&#x8B70;&#x3067;&#x4F9D;&#x983C;&#x30FB;&#x8CEA;&#x554F;&#x30FB;&#x63D0;&#x6848;&#x3059;&#x308B;&#x3068;&#x304D;&#x306F;&#x4E01;&#x5BE7;&#x30EC;&#x30D9;&#x30EB;&#x306B;&#x5408;&#x308F;&#x305B;&#x305F;&#x8868;&#x73FE;&#x3092;&#x9078;&#x3076;&#x3002;</div>
+  <table class="cmp-table">
+    <tr><th>&#x4E01;&#x5BE7;&#x3055;&#x30EC;&#x30D9;&#x30EB;</th><th>&#x8868;&#x73FE;</th><th>&#x4F8B;&#x6587;</th></tr>
+    <tr><td>&#x30AB;&#x30B8;&#x30E5;&#x30A2;&#x30EB;</td><td>Can you ~?</td><td>Can you send me the report?</td></tr>
+    <tr><td>&#x30D3;&#x30B8;&#x30CD;&#x30B9;&#x6A19;&#x6E96;</td><td>Could you (please) ~?</td><td>Could you please share the documents?</td></tr>
+    <tr><td>&#x30D5;&#x30A9;&#x30FC;&#x30DE;&#x30EB;</td><td>Would you be able to ~?</td><td>Would you be able to provide the records?</td></tr>
+    <tr><td>&#x6700;&#x3082;&#x4E01;&#x5BE7;</td><td>I would appreciate it if you could ~</td><td>I would appreciate it if you could review this.</td></tr>
+    <tr><td>&#x63D0;&#x6848;</td><td>I suggest/recommend (that) ~</td><td>I suggest that we review the procedure.</td></tr>
+    <tr><td>&#x67D4;&#x3089;&#x304B;&#x3044;&#x63D0;&#x6848;</td><td>It might be worth ~ing</td><td>It might be worth rechecking the records.</td></tr>
+  </table>
+  <div class="ctx-box ctx-biz"><div class="ctx-lbl">&#x76E3;&#x67FB;&#x5834;&#x9762;&#x3067;&#x306E;&#x5FDC;&#x7528;</div>
+  &#x76E3;&#x67FB;&#x54E1;&#x3068;&#x3057;&#x3066;&#x8A3C;&#x62E0;&#x8ACB;&#x6C42;&#xFF1A; <strong>"Could you please show me the records for this process?"</strong><br>
+  &#x88AB;&#x76E3;&#x67FB;&#x8005;&#x3068;&#x3057;&#x3066;&#x5BFE;&#x5FDC;&#xFF1A; <strong>"Certainly. Here is the documented evidence."</strong></div>
+</div>
+
+<!-- ===== GB04 ===== -->
+<div class="panel" id="gb04">
+  <div class="gc-header">
+    <div class="gc-num-tag">BUSINESS 04</div>
+    <div class="gc-title-lg">ISO &#x306E; shall / must &#x8868;&#x73FE;</div>
+    <span class="gc-lv lv-iso">ISO/IATF</span>
+  </div>
+  <div class="explanation">ISO&#x898F;&#x683C;&#x3067;&#x306F;&#x52D5;&#x8A5E;&#x306E;&#x5F62;&#x304C;&#x610F;&#x56F3;&#x3092;&#x8868;&#x3059;&#x3002;<br><strong>shall</strong> = &#x8981;&#x6C42;&#xFF08;requirement&#xFF09; &#x3000;<strong>should</strong> = &#x63A8;&#x5968;&#xFF08;recommendation&#xFF09; &#x3000;<strong>may</strong> = &#x8A31;&#x53EF;&#xFF08;permission&#xFF09; &#x3000;<strong>can</strong> = &#x53EF;&#x80FD;&#xFF08;possibility&#xFF09;</div>
+  <div class="sent-block">
+    <div class="sent-block-title">ISO 9001 / IATF 16949 &#x5B9F;&#x6587;&#x4F8B;</div>
+    <div class="sent-row"><div class="sent-en"><span class="s">The organization</span> <span class="v">shall determine</span> <span class="o">the scope</span> <span class="m">of its quality management system</span>.</div><div class="sent-ja">&#x7D44;&#x7E54;&#x306F;&#x54C1;&#x8CEA;&#x30DE;&#x30CD;&#x30B8;&#x30E1;&#x30F3;&#x30C8;&#x30B7;&#x30B9;&#x30C6;&#x30E0;&#x306E;&#x9069;&#x7528;&#x7BC4;&#x56F2;&#x3092;&#x6C7A;&#x5B9A;&#x3057;&#x306A;&#x3051;&#x308C;&#x3070;&#x306A;&#x3089;&#x306A;&#x3044;&#x3002;&#xFF08;Clause 4.3&#xFF09;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">Nonconforming outputs</span> <span class="v">shall be identified</span> and <span class="v">controlled</span>.</div><div class="sent-ja">&#x4E0D;&#x9069;&#x5408;&#x30A2;&#x30A6;&#x30C8;&#x30D7;&#x30C3;&#x30C8;&#x306F;&#x8B58;&#x5225;&#x30FB;&#x7BA1;&#x7406;&#x3055;&#x308C;&#x306A;&#x3051;&#x308C;&#x3070;&#x306A;&#x3089;&#x306A;&#x3044;&#x3002;&#xFF08;Clause 8.7&#xFF09;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">Records</span> <span class="v">shall be retained</span> <span class="m">as evidence of conformity</span>.</div><div class="sent-ja">&#x8A18;&#x9332;&#x306F;&#x9069;&#x5408;&#x306E;&#x8A3C;&#x62E0;&#x3068;&#x3057;&#x3066;&#x4FDD;&#x6301;&#x3055;&#x308C;&#x306A;&#x3051;&#x308C;&#x3070;&#x306A;&#x3089;&#x306A;&#x3044;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="s">Top management</span> <span class="v">shall demonstrate</span> <span class="o">leadership and commitment</span>.</div><div class="sent-ja">&#x30C8;&#x30C3;&#x30D7;&#x30DE;&#x30CD;&#x30B8;&#x30E1;&#x30F3;&#x30C8;&#x306F;&#x30EA;&#x30FC;&#x30C0;&#x30FC;&#x30B7;&#x30C3;&#x30D7;&#x3068;&#x30B3;&#x30DF;&#x30C3;&#x30C8;&#x30E1;&#x30F3;&#x30C8;&#x3092;&#x767A;&#x63EE;&#x3057;&#x306A;&#x3051;&#x308C;&#x3070;&#x306A;&#x3089;&#x306A;&#x3044;&#x3002;&#xFF08;Clause 5.1&#xFF09;</div></div>
+  </div>
+</div>
+
+<!-- ===== GB05 ===== -->
+<div class="panel" id="gb05">
+  <div class="gc-header">
+    <div class="gc-num-tag">BUSINESS 05</div>
+    <div class="gc-title-lg">&#x6761;&#x4EF6;&#x6587;&#xFF08;if / unless / provided that&#xFF09;</div>
+    <span class="gc-lv lv-biz">Business</span><span class="gc-lv lv-iso">ISO</span>
+  </div>
+  <table class="cmp-table">
+    <tr><th>&#x7A2E;&#x985E;</th><th>&#x5F62;&#x5F0F;</th><th>&#x610F;&#x5473;</th><th>&#x4F8B;</th></tr>
+    <tr><td><strong>&#x7B2C;0&#x6761;&#x4EF6;&#x6587;</strong>&#xFF08;&#x4E8B;&#x5B9F;&#x30FB;&#x4E00;&#x822C;&#xFF09;</td><td>If + &#x73FE;&#x5728;&#x5F62;, &#x73FE;&#x5728;&#x5F62;</td><td>&#x5E38;&#x306B;&#x771F;&#x306E;&#x6761;&#x4EF6;</td><td>If the temperature exceeds 30&#xB0;C, the machine stops.</td></tr>
+    <tr><td><strong>&#x7B2C;1&#x6761;&#x4EF6;&#x6587;</strong>&#xFF08;&#x73FE;&#x5B9F;&#x7684;&#x306A;&#x4EEE;&#x5B9A;&#xFF09;</td><td>If + &#x73FE;&#x5728;&#x5F62;, will + V</td><td>&#x8D77;&#x3053;&#x308A;&#x3046;&#x308B;&#x6761;&#x4EF6;</td><td>If we implement the fix, we will reduce the defect rate.</td></tr>
+    <tr><td><strong>&#x7B2C;2&#x6761;&#x4EF6;&#x6587;</strong>&#xFF08;&#x975E;&#x73FE;&#x5B9F;&#x30FB;&#x4EEE;&#x5B9A;&#xFF09;</td><td>If + &#x904E;&#x53BB;&#x5F62;, would + V</td><td>&#x73FE;&#x5728;&#x306E;&#x4EEE;&#x5B9A;&#x30FB;&#x60F3;&#x5B9A;</td><td>If we had more resources, we would expand the scope.</td></tr>
+    <tr><td><strong>unless</strong></td><td>unless + &#x73FE;&#x5728;&#x5F62;, will + V</td><td>&#xFF5E;&#x3067;&#x306A;&#x3044;&#x9650;&#x308A;</td><td>Unless the issue is resolved, the shipment will be held.</td></tr>
+  </table>
+  <div class="sent-block">
+    <div class="sent-row"><div class="sent-en"><span class="c">If the defect rate exceeds 500 PPM</span>, <span class="s">we</span> <span class="v">will escalate</span> <span class="o">the issue to management</span>.</div><div class="sent-ja">&#x4E0D;&#x826F;&#x7387;&#x304C;500PPM&#x3092;&#x8D85;&#x3048;&#x305F;&#x5834;&#x5408;&#x3001;&#x554F;&#x984C;&#x3092;&#x30DE;&#x30CD;&#x30B8;&#x30E1;&#x30F3;&#x30C8;&#x306B;&#x30A8;&#x30B9;&#x30AB;&#x30EC;&#x30FC;&#x30C8;&#x3057;&#x307E;&#x3059;&#x3002;</div></div>
+    <div class="sent-row"><div class="sent-en"><span class="c">Unless objective evidence is provided</span>, <span class="s">the NC</span> <span class="v">cannot be closed</span>.</div><div class="sent-ja">&#x5BA2;&#x89B3;&#x7684;&#x8A3C;&#x62E0;&#x304C;&#x63D0;&#x4F9B;&#x3055;&#x308C;&#x306A;&#x3044;&#x9650;&#x308A;&#x3001;&#x4E0D;&#x9069;&#x5408;&#x3092;&#x7DE0;&#x7D50;&#x3059;&#x308B;&#x3053;&#x3068;&#x306F;&#x3067;&#x304D;&#x307E;&#x305B;&#x3093;&#x3002;</div></div>
+  </div>
+</div>
+
+<!-- ===== GB06 ===== -->
+<div class="panel" id="gb06">
+  <div class="gc-header">
+    <div class="gc-num-tag">BUSINESS 06</div>
+    <div class="gc-title-lg">&#x30E1;&#x30FC;&#x30EB;&#x6587;&#x578B;</div>
+    <span class="gc-lv lv-biz">Business</span>
+  </div>
+  <div class="explanation">&#x30D3;&#x30B8;&#x30CD;&#x30B9;&#x30E1;&#x30FC;&#x30EB;&#x306F;<strong>&#x76EE;&#x7684; &rarr; &#x8A73;&#x7D30; &rarr; &#x30A2;&#x30AF;&#x30B7;&#x30E7;&#x30F3; &rarr; &#x30AF;&#x30ED;&#x30FC;&#x30B8;&#x30F3;&#x30B0;</strong>&#x306E;&#x9806;&#x3067;&#x66F8;&#x304F;&#x3002;&#x53D7;&#x52D5;&#x614B;&#x3068;&#x4E01;&#x5BE7;&#x306A;&#x52A9;&#x52D5;&#x8A5E;&#x3092;&#x7D44;&#x307F;&#x5408;&#x308F;&#x305B;&#x308B;&#x3068;professional&#x306A;&#x5370;&#x8C61;&#x306B;&#x306A;&#x308B;&#x3002;</div>
+  <div class="sent-block">
+    <div class="sent-block-title">&#x5831;&#x544A;&#x30E1;&#x30FC;&#x30EB; &#x69CB;&#x9020;&#x30D1;&#x30BF;&#x30FC;&#x30F3;</div>
+    <div class="sent-row">
+      <div class="sent-en" style="line-height:2.6">
+        <span class="m">[&#x76EE;&#x7684;]</span> <span class="s">I</span> <span class="v">am writing</span> <span class="m">to inform you of the audit findings</span>.<br>
+        <span class="m">[&#x8A73;&#x7D30;]</span> <span class="s">The audit</span> <span class="v">was conducted</span> <span class="m">on March 10</span>, and <span class="s">three nonconformances</span> <span class="v">were identified</span>.<br>
+        <span class="m">[&#x30A2;&#x30AF;&#x30B7;&#x30E7;&#x30F3;]</span> <span class="s">A corrective action plan</span> <span class="v">will be submitted</span> <span class="m">within 30 days</span>.<br>
+        <span class="m">[&#x7D50;&#x3073;]</span> <span class="s">Please</span> <span class="v">let me know</span> <span class="c">if you require any additional information</span>.
+      </div>
+      <div class="sent-ja">&#x5831;&#x544A;&#x30E1;&#x30FC;&#x30EB;&#x306E;&#x57FA;&#x672C;&#x69CB;&#x9020;&#xFF1A;&#x76EE;&#x7684; &rarr; &#x4E8B;&#x5B9F;&#xFF08;&#x53D7;&#x52D5;&#x614B;&#xFF09;&rarr; &#x5BFE;&#x5FDC;&#x4E88;&#x5B9A; &rarr; &#x554F;&#x3044;&#x5408;&#x308F;&#x305B;</div>
+    </div>
+  </div>
+  <div class="ctx-box ctx-biz"><div class="ctx-lbl">&#x3088;&#x304F;&#x4F7F;&#x3046;&#x66F8;&#x304D;&#x51FA;&#x3057;&#x30FB;&#x7D50;&#x3073;</div>
+  <strong>&#x66F8;&#x304D;&#x51FA;&#x3057;&#xFF1A;</strong> I hope this email finds you well. / I am writing to...<br>
+  <strong>&#x6DFB;&#x4ED8;&#xFF1A;</strong> Please find attached... / Attached, you will find...<br>
+  <strong>&#x4F9D;&#x983C;&#xFF1A;</strong> Could you please... / I would appreciate if you could...<br>
+  <strong>&#x7D50;&#x3073;&#xFF1A;</strong> Please let me know if you have any questions. / Looking forward to your response.</div>
+</div>
+
+</main>
+</div>
+
+<script>
+function show(id, btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.sb-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+</script>
+</body>
+</html>
